@@ -1,0 +1,156 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>필담 | 손글씨 서명 작업실</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#1d302c;font:16px/1.5 system-ui,sans-serif}header{padding:19px max(5vw,22px);border-bottom:1px solid #cdd5cb;display:flex;align-items:center;gap:13px}header strong{font:700 28px Georgia,serif}header span{border-left:1px solid #bfcac0;padding-left:14px;font-size:14px}main{max-width:1140px;margin:48px auto;padding:0 25px}h1{font-size:clamp(32px,5vw,55px);letter-spacing:-.07em;margin:0}p{color:#51605b;margin:4px 0 25px}.work{display:grid;grid-template-columns:1fr 300px;border:1px solid #bdc9c0;border-radius:16px;overflow:hidden;background:white}.sheet{background-color:#dfebe3;background-image:radial-gradient(#a9beb0 1px,transparent 1px);background-size:16px 16px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.sheet small{font:italic 17px Georgia,serif;color:#315949}.paper{background:#fffef9;border:1px solid #d1d5c8;box-shadow:0 8px 18px #294f3814;transform:rotate(-1.4deg);padding:24px 10px;position:relative}.paper:after{content:"";position:absolute;left:12%;right:12%;bottom:25%;border-bottom:1px solid #ced3c9;pointer-events:none}.paper canvas{width:100%;display:block;position:relative;z-index:1}.meta{font-size:13px;color:#345343;align-self:flex-end}aside{padding:27px;display:grid;gap:14px}label{font-weight:650;font-size:15px}input[type=text]{width:100%;font:inherit;padding:11px;border:1px solid #a5b4ab;border-radius:7px}input[type=range]{width:100%;accent-color:#255746}button{background:white;color:#214838;border:1px solid #adbbb1;border-radius:8px;padding:12px;font:600 15px system-ui;cursor:pointer}button:hover{filter:brightness(.95)}button:focus-visible,input:focus-visible{outline:3px solid #ce803e;outline-offset:2px}.primary{background:#224e3e;color:white}.save{background:#e3eddf}.row{display:flex;justify-content:space-between}output{font-size:14px}.bottom{margin:18px 0;color:#59695d;font-size:14px}#err{color:#933;font-size:14px}#err:empty{display:none}@media(max-width:740px){main{margin:26px auto;padding:0 15px}.work{grid-template-columns:1fr}.sheet{min-height:270px;padding:18px}.paper{padding:6px}.paper canvas{max-height:170px;object-fit:contain}aside{padding:20px}.meta{margin-top:10px}}
+
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 24px}.choice{position:relative;text-align:left;padding:10px 15px;background:#fffefa;border:1px solid #c3ccc2;color:#35473e}.choice[aria-pressed=true]{border:2px solid #24553f;padding:9px 14px;background:#e8f1e8}.choice canvas{width:100%;height:70px;object-fit:contain;display:block}.choice strong{font-size:15px}.choice span{display:block;font-size:13px;font-weight:400;color:#526356}.styles-title{font-size:18px;margin:24px 0 4px}.sheet{min-height:320px}@media(max-width:740px){.choices{grid-template-columns:1fr 1fr}.choice canvas{height:54px}.sheet{min-height:235px}}
+</style><header><strong>필담</strong><span>서명 작업실</span></header><main><h1>손글씨 서명 생성기</h1><p>이름에서 시작해, 마음에 드는 필체를 찾아보세요.</p><div class="work"><section class="sheet" aria-label="서명 미리보기"><small>Signature study</small><div class="paper"><canvas id="view" width="1600" height="620" aria-label="생성된 서명"></canvas></div><span class="meta">검정 잉크 · 투명 PNG</span></section><aside><label for="who">서명할 이름</label><input id="who" type="text" value="한서진" maxlength="12" placeholder="한글 이름 1~8자" autocomplete="off"><div id="err" role="alert"></div><div class="row"><label for="angle">기울기</label><output id="deg">0°</output></div><input id="angle" type="range" min="-12" max="12" value="0"><button class="primary" id="fresh">새 필체 생성</button><button id="again">같은 필체로 다시 쓰기</button><button class="save" id="save">투명 PNG 저장</button></aside></div><h2 class="styles-title">내 이름으로 필체 비교</h2><div id="choices" class="choices"></div><div class="bottom" role="status" id="status">이름과 서명은 이 브라우저 안에서만 처리됩니다.</div></main><script>
+const el=id=>document.getElementById(id),cv=el('view'),ctx=cv.getContext('2d');
+// Pen centerlines on a ten-unit grid. Vertical bars separate pen lifts.
+const forms={
+'ㄱ':'0,2 9,1 8,9','ㄴ':'1,0 1,9 10,8','ㄷ':'9,1 1,2 1,9 10,8','ㄹ':'0,2 9,1 8,5 1,6 1,10 10,9','ㅁ':'1,2 1,9 8,9|0,2 9,1 8,9','ㅂ':'1,0 1,9 9,9 9,0|1,5 9,4','ㅅ':'5,0 4,4 0,10|4,4 7,7 10,9','ㅇ':'5,1 2,2 0,5 1,8 4,10 8,8 10,4 8,1 5,1','ㅈ':'0,2 5,1 10,1 6,2 5,4 3,7 0,10|5,4 10,9','ㅊ':'4,0 6,1|0,3 9,2 6,3 5,5 3,8 0,10|5,5 10,9','ㅋ':'0,1 9,1 8,10|1,6 8,5','ㅌ':'9,1 1,2 1,9 10,8|1,6 8,5','ㅍ':'0,2 10,1|2,2 3,8|7,2 6,8|0,9 10,8','ㅎ':'4,0 6,1|0,3 10,2|5,4 2,5 1,7 2,9 5,10 8,8 9,6 7,4 5,4',
+'ㅏ':'3,0 3,10|3,5 10,4','ㅑ':'3,0 3,10|3,3 10,2|3,7 10,6','ㅓ':'0,5 8,4|8,0 8,10','ㅕ':'0,3 8,2|0,7 8,6|8,0 8,10','ㅣ':'6,0 6,10','ㅡ':'0,6 10,5','ㅗ':'5,0 5,7|0,8 10,7','ㅛ':'3,1 3,7|7,0 7,7|0,8 10,7','ㅜ':'0,3 10,2|5,3 5,10','ㅠ':'0,3 10,2|3,3 3,10|7,2 7,9'};
+const initial=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],vowels=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'],finals=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+const pairs=Object.fromEntries('ㄲㄱㄱ ㄸㄷㄷ ㅃㅂㅂ ㅆㅅㅅ ㅉㅈㅈ ㄳㄱㅅ ㄵㄴㅈ ㄶㄴㅎ ㄺㄹㄱ ㄻㄹㅁ ㄼㄹㅂ ㄽㄹㅅ ㄾㄹㅌ ㄿㄹㅍ ㅀㄹㅎ ㅄㅂㅅ ㅐㅏㅣ ㅒㅑㅣ ㅔㅓㅣ ㅖㅕㅣ'.split(' ').map(s=>[s[0],s.slice(1)]));
+const mixed={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'};
+function rng(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}}
+const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];let hand=seed(),take=seed(),inkBounds;
+// Alternate stroke sequences keep the fast hands legible while changing pen lifts.
+const flowing={
+'ㄱ':'-1,2 4,1 8,0 9,1 8,5 6,10','ㄴ':'2,0 1,5 0,8 1,9 5,9 11,7',
+'ㄹ':'0,2 7,0 9,1 7,4 2,6 1,8 3,9 11,7','ㅁ':'1,2 0,7 1,9 7,8 9,3 8,1 3,1 0,3',
+'ㅂ':'1,0 0,7 1,9 7,8 9,1|1,5 8,4','ㅅ':'6,0 5,3 2,7 -1,10|5,4 6,6 11,8',
+'ㅇ':'6,1 3,1 0,4 -1,7 1,9 4,9 8,6 10,2 8,0 5,1',
+'ㅈ':'-1,3 4,1 10,0 7,2 4,6 -1,10|5,4 7,6 11,8',
+'ㅎ':'4,0 6,1|0,4 7,2 10,2|6,4 3,5 1,7 2,9 5,9 8,7 9,5 7,4 5,5',
+'ㅣ':'7,0 6,4 4,10','ㅡ':'-1,7 3,6 7,5 11,4','ㅗ':'5,0 4,7|0,8 5,7 11,5',
+'ㅜ':'-1,4 4,3 10,1|6,2 5,6 4,10','ㅏ':'4,0 3,5 1,10|3,5 10,3','ㅓ':'0,6 8,4|9,0 8,4 6,10'};
+const formal={ 'ㅇ':'6,0 3,0 1,2 0,6 1,9 4,10 7,9 9,6 10,3 9,1 6,0','ㅅ':'6,0 5,3 3,6 0,9|5,3 6,6 10,10','ㄴ':'1,0 1,6 2,9 6,9 10,8','ㅈ':'0,2 5,1 10,1|6,1 5,4 3,7 0,10|5,4 7,7 10,9'};
+const hands=[
+{label:'단정한 세필',note:'가늘고 곧은 획',forms:formal,slant:.05,rise:-.015,gap:90,height:1.13,round:.22,pen:1.65,link:0,tail:0},
+{label:'만년필 서간체',note:'눌러 쓰는 세로획',forms:{...formal,'ㄱ':'0,2 5,1 9,1 9,4 8,10','ㅣ':'6,0 7,4 6,9 5,10'},slant:.16,rise:-.045,gap:85,height:1.06,round:.32,pen:2.8,link:0,tail:3},
+{label:'유려한 흘림',note:'가는 이음선과 긴 끝획',forms:flowing,slant:.33,rise:-.07,gap:77,height:.93,round:.47,pen:2.25,link:24,tail:9},
+{label:'빠른 속필',note:'좁은 자간과 날리는 획',forms:{...flowing,'ㄱ':'-2,3 10,0 9,3 5,10','ㅅ':'7,0 4,5 -1,9|4,5 11,8','ㄴ':'3,0 0,8 2,9 12,6','ㅣ':'8,-1 6,4 3,11'},slant:.54,rise:-.09,gap:70,height:.75,round:.40,pen:1.9,link:34,tail:16}];
+const official = [
+ ['GowunBatang','gowunbatang','고운바탕','차분한 명조 정자'],
+ ['GowunDodum','gowundodum','고운돋움','반듯한 민글씨'],
+ ['YeonSung','yeonsung','배민 연성체','힘 있게 쓴 붓글씨'],
+ ['NanumPenScript','nanumpenscript','나눔손글씨 펜','편안한 생활 펜글씨'],
+ ['NanumBrushScript','nanumbrushscript','나눔손글씨 붓','굵기가 살아 있는 붓글씨']
+].map(([family,folder,label,note])=>({family,folder,label,note,ready:false}));
+hands.unshift(...official);
+let selected=0;
+function drawFont(name,profile,target){
+ const pen=target.getContext('2d'), surface=document.createElement('canvas');
+ surface.width=name.length*160+200;surface.height=360;
+ const ink=surface.getContext('2d'),style=rng(hand),variation=rng(take);
+ ink.font='112px '+profile.family;
+ ink.fillStyle='#101010';
+ let x=68;const tracking=2+style()*6, lean=(style()-.5)*.035;
+ for(const syllable of name){
+  ink.save();ink.translate(x,196+(style()-.5)*2+(variation()-.5)*1.5);
+  ink.rotate(lean+(style()-.5)*.028+(variation()-.5)*.013);
+  ink.scale(.98+style()*.045, .98+style()*.04);ink.fillText(syllable,0,0);ink.restore();
+  x+=ink.measureText(syllable).width+tracking;
+ }
+ const data=ink.getImageData(0,0,surface.width,surface.height).data;
+ let left=surface.width,top=surface.height,right=0,bottom=0;
+ for(let y=80;y<270;y++)for(let x=20;x<surface.width;x++){
+   if(data[(y*surface.width+x)*4+3]){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)}
+ }
+ const w=Math.max(1,right-left+1),h=Math.max(1,bottom-top+1);
+ const rad=Number(el('angle').value)*Math.PI/180,c=Math.abs(Math.cos(rad)),s=Math.abs(Math.sin(rad));
+ const bw=w*c+h*s,bh=h*c+w*s,W=target.width,H=target.height,z=Math.min(.83*W/bw,.66*H/bh,W/360);
+ pen.save();pen.translate(W/2,H/2);pen.rotate(rad);pen.scale(z,z);
+ pen.drawImage(surface,left,top,w,h,-w/2,-h/2,w,h);pen.restore();
+ return [Math.floor((W-bw*z)/2)-3,Math.floor((H-bh*z)/2)-3,Math.ceil(bw*z)+7,Math.ceil(bh*z)+7];
+}
+
+const swatches=hands.map((profile,index)=>{
+  const button=document.createElement('button'), preview=document.createElement('canvas');
+  preview.width=480;preview.height=160;preview.setAttribute('aria-hidden','true');
+  const title=document.createElement('strong'),note=document.createElement('span');
+  title.textContent=profile.label;note.textContent=profile.note;
+  button.className='choice';button.append(preview,title,note);
+  button.onclick=()=>{selected=index;render();el('status').textContent=profile.label+'를 선택했습니다.'};
+  el('choices').append(button);return {button,preview,note};
+});
+function render(){
+ const name=el('who').value.normalize('NFC').trim(),ok=/^[가-힣]{1,8}$/.test(name);
+ el('err').textContent=ok?'':'완성된 한글로 이름을 1~8자 입력해 주세요.';
+ for(const id of ['fresh','again','save'])el(id).disabled=!ok;
+ el('deg').value=el('angle').value+'°';
+ swatches.forEach(({button,preview,note},index)=>{
+   button.setAttribute('aria-pressed',String(index===selected));const p=hands[index],waiting=p.family&&!p.ready;button.disabled=!ok||waiting;note.textContent=waiting?(p.failed?'서체 연결 실패':'서체 불러오는 중…'):p.note;
+   const small=preview.getContext('2d');small.clearRect(0,0,preview.width,preview.height);
+   if(ok&&!waiting)draw(name,index,preview);
+ });
+ ctx.clearRect(0,0,cv.width,cv.height);const p=hands[selected];if(p.family&&!p.ready){el('save').disabled=true;if(ok)el('err').textContent=p.failed?'서체 연결에 실패했습니다. 다른 필체를 선택해 주세요.':'정자체를 불러오는 중입니다.';}else if(ok)inkBounds=draw(name,selected,cv);
+}
+function draw(name,index,target){
+const ctx=target.getContext('2d'),profile=hands[index];if(profile.family)return drawFont(name,profile,target);
+let style=rng(hand),micro=rng(take),slant=profile.slant+(style()-.5)*.10,rise=profile.rise+(style()-.5)*.026,gap=profile.gap+(style()-.5)*5,width=profile.pen*(.90+style()*.2),rounding=profile.round,lines=[];
+function glyph(ch,x,y,w,h,base){if(pairs[ch]){glyph(pairs[ch][0],x,y,w*.52,h,base);glyph(pairs[ch][1],x+w*.55,y,w*.45,h,base+1);return}
+let random=rng((hand^Math.imul(ch.charCodeAt(0)+base,2654435761))>>>0);
+for(let raw of (profile.forms[ch]||forms[ch]).split('|')){let pts=raw.split(' ').map(s=>{let [a,b]=s.split(',').map(Number);let py=y+(b+(random()-.5)*.57+(micro()-.5)*.3)*h/10;let px=x+(a+(random()-.5)*.57+(micro()-.5)*.3)*w/10;return [px+(50-py)*slant,py*profile.height+px*rise]});lines.push(pts)}}
+Array.from(name).forEach((c,i)=>{let k=c.charCodeAt(0)-44032,v=vowels[Math.floor(k/28)%21],f=finals[k%28],a=initial[Math.floor(k/588)],x=i*gap,y=(style()-.5)*9+(micro()-.5)*1.8,h=f?54:78;let base=i*7;if(mixed[v]){glyph(a,x+4,y,40,h*.62,base);glyph(mixed[v][0],x,y+h*.62,53,h*.4,base);glyph(mixed[v][1],x+53,y,25,h,base)}else if('ㅗㅛㅜㅠㅡ'.includes(v)){glyph(a,x+12,y,46,h*.61,base);glyph(v,x,y+h*.63,76,h*.39,base)}else{glyph(a,x,y+3,46,h*.85,base);glyph(v,x+48,y,26,h,base)}if(f)glyph(f,x+14,y+h+5,53,24,base)});
+// Add fine travel strokes only across short forward pen movements.
+const trace=[];
+lines.forEach((pts,i)=>{
+ const last=i?lines[i-1].at(-1):null,start=pts[0];
+ if(last&&profile.link){
+   const dx=start[0]-last[0],dy=start[1]-last[1];
+   if(dx>2&&Math.hypot(dx,dy)<profile.link)trace.push({points:[last,[last[0]+dx*.42,last[1]+dy*.35+1.4],start],light:true});
+ }
+ trace.push({points:pts,light:false});
+});
+const end=lines.at(-1),tip=end.at(-1),before=end.at(-2);
+if(profile.tail&&tip[0]>before[0]+1)end.push([tip[0]+profile.tail,tip[1]-profile.tail*.20]);
+const rad=+el('angle').value*Math.PI/180,cs=Math.cos(rad),sn=Math.sin(rad);
+const rotated=trace.flatMap(stroke=>stroke.points.map(([x,y])=>[x*cs-y*sn,x*sn+y*cs]));
+const xs=rotated.map(p=>p[0]),ys=rotated.map(p=>p[1]),left=Math.min(...xs)-4,right=Math.max(...xs)+4,top=Math.min(...ys)-4,bottom=Math.max(...ys)+4;
+const W=target.width,H=target.height,scale=Math.min(W*.82/(right-left),H*.72/(bottom-top),W/320);
+ctx.save();ctx.translate(W/2,H/2);ctx.scale(scale,scale);ctx.translate(-(left+right)/2,-(top+bottom)/2);ctx.rotate(rad);
+ctx.strokeStyle='#121212';ctx.lineCap='round';ctx.lineJoin='round';
+for(const {points,light} of trace){
+ const path=[points[0]];
+ for(let j=1;j<points.length-1;j++){
+  const [x,y]=points[j],prev=points[j-1],next=points[j+1];
+  const ax=x+(prev[0]-x)*rounding,ay=y+(prev[1]-y)*rounding;
+  const bx=x+(next[0]-x)*rounding,by=y+(next[1]-y)*rounding;
+  path.push([ax,ay]);for(let k=1;k<=5;k++){const t=k/5,u=1-t;path.push([u*u*ax+2*u*t*x+t*t*bx,u*u*ay+2*u*t*y+t*t*by])}
+ }
+ path.push(points.at(-1));
+ const length=path.slice(1).reduce((sum,p,j)=>sum+Math.hypot(p[0]-path[j][0],p[1]-path[j][1]),0);
+ let distance=0;
+ for(let j=1;j<path.length;j++){
+  const [x,y]=path[j-1],[u,v]=path[j],len=Math.hypot(u-x,v-y),steps=Math.max(1,Math.ceil(len/2.5));
+  for(let k=0;k<steps;k++){
+   const t=k/steps,n=(k+1)/steps,pos=(distance+len*(t+n)/2)/(length||1);
+   const pressure=.32+.68*Math.pow(Math.sin(Math.PI*Math.min(1,pos)),.48);
+   const nib=profile===hands[official.length+1]?.58+.70*Math.abs(v-y)/(len||1):1;
+   ctx.lineWidth=width*(light?.24:pressure*nib);
+   ctx.beginPath();ctx.moveTo(x+(u-x)*t,y+(v-y)*t);ctx.lineTo(x+(u-x)*n,y+(v-y)*n);ctx.stroke();
+  }distance+=len;
+ }
+}
+ctx.restore();
+const w=(right-left)*scale,h=(bottom-top)*scale;
+return [Math.floor((W-w)/2),Math.floor((H-h)/2),Math.ceil(w)+1,Math.ceil(h)+1];
+}
+el('who').oninput=render;el('angle').oninput=render;el('fresh').onclick=()=>{hand=seed();take=seed();render();el('status').textContent='새 필체를 만들었습니다.'};el('again').onclick=()=>{take=seed();render();el('status').textContent='같은 필체로 다시 썼습니다.'};el('save').onclick=()=>{let [x,y,w,h]=inkBounds,out=document.createElement('canvas');out.width=w;out.height=h;out.getContext('2d').drawImage(cv,x,y,w,h,0,0,w,h);let a=document.createElement('a');a.download=el('who').value.trim()+'-서명.png';a.href=out.toDataURL('image/png');a.click()};render();
+const credits=document.createElement('details'),summary=document.createElement('summary');
+summary.textContent='서체 출처 및 이용 조건';credits.append(summary);
+official.forEach(p=>{
+ const item=document.createElement('p'),a=document.createElement('a');
+ a.href='https://github.com/google/fonts/blob/main/ofl/'+p.folder+'/OFL.txt';
+ a.textContent=p.label+' · SIL Open Font License 1.1';item.append(a);credits.append(item);
+});
+el('status').after(credits);
+async function loadFamily(p){
+ try{
+  const address='https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/'+p.folder+'/'+p.family+'-Regular.ttf';
+  const backup='https://raw.githubusercontent.com/google/fonts/main/ofl/'+p.folder+'/'+p.family+'-Regular.ttf';const face=new FontFace(p.family,'url("'+address+'"), url("'+backup+'")');await face.load();document.fonts.add(face);p.ready=true;
+ }catch{p.failed=true}
+ render();
+}
+official.forEach(loadFamily);
+</script></html>

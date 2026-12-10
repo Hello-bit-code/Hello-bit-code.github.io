@@ -1918,4 +1918,38 @@ let w=progress(why),wi=Math.min(2,Math.floor(w*3));whyPics.forEach((x,i)=>x.clas
 let k=progress(keyword),ki=Math.min(2,Math.floor(k*3));keyWords.forEach((x,i)=>x.classList.toggle('on',i<=ki));kwBricks.forEach((x,i)=>{let a=i*2.399;let sx=50+Math.cos(a)*38,sy=50+Math.sin(a)*36;let tx=28+(i%4)*14,ty=25+Math.floor(i/4)*24;x.style.left=`${sx+(tx-sx)*k}%`;x.style.top=`${sy+(ty-sy)*k}%`;x.style.transform=`translate(-50%,-50%) rotate(${(1-k)*(i*71%360)}deg)`});
 let active=sections.filter(x=>x.getBoundingClientRect().top<=innerHeight*.45).pop()||sections[0];$('#bar').classList.toggle('dark',active.hasAttribute('data-dark'));$$('#bar nav a').forEach(x=>{if(x.hash==='#'+active.id)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});$('#bar').style.setProperty('--hold',progress(active));}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);update();})();
+</script><script id="lego-original-media-restore">
+(function(){
+  // The original MHT stores canvas elements but not their video/frame data.
+  // These are local deployment filenames, not recovered source URLs.
+  const sources=[{id:'history',url:'media/history.mp4',end:0.7},{id:'route',url:'media/walkthrough.mp4',end:1}];
+  const active=[];
+  function update(){
+    for(const item of active){
+      const section=item.section, v=item.video;
+      if(!Number.isFinite(v.duration)||!v.duration)continue;
+      const p=Math.min(1,Math.max(0,-section.getBoundingClientRect().top/Math.max(1,section.offsetHeight-innerHeight)));
+      const t=Math.min(v.duration-.05,Math.max(0,p/item.end*v.duration));
+      if(!v.seeking&&Math.abs(v.currentTime-t)>.06){try{v.currentTime=t}catch(e){}}
+      v.style.visibility=item.id==='history'&&p>=item.end?'hidden':'visible';
+    }
+  }
+  for(const item of sources){
+    const section=document.getElementById(item.id),stick=section.querySelector('.stick');
+    const video=document.createElement('video');
+    video.muted=true;video.defaultMuted=true;video.playsInline=true;video.preload='metadata';
+    video.setAttribute('playsinline','');video.setAttribute('aria-hidden','true');
+    video.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;visibility:hidden;';
+    stick.prepend(video);
+    video.addEventListener('loadeddata',function(){
+      if(item.id==='history'){const note=section.querySelector('.restore-note');if(note)note.hidden=true}
+      else {const fallback=section.querySelector('.route-fallback');if(fallback)fallback.hidden=true}
+      active.push({...item,section,video});update();
+    },{once:true});
+    video.addEventListener('error',function(){video.remove()},{once:true});
+    video.src=item.url;
+  }
+  let pending=false;function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;update()})}}
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
+})();
 </script></body></html>

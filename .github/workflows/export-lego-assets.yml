@@ -1,0 +1,20 @@
+name: Export LEGO presentation assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/export-lego-assets.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lego-presentation-assets
+          path: lego-popup/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error

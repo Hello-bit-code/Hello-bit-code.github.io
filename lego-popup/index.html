@@ -2,31 +2,1021 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LEGO 팝업 부스 인테리어 설계</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
-iframe{display:block;width:100%;height:100%;border:0}
-.source{position:fixed;right:12px;bottom:12px;z-index:5;padding:7px 11px;border:1px solid #ffffff40;border-radius:20px;background:#181818dc;color:#fff;font:12px system-ui,sans-serif;text-decoration:none}
-.source:focus-visible{outline:3px solid #ffcf00;outline-offset:3px}
+@font-face { font-family: "Inter Display"; font-weight: 600; font-style: normal; font-display: block; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_fjbvMwCp50PDca1ZL7.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 400; font-style: normal; font-display: block; src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeE9KK5U5Ck.woff2") format("woff2"); }
+:root { --ink: #1d1d1f; --sub: #6e6e73; --faint: #86868b; --mute: #d2d2d7; --gray: #f5f5f7; --red: #c91a09; --r: 22px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--ink); background: #fff; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 2px solid #0071e3; outline-offset: 3px; }
+
+/* 상단 바 (시인성 강화) */
+#bar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 4vw, 72px); font-size: 15px; background: rgba(255,255,255,.86); border-bottom: 1px solid rgba(0,0,0,.08); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); transition: background .4s, color .4s, border-color .4s; }
+#bar::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 3px; width: calc(var(--hold, 0) * 100%); background: var(--red); transition: none; pointer-events: none; }
+#bar.dark { background: rgba(20,20,22,.84); color: #f5f5f7; border-bottom-color: rgba(255,255,255,.12); }
+#bar b { font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+#bar nav { display: flex; gap: 6px; align-items: center; }
+#bar a { color: inherit; opacity: .72; text-decoration: none; padding: 6px 14px; border-radius: 980px; font-weight: 600; transition: background .25s, color .25s, opacity .25s; }
+#bar a:hover { opacity: 1; background: rgba(128,128,136,.16); }
+#bar a[aria-current] { opacity: 1; font-weight: 700; background: var(--red); color: #fff; }
+
+/* 공통 */
+.stick { position: sticky; top: 0; height: 100vh; overflow: hidden; contain: layout style paint; }
+.head { text-align: center; padding: 160px 24px 72px; }
+.head h2 { font-size: clamp(40px, 5.2vw, 80px); font-weight: 700; letter-spacing: -.03em; line-height: 1.06; }
+.head p { margin: 20px auto 0; max-width: 34em; font-size: clamp(17px, 1.6vw, 24px); line-height: 1.45; color: var(--sub); font-weight: 500; }
+.gray { background: var(--gray); }
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.pill { display: inline-flex; align-items: center; height: 36px; padding: 0 18px; border-radius: 980px; border: 0; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; color: var(--ink); background: #e8e8ed; transition: background .25s, color .25s; }
+.pill[aria-selected="true"] { background: var(--ink); color: #fff; }
+.tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+.round { border-radius: var(--r); overflow: hidden; }
+
+/* 1. 표지 */
+#cover { height: 420vh; background: #a23214; }
+#cover canvas, #history canvas, #route canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* 2. 목차 */
+#toc { height: 290vh; }
+#toc .stick { display: flex; align-items: center; }
+#toc .stick::before, #toc .stick::after { content: ""; position: absolute; left: 0; right: 0; height: 30vh; z-index: 1; pointer-events: none; }
+#toc .stick::before { top: 0; background: linear-gradient(#fff 45%, #fff0); }
+#toc .stick::after { bottom: 0; background: linear-gradient(#fff0, #fff); }
+#toc ol { list-style: none; margin: 0; padding: 0 max(24px, calc(50vw - 560px)); width: 100%; will-change: transform; }
+#toc li a { display: flex; align-items: baseline; gap: .5em; font-size: clamp(44px, 7.4vw, 116px); font-weight: 700; letter-spacing: -.04em; line-height: 1.12; color: var(--mute); text-decoration: none; transition: color .35s; }
+#toc li a small { font-size: .22em; letter-spacing: 0; font-weight: 600; width: 2.6em; flex: none; transform: translateY(-.15em); }
+#toc li.on a { color: var(--ink); }
+#toc li.hold a { color: #bcbcc2; }
+
+/* 3. 역사 */
+#history { height: 820vh; background: #000; color: #f5f5f7; }
+#history .yr { position: absolute; left: clamp(24px, 5vw, 96px); right: clamp(24px, 5vw, 96px); bottom: 9vh; text-align: left; }
+#history .yr b { display: block; font-size: clamp(112px, 18vw, 270px); font-weight: 700; letter-spacing: -.05em; line-height: .88; margin-left: -.095em; }
+#history .yr p { margin-top: 18px; padding-left: 2px; font-size: clamp(19px, 1.9vw, 28px); font-weight: 500; white-space: nowrap; text-align: left; color: #d2d2d7; }
+#history .shade { position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0,0,0,.65)); }
+#history .intro { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+#history .intro h2 { font-size: clamp(40px, 5.2vw, 80px); font-weight: 700; letter-spacing: -.03em; }
+#history .intro p { margin-top: 16px; font-size: clamp(17px, 1.6vw, 24px); color: #a1a1a6; font-weight: 500; }
+#figbg { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; z-index: 5; background: var(--gray); display: flex; justify-content: center; gap: 0; align-items: center; padding: 0 2vw 4vh; overflow: hidden; color: var(--ink); will-change: opacity; }
+#figbg b { position: relative; z-index: 2; font-size: min(37vw, 76vh); line-height: .95; font-weight: 800; letter-spacing: -.065em; opacity: var(--n, 0); transform: translateX(calc((1 - var(--n, 0)) * -8vw)); user-select: none; }
+#figbg b + b { transform: translateX(calc((1 - var(--n, 0)) * 8vw)); }
+#figbg p { position: absolute; left: clamp(24px, 5vw, 96px); right: clamp(24px, 5vw, 96px); bottom: 9vh; z-index: 5; white-space: nowrap; text-align: left; font-size: clamp(19px, 1.9vw, 28px); font-weight: 500; color: var(--sub); opacity: var(--n, 0); }
+#figbg .mfig { position: absolute; height: auto; pointer-events: none; filter: drop-shadow(0 20px 24px rgba(0,0,0,.18)); will-change: transform; opacity: var(--n, 0); animation-play-state: paused; }
+#figbg.on .mfig { animation-play-state: running; }
+/* 1) 숫자(19) 위를 덮어서 배치 (+20% 확대, z-index: 4) */
+#figbg .f1 { z-index: 4; width: clamp(252px, 28.8vw, 456px); top: 22vh; left: 7vw; animation: floatA 4.4s ease-in-out infinite; }
+/* 2) 숫자(78) 뒤에 살짝 가려지게 배치 (+30% 확대, z-index: 1) */
+#figbg .f2 { z-index: 1; width: clamp(286px, 32.5vw, 507px); top: 8vh; right: 10vw; animation: floatB 5.2s ease-in-out infinite; }
+/* 3) 하단 중앙-우측에 자유롭게 배치 (+40% 확대, z-index: 4) */
+#figbg .f3 { z-index: 4; width: clamp(294px, 32.2vw, 504px); bottom: 3vh; left: 50vw; animation: floatC 4.8s ease-in-out infinite; }
+@keyframes floatA { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); } 50% { transform: translate3d(0, -16px, 0) rotate(2deg); } }
+@keyframes floatB { 0%, 100% { transform: translate3d(0, 0, 0) rotate(6deg); } 50% { transform: translate3d(0, -20px, 0) rotate(-2deg); } }
+@keyframes floatC { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); } 50% { transform: translate3d(0, -14px, 0) rotate(5deg); } }
+
+/* 4. 선정 이유 (+30% 확대) */
+#why .head { min-height: 100vh; display: grid; place-content: center; padding: 60px 24px 0; }
+#why .head h2 { font-size: clamp(52px, 6.6vw, 102px); }
+#why .head p { font-size: clamp(21px, 2.0vw, 30px); }
+#why .steps { height: 420vh; }
+#why .stick { display: grid; grid-template-columns: 5fr 7.6fr; gap: 72px; align-items: center; padding: 64px max(32px, calc(50vw - 760px)) 0; }
+#why .txt { position: relative; height: 495px; }
+#why .s { position: absolute; inset: 0; opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .6s cubic-bezier(.22,1,.36,1); }
+#why .s.on { opacity: 1; transform: none; }
+#why .s .ax { font-size: 22px; font-weight: 700; color: var(--faint); }
+#why .s .ax span { color: var(--red); margin-right: .55em; font-variant-numeric: tabular-nums; }
+#why .s h3 { margin-top: 22px; font-size: clamp(46px, 4.9vw, 74px); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+#why .s p { margin-top: 28px; font-size: 24px; line-height: 1.58; color: var(--sub); max-width: 24em; }
+#why .s ul { list-style: none; padding: 0; margin: 32px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+#why .s li { font-size: 18px; font-weight: 600; padding: 9px 18px; border-radius: 980px; background: var(--gray); color: var(--sub); }
+#why .bars { position: absolute; left: 0; bottom: 0; display: flex; gap: 8px; }
+#why .bars i { width: 48px; height: 5px; border-radius: 3px; background: var(--mute); overflow: hidden; }
+#why .bars i::after { content: ""; display: block; height: 100%; width: calc(var(--f, 0) * 100%); background: var(--ink); }
+#why .pics { position: relative; aspect-ratio: 1573 / 1000; border-radius: var(--r); overflow: hidden; background: var(--gray); }
+#why .pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s, transform 1.4s cubic-bezier(.22,1,.36,1); }
+#why .pics img.on { opacity: 1; transform: none; }
+
+/* 5. 디자인 키워드 */
+#keyword { height: 460vh; }
+#keyword canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#keyword .t { position: absolute; top: 24vh; left: 0; right: 0; text-align: center; z-index: 1; }
+#keyword h2 { font-size: clamp(44px, 6vw, 96px); font-weight: 700; letter-spacing: -.04em; line-height: 1.05; }
+#keyword h2 span { color: var(--mute); transition: color .4s; }
+#keyword h2 span.on { color: var(--ink); }
+#keyword .t p { margin-top: 18px; height: 1.5em; font-size: clamp(17px, 1.6vw, 24px); font-weight: 500; color: var(--sub); }
+
+/* 6. 컨셉: 3회전 아르키메데스 나선형 3D 레고 브릭 티커 + 하단 대형 타이포 */
+#concept { position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; background: #ffffff; }
+#concept .orbit { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+#concept .tile { position: absolute; top: 0; left: 0; width: var(--tile-sz, 70px); height: var(--tile-sz, 70px); offset-path: var(--spiral-path); offset-rotate: auto; background-repeat: no-repeat; background-position: center; background-size: contain; opacity: 0; will-change: offset-distance, opacity; }
+#concept .fade-btm { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 38%, rgba(255,255,255,.88) 66%, #ffffff 100%); }
+#concept .word-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; opacity: 0; transform: translateY(14px); transition: opacity 1s cubic-bezier(.22,1,.36,1) .7s, transform 1s cubic-bezier(.22,1,.36,1) .7s; }
+#concept .word-svg text { font-family: "Inter Display", Inter, system-ui, sans-serif; font-weight: 600; font-variation-settings: "opsz" 32; letter-spacing: -.02em; fill: #111111; }
+#concept .lbl { position: absolute; z-index: 3; margin: 0; font-family: "Geist Mono", "Pretendard Variable", ui-monospace, monospace; font-weight: 400; line-height: 1; color: #6b6b63; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(14px); transition: opacity 1s cubic-bezier(.22,1,.36,1) .82s, transform 1s cubic-bezier(.22,1,.36,1) .82s; }
+#concept.ready .word-svg, #concept.ready .lbl { opacity: 1; transform: none; }
+
+/* 7·8 조닝·평면도·3D·렌더링 (한 화면에 한 섹션씩 딱 맞게 배치) */
+#zoning, #plan, #model, #renders { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 76px 24px 36px; gap: clamp(20px, 2.8vh, 36px); }
+#zoning .head, #plan .head, #model .head, #renders .head { padding: 0 24px; }
+#zoning .head h2, #plan .head h2, #model .head h2, #renders .head h2 { font-size: clamp(38px, 4.5vw, 68px); }
+#zoning .zon-mid, #plan .plan-mid, #model .evo-mid, #renders .ren-mid { width: 100%; display: flex; flex-direction: column; align-items: center; }
+#zoning .tabs, #plan .tabs { margin-bottom: 16px; }
+#zoning .tabs .pill, #plan .tabs .pill { height: 40px; padding: 0 20px; font-size: 15px; font-weight: 600; }
+#plan .specs { margin-top: 0; }
+#plan .specs b { font-size: clamp(29px, 2.9vw, 44px); }
+#plan .specs span { font-size: 18px; margin-top: 8px; }
+#renders { padding: 68px 24px 22px; gap: clamp(12px, 1.8vh, 22px); }
+.ren-stage { position: relative; height: min(74vh, 860px); width: auto; max-width: 94vw; aspect-ratio: 1.497; border-radius: var(--r); overflow: hidden; background: #fff; box-shadow: 0 24px 70px rgba(0,0,0,.14); border: 1px solid rgba(0,0,0,.06); user-select: none; touch-action: pan-y; cursor: ew-resize; --wipe: 0%; transition: opacity .3s; }
+.ren-stage.swap { opacity: 0; }
+.ren-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.ren-stage img.ren { clip-path: inset(0 0 0 calc(100% - var(--wipe, 0%))); will-change: clip-path; }
+.ren-stage .wipe-bar { position: absolute; top: 0; bottom: 0; left: calc(100% - var(--wipe, 0%)); width: 3px; transform: translateX(-50%); background: #fff; box-shadow: 0 0 18px rgba(255,255,255,.95), 0 0 34px rgba(201,26,9,.65); z-index: 4; pointer-events: none; transition: opacity .28s; }
+.ren-stage .wipe-bar::before { content: ""; position: absolute; inset: 0 -22px; background: linear-gradient(90deg, rgba(201,26,9,0), rgba(255,255,255,.35) 45%, rgba(201,26,9,.22) 55%, rgba(201,26,9,0)); }
+.ren-stage .wipe-bar .knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 42px; height: 42px; border-radius: 50%; background: var(--red); color: #fff; border: 3px solid #fff; box-shadow: 0 6px 20px rgba(0,0,0,.32); display: grid; place-items: center; font-size: 14px; font-weight: 800; letter-spacing: -1px; }
+.ren-stage.at-end .wipe-bar { opacity: 0; }
+.ren-stage .tag { position: absolute; top: 18px; z-index: 3; padding: 6px 14px; border-radius: 980px; background: rgba(29,29,31,.78); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .05em; backdrop-filter: blur(8px); pointer-events: none; transition: opacity .35s; }
+.ren-stage .tag.l { left: 20px; }
+.ren-stage .tag.r { right: 20px; background: rgba(201,26,9,.88); }
+#renders .head h2 { font-size: clamp(58px, 7vw, 110px); font-weight: 900; letter-spacing: -.03em; line-height: .96; }
+.ren-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; max-width: 1280px; }
+.ren-nav .pill { height: 38px; padding: 0 16px; font-size: 14px; font-weight: 600; }
+.ren-nav .pill span { color: var(--red); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.ren-nav .pill[aria-selected="true"] span { color: #ff6961; }
+.no-anim, .no-anim * { transition: none !important; }
+.panel { position: relative; aspect-ratio: 16 / 10; max-height: 58vh; margin: 0 auto; border-radius: var(--r); overflow: hidden; background: #e8e8ed; }
+.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .55s cubic-bezier(.22,1,.36,1); }
+.panel img.on { opacity: 1; }
+.panel.zoning { background: #fff; aspect-ratio: 0.972; height: min(60vh, 640px); width: auto; max-width: 92vw; box-shadow: 0 12px 36px rgba(0,0,0,.06); }
+.panel.zoning img { object-fit: contain; }
+.panel.zoning img.z1 { opacity: 1; }
+.panel.zoning img.z2 { opacity: 0; transition: opacity .6s cubic-bezier(.22,1,.36,1); }
+.panel.zoning.show2f img.z2 { opacity: 1; }
+.panel.plan { background: #fff; aspect-ratio: 1.414; height: min(60vh, 640px); width: auto; max-width: 92vw; }
+.panel.plan img { object-fit: contain; }
+.panel.plan img.p1 { opacity: 1; transition: opacity .65s cubic-bezier(.22,1,.36,1); }
+.panel.plan.show2f img.p1 { opacity: .22; }
+.panel.plan img.p2 { opacity: 0; transform: translateY(-10px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+.panel.plan.show2f img.p2 { opacity: 1; transform: none; }
+.plan-hdr { position: absolute; top: 4.4%; left: 4.2%; z-index: 3; pointer-events: none; text-align: left; }
+.plan-hdr b { display: block; font-size: clamp(16px, 1.55vw, 24px); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: var(--ink); }
+.plan-hdr small { display: block; margin-top: 4px; font-size: clamp(11px, .92vw, 14px); font-weight: 500; color: var(--sub); white-space: nowrap; }
+.plan-hdr.h2f b { color: var(--red); }
+.plan-hdr.h2f { opacity: 0; transition: opacity .4s; }
+.panel.plan.show2f .plan-hdr.h1f { opacity: 0; }
+.panel.plan.show2f .plan-hdr.h2f { opacity: 1; }
+.plan-hdr.h1f { transition: opacity .4s; }
+.plan-ftr { position: absolute; right: 4.2%; bottom: 3.8%; z-index: 3; pointer-events: none; font-size: clamp(10px, .8vw, 13px); font-weight: 600; color: var(--faint); letter-spacing: .04em; }
+.panel.evo { background: #f5f5f7; aspect-ratio: 1920 / 1310; height: min(66vh, 720px); width: auto; max-width: 92vw; box-shadow: 0 20px 60px rgba(0,0,0,.09); border: 1px solid rgba(0,0,0,.06); }
+.panel.evo img { object-fit: contain; opacity: 0; transform: scale(1.035); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); will-change: opacity, transform; }
+.panel.evo img.on { opacity: 1; transform: scale(1); z-index: 1; }
+.panel.evo .badge { position: absolute; top: 18px; left: 20px; z-index: 3; padding: 6px 14px; border-radius: 980px; background: rgba(29,29,31,.82); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .06em; font-variant-numeric: tabular-nums; backdrop-filter: blur(8px); }
+.panel.evo .prog { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(0,0,0,.07); z-index: 3; }
+.panel.evo .prog i { display: block; height: 100%; width: 20%; background: var(--red); transition: width .55s cubic-bezier(.22,1,.36,1); }
+.evo-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.evo-nav .pill { height: 42px; padding: 0 22px; font-size: 16px; font-weight: 600; }
+.evo-nav .pill span { color: var(--red); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.evo-nav .pill[aria-selected="true"] span { color: #ff6961; }
+.specs { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: clamp(36px, 5.5vw, 92px); margin-top: 20px; text-align: center; }
+.specs b { display: block; font-size: clamp(24px, 2.4vw, 36px); font-weight: 700; letter-spacing: -.03em; }
+.specs span { display: block; margin-top: 6px; font-size: 15px; color: var(--sub); }
+
+/* 9. 동선 */
+#route { height: 760vh; background: #000; color: #f5f5f7; }
+#route .steps { position: absolute; left: max(24px, calc(50vw - 560px)); bottom: 9vh; z-index: 1; }
+#route .now { font-size: clamp(36px, 4.4vw, 68px); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; min-height: 1.1em; }
+#route .now span { color: #ff453a; font-variant-numeric: tabular-nums; margin-right: .3em; }
+#route .shade { position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(0,0,0,.7)); }
+#route .map { position: absolute; right: max(24px, calc(50vw - 560px)); bottom: 9vh; width: min(32vw, 400px); border-radius: 16px; overflow: hidden; background: #dce0e5; box-shadow: 0 12px 36px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.35); z-index: 1; }
+#route .map .fl { position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 6px; background: rgba(25,30,36,.85); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; z-index: 2; }
+#route .map svg { display: block; width: 100%; height: auto; }
+footer { padding: 28px 24px 40px; text-align: center; font-size: 12px; color: var(--faint); background: var(--gray); }
+
+@media (max-width: 860px) {
+  #bar nav { display: none; }
+  #why .stick { grid-template-columns: 1fr; gap: 28px; align-content: center; }
+  #why .txt { height: 300px; order: 2; }
+  .specs { grid-template-columns: repeat(2, 1fr); }
+  #route .map { width: 46vw; bottom: auto; top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
-<iframe id="presentation" title="LEGO 팝업 부스 인테리어 설계 원본" src="https://lego-popup-4m8v3n9q.pages.dev/#history" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe>
-<a id="source" class="source" href="https://lego-popup-4m8v3n9q.pages.dev/#history" target="_blank" rel="noopener noreferrer">원본에서 열기 ↗</a>
+<header id="bar">
+  <b>LEGO 팝업 부스</b>
+  <nav aria-label="장 바로가기">
+    <a href="#history">역사</a><a href="#why">선정 이유</a><a href="#keyword">키워드</a><a href="#concept">컨셉</a><a href="#zoning">조닝</a><a href="#plan">평면도</a><a href="#route">동선&amp;3D</a><a href="#renders">렌더링</a>
+  </nav>
+</header>
+
+<main>
+<section id="cover" data-dark aria-label="표지">
+  <div class="stick">
+    <canvas role="img" aria-label="흩어진 브릭이 날아올라 LEGO 글자로 조립되는 장면"></canvas>
+  </div>
+</section>
+
+<section id="toc" aria-label="목차">
+  <div class="stick">
+    <ol></ol>
+  </div>
+</section>
+
+<section id="history" data-dark aria-label="레고의 역사">
+  <div class="stick">
+    <canvas role="img" aria-label="1932년 목공소에서 1958년 브릭 특허까지 이어지는 영상"></canvas>
+    <div class="shade"></div>
+    <div class="intro"><h2>나무 장난감에서 세계로.</h2><p>1932년부터 1978년까지, 레고가 자라 온 시간.</p></div>
+    <div class="yr" aria-live="polite"><b></b><p></p></div>
+    <div id="figbg" aria-hidden="true">
+      <b>19</b><b>78</b>
+      <p>표정과 팔다리를 가진 미니피겨가 태어나다</p>
+      <img class="mfig f1" src="img/fig_pose1.png" alt="앉아 있는 레고 미니피겨">
+      <img class="mfig f2" src="img/fig_pose3.png" alt="만세 포즈 레고 미니피겨">
+      <img class="mfig f3" src="img/fig_pose2.png" alt="달리는 레고 미니피겨">
+    </div>
+  </div>
+</section>
+
+<section id="why" aria-label="레고 선정 이유">
+  <div class="head"><h2>왜 레고인가.</h2><p>추억과 몰입, 그리고 취향. 레고는 세 가지를 한 번에 움직입니다.</p></div>
+  <div class="steps">
+    <div class="stick">
+      <div class="txt"><div class="bars"><i></i><i></i><i></i></div></div>
+      <div class="pics"></div>
+    </div>
+  </div>
+</section>
+
+<section id="keyword" aria-label="디자인 키워드">
+  <div class="stick">
+    <canvas aria-hidden="true"></canvas>
+    <div class="t"><h2><span>끼우고,</span> <span>잇고,</span> <span>넓힌다.</span></h2><p aria-live="polite"></p></div>
+  </div>
+</section>
+
+<section id="concept" aria-label="컨셉 — 동심 속으로">
+  <div class="orbit" id="conOrbit" aria-hidden="true"></div>
+  <div class="fade-btm" aria-hidden="true"></div>
+  <svg class="word-svg" id="conSvg" aria-hidden="true"><text id="conWord" x="0" y="0">Connect</text></svg>
+  <p class="lbl" id="conLbl">CONNECT · 동심 속으로, 한 조각의 여정</p>
+</section>
+
+<!-- 조닝·평면도·스케치업·렌더링·판넬: 지금은 임시 이미지. 받은 이미지로 src만 바꾸면 된다 -->
+<section id="zoning" class="gray" aria-label="조닝">
+  <div class="head"><h2>1층과 복층이 맞물리는 입체 조닝.</h2></div>
+  <div class="zon-mid">
+    <div class="tabs" role="tablist" aria-label="층별 조닝">
+      <button class="pill" role="tab" aria-selected="true" aria-controls="zpanel">1층 조닝</button>
+      <button class="pill" role="tab" aria-selected="false" aria-controls="zpanel">2층 조닝</button>
+    </div>
+    <div class="panel zoning round" id="zpanel" role="tabpanel">
+      <img class="z1 on" src="img/zoning_1f.jpg" alt="1층 조닝 다이어그램">
+      <img class="z2" src="img/zoning_2f.jpg?v=2" alt="2층 조닝 다이어그램">
+    </div>
+  </div>
+</section>
+
+<section id="plan" aria-label="평면도">
+  <div class="head"><h2>12,000 × 9,000 mm 안에<br>두 개의 층.</h2></div>
+  <div class="plan-mid">
+    <div class="tabs" role="tablist" aria-label="층">
+      <button class="pill" role="tab" aria-selected="true" aria-controls="ppanel">1층</button>
+      <button class="pill" role="tab" aria-selected="false" aria-controls="ppanel">2층</button>
+    </div>
+    <div class="panel plan round" id="ppanel" role="tabpanel">
+      <img class="p1 on" src="img/plan1.jpg?v=3" alt="1층 평면도">
+      <img class="p2" src="img/plan2_overlay.png?v=3" alt="2층 평면도">
+      <div class="plan-hdr h1f"><b>1F FLOOR PLAN</b><small>12,000 × 9,000 mm &nbsp;|&nbsp; 입구 터널 · 중간 전시관 · 판매 진열대 · 인포 · 카운터 · 계단</small></div>
+      <div class="plan-hdr h2f"><b>2F MEZZANINE PLAN</b><small>+2,200 mm &nbsp;|&nbsp; 2층 체험존 (1층 기준 위치 오버레이)</small></div>
+      <div class="plan-ftr">LEGO POP-UP BOOTH &nbsp;|&nbsp; UNIT: mm</div>
+    </div>
+  </div>
+  <div class="wrap specs">
+    <div><b>12,000 × 9,000</b><span>바닥 (mm)</span></div>
+    <div><b>2,200 / 1,800</b><span>1층 · 2층 높이 (mm)</span></div>
+    <div><b>4,000</b><span>총 높이 (mm)</span></div>
+    <div><b>2</b><span>층</span></div>
+  </div>
+</section>
+
+<section id="route" data-dark aria-label="동선">
+  <div class="stick">
+    <canvas role="img" aria-label="입구에서 2층까지 걸어가는 워크스루 영상"></canvas>
+    <div class="shade"></div>
+    <div class="steps"><p class="now" aria-live="polite"></p></div>
+    <div class="map" aria-hidden="true">
+      <span class="fl" id="routeFloor">1F</span>
+      <svg viewBox="0 0 1000 750"><image id="routeImg" href="img/walkmap_1f.png" width="1000" height="750"/><polyline fill="none" stroke="#c91a09" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/><circle r="16" fill="#c91a09" stroke="#fff" stroke-width="5"/></svg>
+    </div>
+  </div>
+</section>
+
+<section id="model" class="gray" aria-label="시행착오 및 스케치업 3D">
+  <div class="head"><h2>시행착오 끝에 완성된 공간.</h2></div>
+  <div class="evo-mid">
+    <div class="panel evo round" id="epanel" role="tabpanel">
+      <span class="badge" id="evoBadge">STEP 01 / 05</span>
+      <img class="on" src="img/evo_01.png" alt="01 초기 매스">
+      <img src="img/evo_02.png" alt="02 복층 구조">
+      <img src="img/evo_03.png" alt="03 브릭 터널">
+      <img src="img/evo_04.png" alt="04 디테일 01">
+      <img src="img/evo_05.png" alt="05 최종 본">
+      <div class="prog"><i id="evoProg"></i></div>
+    </div>
+  </div>
+  <div class="evo-nav" role="tablist" aria-label="설계 발전 단계">
+    <button class="pill" role="tab" aria-selected="true" aria-controls="epanel"><span>01</span>초기 매스</button>
+    <button class="pill" role="tab" aria-selected="false" aria-controls="epanel"><span>02</span>복층 구조</button>
+    <button class="pill" role="tab" aria-selected="false" aria-controls="epanel"><span>03</span>브릭 터널</button>
+    <button class="pill" role="tab" aria-selected="false" aria-controls="epanel"><span>04</span>디테일 01</button>
+    <button class="pill" role="tab" aria-selected="false" aria-controls="epanel"><span>05</span>최종 본</button>
+  </div>
+</section>
+
+<section id="renders" aria-label="렌더링">
+  <div class="head"><h2>RENDERING</h2></div>
+  <div class="ren-mid">
+    <div class="ren-stage at-end" id="rstage" role="tabpanel" aria-label="스케치업 컷에서 렌더링으로 전환 비교">
+      <img class="cut" id="renCut" src="img/ren_01_cut.jpg" alt="메인 스케치업 컷">
+      <img class="ren" id="renFin" src="img/ren_01_render.jpg" alt="메인 렌더링">
+      <span class="tag l" id="renTagL">SKETCHUP 3D</span>
+      <span class="tag r" id="renTagR" style="opacity:0">RENDER</span>
+      <div class="wipe-bar"><div class="knob">‹›</div></div>
+    </div>
+  </div>
+  <div class="ren-nav" role="tablist" aria-label="렌더링 뷰 선택">
+    <button class="pill" role="tab" aria-selected="true" aria-controls="rstage"><span>01</span>메인 뷰</button>
+    <button class="pill" role="tab" aria-selected="false" aria-controls="rstage"><span>02</span>측면 1 뷰</button>
+    <button class="pill" role="tab" aria-selected="false" aria-controls="rstage"><span>03</span>측면 2 뷰</button>
+    <button class="pill" role="tab" aria-selected="false" aria-controls="rstage"><span>04</span>후면 뷰</button>
+    <button class="pill" role="tab" aria-selected="false" aria-controls="rstage"><span>05</span>터널 뷰</button>
+    <button class="pill" role="tab" aria-selected="false" aria-controls="rstage"><span>06</span>전시장 뷰</button>
+    <button class="pill" role="tab" aria-selected="false" aria-controls="rstage"><span>07</span>키오스크 뷰</button>
+    <button class="pill" role="tab" aria-selected="false" aria-controls="rstage"><span>08</span>카운터 뷰</button>
+    <button class="pill" role="tab" aria-selected="false" aria-controls="rstage"><span>09</span>2층 뷰</button>
+  </div>
+</section>
+</main>
+<footer>LEGO 팝업 부스 인테리어 설계 발표. 레고는 LEGO Group의 상표이며, 이 페이지는 학습용 설계안입니다.</footer>
+
+<script src="shared/walk.js"></script>
 <script>
-const origin='https://lego-popup-4m8v3n9q.pages.dev/';
-const sections=new Set(['cover','toc','history','why','keyword','concept','zoning','plan','route','model','renders']);
-function sync(){
-  const key=location.hash.slice(1);
-  const url=origin+'#'+(sections.has(key)?key:'history');
-  const frame=document.getElementById('presentation');
-  if(frame.getAttribute('src')!==url)frame.src=url;
-  document.getElementById('source').href=url;
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ramp = (v, a, b) => clamp((v - a) / (b - a));
+const ease = t => 1 - Math.pow(1 - t, 3);
+const smooth = t => t * t * (3 - 2 * t);
+console.assert(ramp(5, 0, 10) === .5 && ramp(-1, 0, 1) === 0 && ramp(2, 0, 1) === 1, 'ramp');
+
+// 섹션 안에서 스크롤이 얼마나 지났는지 (0~1)
+const prog = s => { const r = s.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+const seen = s => { const r = s.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+
+// 프레임 묶음: 메인 스레드 부하를 줄여 3장씩 순차 디코딩
+function frames(dir, n, conc = 3) {
+  const f = Array(n); let next = 0, started = false;
+  const one = () => { if (next >= n) return; const k = next++, m = new Image(); m.decoding = 'async'; m.src = `${dir}/${String(k + 1).padStart(3, '0')}.jpg`;
+    m.decode().then(() => { f[k] = m; wake(); one(); }, () => { one(); }); };
+  return { n, start() { if (started) return; started = true; for (let k = 0; k < conc; k++) one(); },
+    at(k) { for (let d = 0; d < n; d++) { if (f[k - d]) return f[k - d]; if (f[k + d]) return f[k + d]; } } };
 }
-sync();
-window.addEventListener('hashchange',sync);
+function fit(cv, opaque = false) {
+  const r = Math.min(devicePixelRatio, opaque ? 1.25 : 1.5);
+  let w = Math.round(cv.clientWidth * r), h = Math.round(cv.clientHeight * r);
+  if (opaque && w > 1920) { h = Math.round(h * (1920 / w)); w = 1920; }
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv._ctx = null; }
+  return cv._ctx || (cv._ctx = cv.getContext('2d', { alpha: !opaque }));
+}
+function cover(cv, m, guard, bg) { // 화면을 꽉 채우되, guard가 있으면 가운데 그 폭은 잘리지 않게
+  const x = fit(cv, true), W = cv.width, H = cv.height, key = W + 'x' + H; if (!m || (cv._m === m && cv._k === key)) return;
+  cv._m = m; cv._k = key; x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  let s = Math.max(W / m.width, H / m.height); if (guard) s = Math.min(s, W / (m.width * guard));
+  x.drawImage(m, (W - m.width * s) / 2, (H - m.height * s) / 2, m.width * s, m.height * s);
+}
+
+/* 1. 표지 */
+const COV = frames('frames', 182, 4), covS = $('#cover'), covC = $('canvas', covS);
+function drawCover(p) {
+  cover(covC, COV.at(Math.round(ramp(p, 0, .92) * 181)), .5, '#a23214');
+}
+
+/* 2. 목차: 글자 자체가 화면 */
+const TOC = [['01', '레고의 역사', 'history'], ['02', '레고 선정 이유', 'why'], ['03', '디자인 키워드', 'keyword'], ['04', '컨셉', 'concept'], ['05', '조닝', 'zoning'], ['06', '평면도', 'plan'], ['07', '동선&스케치업3D', 'route'], ['08', '렌더링', 'renders']];
+const tocS = $('#toc'), tocL = $('ol', tocS);
+tocL.innerHTML = TOC.map(([n, t, id]) => `<li><a href="#${id}"><small>${n}</small>${t}</a></li>`).join('');
+const tocI = $$('li', tocL);
+function drawToc(p) {
+  const k = p * (TOC.length - 1), at = Math.round(k), li = tocI[0].offsetHeight;
+  tocL.style.transform = `translateY(${(TOC.length - 1) / 2 * li - k * li}px)`;
+  tocI.forEach((e, i) => { e.classList.toggle('on', i === at); e.classList.toggle('hold', i < at); });
+}
+
+/* 3. 역사: 1932~1958 영상, 끝에 1978 경량 3포즈 미니피겨 */
+const HIS = frames('film', 480), hisS = $('#history'), hisC = $('canvas', hisS), yrB = $('.yr b', hisS), yrP = $('.yr p', hisS), hisI = $('.intro', hisS);
+const YEARS = [[0, '1932', '덴마크 빌룬의 목공소에서 나무 장난감을 만들기 시작하다'], [244, '1949', '서로 끼울 수 있는 플라스틱 브릭을 처음 내놓다'], [374, '1958', '지금의 스터드와 튜브 결합 방식으로 특허를 출원하다']];
+const VEND = .74, figbg = $('#figbg');
+let figKey = '';
+function drawHistory(p, on) {
+  const k = Math.round(ramp(p, .06, VEND) * 479); cover(hisC, HIS.at(k), 0, '#000');
+  hisI.style.opacity = 1 - ramp(p, .03, .07);
+  const y = YEARS.filter(v => v[0] <= k).pop(), yo = ramp(p, .06, .09);
+  if (yrB.textContent !== y[1]) { yrB.textContent = y[1]; yrP.textContent = y[2]; }
+  $('.yr', hisS).style.opacity = yo * (1 - ramp(p, VEND - .02, VEND));
+  const fo = on ? ramp(p, VEND, VEND + .04) : 0;
+  const r3 = v => Math.round(v * 1000) / 1000, o = r3(fo), n = r3(smooth(ramp(p, VEND + .03, VEND + .12))), key = o + ',' + n;
+  if (key === figKey) return;
+  figKey = key;
+  figbg.style.visibility = o ? 'visible' : 'hidden';
+  figbg.classList.toggle('on', o > 0);
+  figbg.style.opacity = o;
+  figbg.style.setProperty('--n', n);
+}
+
+/* 4. 선정 이유 */
+const WHY = [
+  ['감성과 타겟', '어른의 동심과<br>세대를 잇다', ['#키덜트', '#향수', '#세대공감'], '바쁜 어른에게는 따뜻한 추억을, 부모와 아이에게는 장벽 없는 공감의 매개체가 됩니다.', ['img/why_01_family.jpg']],
+  ['경험과 가치', '손끝의 몰입,<br>완성의 성취', ['#무한한_창의성', '#디지털디톡스', '#성취감'], '스마트폰에서 벗어나 브릭을 맞추는 아날로그 몰입으로 나만의 결과물을 완성합니다.', ['img/r-scatter.png']],
+  ['공간과 트렌드', '참여로 완성되는<br>취향의 오브제', ['#인터랙티브', '#오브제', '#취향표현'], '보는 전시를 넘어 직접 만지고 참여하며, 인테리어 오브제로 개성을 드러내는 공간에 최적화됩니다.', ['img/why_03_castle.jpg']]];
+const whyS = $('#why .steps'), whyT = $('#why .txt'), whyP = $('#why .pics'), bars = $$('#why .bars i');
+WHY.forEach(([ax, h, tags, line], i) => whyT.insertAdjacentHTML('afterbegin', `<div class="s" data-i="${i}"><p class="ax"><span>0${i + 1}</span>${ax}</p><h3>${h}</h3><p>${line}</p><ul>${tags.map(t => `<li>${t}</li>`).join('')}</ul></div>`));
+const whyImgs = WHY.map(w => w[4].map(src => { const m = new Image(); m.src = src; m.alt = ''; whyP.append(m); return m; }));
+const whyX = $$('.s', whyT).sort((a, b) => a.dataset.i - b.dataset.i);
+function drawWhy(p) {
+  const k = clamp(p * 3, 0, 2.999), i = Math.floor(k), f = k - i;
+  whyX.forEach((e, j) => e.classList.toggle('on', j === i));
+  bars.forEach((b, j) => b.style.setProperty('--f', j < i ? 1 : j > i ? 0 : f));
+  const sub = whyImgs[i].length > 1 && f > .5 ? 1 : 0; // 02는 흩어진 브릭에서 완성된 테이블로
+  whyImgs.flat().forEach(m => m.classList.toggle('on', m === whyImgs[i][sub]));
+}
+
+/* 5. 디자인 키워드: 브릭 하나를 끼우고(조립), 옆으로 잇고(연결), 벽으로 넓힌다(확장) */
+const keyS = $('#keyword'), keyC = $('canvas', keyS), keyW = $$('h2 span', keyS), keyP = $('.t p', keyS);
+const KEYS = ['조립. 부품이 만나는 순간을 공간의 장면으로.', '연결. 전시와 체험을 하나의 흐름으로.', '확장. 같은 모듈을 반복해 새로운 규모로.'];
+const BR = []; // [열(스터드 단위 x), 줄, 시작, 방식]
+for (let r = -22; r <= 22; r++) for (let c = -26; c <= 26; c++) {
+  const x = c * 4 + (r & 1 ? 2 : 0), d = Math.hypot(x / 4, r * 1.2);
+  if (r === 0 && c === 0) BR.push([x, r, -1, 'base']);
+  else if (r === 1 && x === 2) BR.push([x, r, .03, 'drop']);
+  else if ((r === 0 || r === 1) && Math.abs(x) <= 22) BR.push([x, r, .3 + Math.abs(x) / 22 * .22, 'slide']);
+  else BR.push([x, r, Math.min(.6 + d * .014, .97), 'grow']);
+}
+let keyGrad = null, keyGradH = 0;
+function drawKeyword(p) {
+  const x = fit(keyC), W = keyC.width, H = keyC.height; x.clearRect(0, 0, W, H);
+  const ph = p < .28 ? 0 : p < .58 ? 1 : 2;
+  keyW.forEach((s, i) => s.classList.toggle('on', i <= ph));
+  if (keyP.textContent !== KEYS[ph]) keyP.textContent = KEYS[ph];
+  const u = Math.min(W, H) * .05 * (1 - .78 * ease(ramp(p, .58, .98))), cx = W / 2 - 2 * u, cy = H * .64;
+  const bw = 4 * u - Math.max(2, u * .08), bh = 1.2 * u, sw = .6 * u, sh = .21 * u;
+  for (const [c, r, t0, how] of BR) {
+    let k = how === 'base' ? 1 : ramp(p, t0, t0 + (how === 'drop' ? .2 : .07)); if (!k) continue;
+    let dx = 0, dy = 0, a = 1;
+    if (how === 'drop') { dy = -(1 - ease(k)) * H * .45; if (k === 1) dy = 0; }
+    if (how === 'slide') { dx = Math.sign(c || 1) * (1 - ease(k)) * 8 * u; a = k; }
+    if (how === 'grow') { dy = -(1 - ease(k)) * 2 * u; a = k; }
+    const X = cx + c * u + dx, Y = cy - r * bh + dy;
+    if (X > W || X + bw < 0 || Y > H || Y + bh + sh < 0) continue;
+    x.globalAlpha = a; x.fillStyle = how === 'drop' ? '#c91a09' : '#d2d2d7';
+    x.fillRect(X, Y, bw, bh);
+    for (let s = 0; s < 4; s++) x.fillRect(X + (s + .5) * u - sw / 2, Y - sh, sw, sh);
+  }
+  x.globalAlpha = 1;
+  if (!keyGrad || keyGradH !== H) {
+    keyGradH = H;
+    keyGrad = x.createLinearGradient(0, 0, 0, H * .50);
+    keyGrad.addColorStop(0, '#fff'); keyGrad.addColorStop(.78, 'rgba(255,255,255,.92)'); keyGrad.addColorStop(1, 'rgba(255,255,255,0)');
+  }
+  x.fillStyle = keyGrad; x.fillRect(0, 0, W, H * .50);
+}
+
+/* 6. 컨셉: 34개 3D 레고 브릭 3회전 아르키메데스 나선 티커 (48 세그먼트 큐빅 베지어) */
+(function initConceptSpiral() {
+  const sec = $('#concept'), orbit = $('#conOrbit'), svg = $('#conSvg'), word = $('#conWord'), lbl = $('#conLbl');
+  const N = 34, REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ORDER = [0, 5, 9, 2, 7, 1, 6, 10, 3, 8, 4];
+  const BRICKS = [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12].map(n => `img/bricks-cut/b${String(n).padStart(2, '0')}.png`);
+  const tiles = [];
+  for (let i = 0; i < N; i++) {
+    const el = document.createElement('div');
+    el.className = 'tile';
+    el.style.backgroundImage = `url("${BRICKS[ORDER[i % ORDER.length]]}")`;
+    orbit.appendChild(el);
+    tiles.push(el);
+  }
+
+  function buildSpiralPath(cx, cy, rx, ry) {
+    const A = 6 * Math.PI, segs = 48, h = 1 / segs;
+    const pt = t => { const a = A * t, f = 1 - 0.95 * t; return [cx + Math.cos(a) * rx * f, cy + Math.sin(a) * ry * f]; };
+    const dp = t => { const a = A * t, f = 1 - 0.95 * t; return [rx * (-Math.sin(a) * A * f - 0.95 * Math.cos(a)), ry * (Math.cos(a) * A * f - 0.95 * Math.sin(a))]; };
+    const r2 = v => Math.round(v * 100) / 100;
+    const p0 = pt(0);
+    let d = `M ${r2(p0[0])} ${r2(p0[1])}`;
+    for (let i = 0; i < segs; i++) {
+      const t0 = i * h, t1 = (i + 1) * h;
+      const a0 = pt(t0), a1 = pt(t1), v0 = dp(t0), v1 = dp(t1);
+      const c1x = a0[0] + v0[0] * h / 3, c1y = a0[1] + v0[1] * h / 3;
+      const c2x = a1[0] - v1[0] * h / 3, c2y = a1[1] - v1[1] * h / 3;
+      d += ` C ${r2(c1x)} ${r2(c1y)}, ${r2(c2x)} ${r2(c2y)}, ${r2(a1[0])} ${r2(a1[1])}`;
+    }
+    return `path("${d}")`;
+  }
+
+  function layout() {
+    const W = sec.clientWidth, H = sec.clientHeight;
+    if (!W || !H) return;
+    const phone = W < 820 && H > W;
+    const s = Math.max(0.42, Math.min(W / 1440, H / 900));
+    const rx = phone ? W * 0.62 : 470 * s, ry = rx;
+    const cx = W * 0.5, cy = H * (phone ? 0.42 : 0.44);
+    const tileSz = phone ? Math.round(Math.min(W * 0.115, 60)) : Math.round(74 * s);
+
+    sec.style.setProperty('--spiral-path', buildSpiralPath(cx, cy, rx, ry));
+    sec.style.setProperty('--tile-sz', tileSz + 'px');
+
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const pad = phone ? Math.max(8, W * 0.02) : 12 * Math.max(W / 1440, 0.6);
+    const rpad = phone ? pad : 25 * Math.max(W / 1440, 0.6);
+    word.setAttribute('x', '0'); word.setAttribute('y', '0');
+    word.style.fontSize = '100px';
+    const len100 = word.getComputedTextLength() || 500;
+    let fs = ((W - pad - rpad) / len100) * 100;
+    if (!phone) fs = Math.min(fs, H * 0.50);
+    word.style.fontSize = fs.toFixed(2) + 'px';
+    const bbox = word.getBBox();
+    const xPos = pad - bbox.x;
+    const baseline = H + 0.04 * fs;
+    const capTop = baseline - 0.727 * fs;
+    word.setAttribute('x', xPos.toFixed(2));
+    word.setAttribute('y', baseline.toFixed(2));
+
+    const lblSz = phone ? 12 : Math.max(12, 21 * s);
+    lbl.style.fontSize = lblSz.toFixed(1) + 'px';
+    lbl.style.left = (phone ? Math.max(16, W * 0.045) : Math.max(16, 40 * W / 1440)).toFixed(1) + 'px';
+    lbl.style.top = (phone ? capTop - 12 - 0.8 * lblSz : capTop - Math.max(8, 11 * s) - 0.8 * lblSz).toFixed(1) + 'px';
+  }
+
+  let base = 0, push = 0, lastT = 0, introStart = 0, started = false, visible = false, spiralRaf = 0, layoutRaf = 0;
+  function paint(now) {
+    spiralRaf = 0;
+    if (!visible) return;
+    const dt = lastT ? Math.min(40, now - lastT) : 16;
+    lastT = now;
+    if (!REDUCED) {
+      base += 0.001 * dt;
+      if (Math.abs(push) > 0.0001) {
+        const step = push * (1 - Math.exp(-dt / 110));
+        base += step; push -= step;
+      } else push = 0;
+    }
+    const elapsed = introStart ? (now - introStart) : 9999;
+    const inIntro = !REDUCED && elapsed < 1950;
+    for (let i = 0; i < N; i++) {
+      const d = (((base + i * 100 / N) % 100) + 100) % 100;
+      const baseOp = Math.min(1, d / 10, (100 - d) / 10);
+      const t = tiles[i];
+      if (inIntro) {
+        const delay = (d / 100) * 1100;
+        const k = clamp((elapsed - delay) / 850, 0, 1);
+        const e = Math.sin(k * Math.PI / 2);
+        t.style.offsetDistance = Math.max(0, d - 2.4 * (1 - e)).toFixed(3) + '%';
+        t.style.opacity = (baseOp * e).toFixed(3);
+        t.style.scale = (0.85 + 0.15 * e).toFixed(4);
+      } else {
+        t.style.offsetDistance = d.toFixed(3) + '%';
+        t.style.opacity = baseOp.toFixed(3);
+        t.style.scale = '1';
+      }
+      t.style.zIndex = 1 + Math.floor(d / 10);
+    }
+    if (!REDUCED && visible) spiralRaf = requestAnimationFrame(paint);
+  }
+
+  function resumeSpiral() {
+    if (!started) {
+      started = true;
+      layout();
+      introStart = performance.now();
+      sec.classList.add('ready');
+    }
+    lastT = 0;
+    if (!spiralRaf) spiralRaf = requestAnimationFrame(paint);
+  }
+
+  // 폰트 로드 대기 (최대 1.5s 폴백) 후 레이아웃 + 화면에 보일 때만 rAF 실행 (오프스크린 CPU 0%)
+  const readyFonts = Promise.race([
+    Promise.all([document.fonts.load('600 100px "Inter Display"'), document.fonts.load('400 21px "Geist Mono"')]),
+    new Promise(r => setTimeout(r, 1500))
+  ]);
+  readyFonts.then(() => {
+    layout();
+    const io = new IntersectionObserver(ents => {
+      visible = ents.some(e => e.isIntersecting);
+      if (visible) resumeSpiral();
+      else if (spiralRaf) { cancelAnimationFrame(spiralRaf); spiralRaf = 0; }
+    }, { threshold: 0.02 });
+    io.observe(sec);
+  });
+
+  addEventListener('resize', () => {
+    if (layoutRaf) return;
+    layoutRaf = requestAnimationFrame(() => { layoutRaf = 0; layout(); });
+  });
+  // 섹션이 화면에 보일 때 마우스 휠 입력으로 나선 속도 가속
+  addEventListener('wheel', e => {
+    if (REDUCED || !seen(sec)) return;
+    let dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 16;
+    else if (e.deltaMode === 2) dy *= innerHeight;
+    push += clamp(dy, -400, 400) * 0.0043;
+  }, { passive: true });
+})();
+
+/* 9. 동선: 블렌더 프리비즈 + 1F/2F 자동 전환 직교 지도 */
+const WLK = frames('walk', 495, 2), rouS = $('#route'), rouC = $('canvas', rouS), rouN = $('.now', rouS), line = $('#route polyline'), dot = $('#route circle'), rImg = $('#routeImg'), rFl = $('#routeFloor');
+const STEPS = ['입구 터널', '중앙 전시장', '1층 판매·인포존', '계단', '2층 체험존'];
+const WN = WALK.xy.length, F2 = WALK.floor2Start ?? 431;
+let curFl = '1F';
+function drawRoute(p) {
+  const k = Math.round(p * (WN - 1)); cover(rouC, WLK.at(k), 0, '#000');
+  const st = WALK.stage.filter(s => s <= k).length - 1, txt = `<span>${st + 1}</span>${STEPS[st]}`;
+  if (rouN.innerHTML !== txt) rouN.innerHTML = txt;
+  const is2F = k >= F2;
+  const fl = is2F ? '2F' : '1F';
+  if (curFl !== fl) {
+    curFl = fl;
+    rImg.setAttribute('href', is2F ? 'img/walkmap_2f.png' : 'img/walkmap_1f.png');
+    if (rFl) rFl.textContent = fl;
+  }
+  const startIdx = is2F ? F2 : 0;
+  const pts = WALK.xy.slice(startIdx, k + 1);
+  line.setAttribute('points', pts.map(q => q.join(',')).join(' '));
+  const curPt = WALK.xy[k];
+  dot.setAttribute('cx', curPt[0]); dot.setAttribute('cy', curPt[1]);
+}
+
+/* 조닝·평면도 탭 (클릭 + 키보드 ↓/↑ 전환 지원) */
+function tabs(sec, onPick) {
+  const bs = $$('[role=tab]', sec), ims = $$('.panel img', sec);
+  const pick = (i, instant = false) => {
+    if (instant) sec.classList.add('no-anim');
+    bs.forEach((b, j) => { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; });
+    ims.forEach((m, j) => m.classList.toggle('on', i === j));
+    onPick?.(i);
+    if (instant) { void sec.offsetWidth; sec.classList.remove('no-anim'); }
+  };
+  bs.forEach((b, i) => { b.onclick = () => pick(i); b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); const n = (i + d + bs.length) % bs.length; pick(n); bs[n].focus(); } }; });
+  pick(0, true);
+  return pick;
+}
+const conS = $('#concept'), zonS = $('#zoning'), planS = $('#plan'), modS = $('#model'), renS = $('#renders');
+let zonIdx = 0, planIdx = 0, evoIdx = 0;
+const EVO_COUNT = 5;
+const zonPick = tabs(zonS, i => { zonIdx = i; $('#zpanel').classList.toggle('show2f', i === 1); });
+const planPick = tabs(planS, i => { planIdx = i; $('#ppanel').classList.toggle('show2f', i === 1); });
+const evoPick = tabs(modS, i => {
+  evoIdx = i;
+  $('#evoBadge').textContent = `STEP 0${i + 1} / 0${EVO_COUNT}`;
+  $('#evoProg').style.width = `${((i + 1) / EVO_COUNT) * 100}%`;
+});
+
+/* 렌더링 Before/After 스캐너 와이프 (↓ 키로 바가 지나가며 컷 → 랜더 전환, 4종류 순차 진행) */
+const RENDERS = [
+  { name: '01 메인 뷰', cut: 'img/ren_01_cut.jpg', ren: 'img/ren_01_render.jpg', ratio: 1.497 },
+  { name: '02 측면 1 뷰', cut: 'img/ren_02_cut.png', ren: 'img/ren_02_render.jpg', ratio: 1.278 },
+  { name: '03 측면 2 뷰', cut: 'img/ren_03_cut.png', ren: 'img/ren_03_render.jpg', ratio: 1.333 },
+  { name: '04 후면 뷰', cut: 'img/ren_04_cut.png', ren: 'img/ren_04_render.png', ratio: 1.537 },
+  { name: '05 터널 뷰', cut: 'img/ren_05_cut.png?v=2', ren: 'img/ren_05_render.png?v=3', ratio: 1.521 },
+  { name: '06 전시장 뷰', cut: 'img/ren_06_cut.png?v=2', ren: 'img/ren_06_render.png?v=2', ratio: 1.542 },
+  { name: '07 키오스크 뷰', cut: 'img/ren_07_cut.png?v=2', ren: 'img/ren_07_render.png?v=2', ratio: 1.551 },
+  { name: '08 카운터 뷰', cut: 'img/ren_08_cut.png?v=2', ren: 'img/ren_08_render.png?v=2', ratio: 1.544 },
+  { name: '09 2층 뷰', cut: 'img/ren_09_cut.png?v=2', ren: 'img/ren_09_render.png?v=2', ratio: 1.765 }
+];
+// 미리 로드해 두어 전환 시 깜빡임 방지
+RENDERS.forEach(r => { new Image().src = r.cut; new Image().src = r.ren; });
+const rStage = $('#rstage'), rCut = $('#renCut'), rFin = $('#renFin'), rTagL = $('#renTagL'), rTagR = $('#renTagR');
+const rTabs = $$('#renders [role=tab]');
+let renIdx = 0, renWipe = 0, renRaf = 0; // renWipe: 0(컷) ~ 100(랜더)
+
+function setWipe(pct, keepBar = false) {
+  renWipe = clamp(pct, 0, 100);
+  rStage.style.setProperty('--wipe', renWipe.toFixed(2) + '%');
+  rStage.classList.toggle('at-end', !keepBar && (renWipe <= 0.5 || renWipe >= 99.5));
+  rTagL.style.opacity = renWipe < 85 ? 1 : 0;
+  rTagR.style.opacity = renWipe > 15 ? 1 : 0;
+}
+function animWipeTo(target, dur = 1150) {
+  if (renRaf) { cancelAnimationFrame(renRaf); renRaf = 0; }
+  const start = renWipe, dist = target - start;
+  if (Math.abs(dist) < 0.2) { setWipe(target); return; }
+  const t0 = performance.now();
+  const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const tick = now => {
+    const t = clamp((now - t0) / dur, 0, 1);
+    setWipe(start + dist * easeIO(t), t < 1);
+    if (t < 1) renRaf = requestAnimationFrame(tick);
+    else { renRaf = 0; setWipe(target, false); }
+  };
+  renRaf = requestAnimationFrame(tick);
+}
+function renPick(i, initialWipe = 0, instant = false) {
+  if (renRaf) { cancelAnimationFrame(renRaf); renRaf = 0; }
+  if (instant && renIdx === i && Math.abs(renWipe - initialWipe) < 0.5) return;
+  renIdx = i;
+  rTabs.forEach((b, j) => { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; });
+  const item = RENDERS[i];
+  const apply = () => {
+    rStage.style.aspectRatio = String(item.ratio);
+    rCut.src = item.cut; rCut.alt = `${item.name} 스케치업 컷`;
+    rFin.src = item.ren; rFin.alt = `${item.name} 렌더링`;
+    setWipe(initialWipe, false);
+  };
+  if (instant) {
+    rStage.classList.add('no-anim');
+    rStage.classList.remove('swap');
+    apply();
+    void rStage.offsetWidth;
+    rStage.classList.remove('no-anim');
+    return;
+  }
+  rStage.classList.add('swap');
+  setTimeout(() => { apply(); rStage.classList.remove('swap'); }, 150);
+}
+rTabs.forEach((b, i) => { b.onclick = () => renPick(i, 0); });
+// 마우스/터치 드래그로도 와이프 바 직접 조작 가능
+let dragging = false;
+const dragAt = clientX => {
+  const r = rStage.getBoundingClientRect();
+  setWipe(((r.right - clientX) / r.width) * 100, true);
+};
+rStage.addEventListener('pointerdown', e => {
+  if (renRaf) { cancelAnimationFrame(renRaf); renRaf = 0; }
+  dragging = true; rStage.setPointerCapture(e.pointerId); dragAt(e.clientX);
+});
+rStage.addEventListener('pointermove', e => { if (dragging) dragAt(e.clientX); });
+rStage.addEventListener('pointerup', () => { dragging = false; setWipe(renWipe, false); });
+rStage.addEventListener('pointercancel', () => { dragging = false; setWipe(renWipe, false); });
+setWipe(0, false);
+
+/* 그리기 반복: 화면에 보이는 장면만 */
+const SCENES = [[covS, drawCover], [tocS, drawToc], [hisS, drawHistory], [whyS, drawWhy], [keyS, drawKeyword], [rouS, drawRoute]];
+let raf = 0;
+const SP = new Map(); // 휠 한 칸씩 툭툭 넘어가지 않도록 스크롤 위치를 부드럽게 따라간다
+function frame() {
+  raf = 0; let moving = false;
+  for (const [s, f] of SCENES) {
+    const t = prog(s), c0 = SP.get(s) ?? t, c = Math.abs(t - c0) < 3e-4 ? t : c0 + (t - c0) * .2;
+    SP.set(s, c); if (c !== t) moving = true;
+    const on = seen(s); if (on || s === hisS) f(c, on);
+  }
+  if (moving) wake();
+}
+function wake() { raf ||= requestAnimationFrame(frame); }
+addEventListener('scroll', wake, { passive: true });
+addEventListener('resize', wake);
+COV.start();
+addEventListener('load', () => {
+  HIS.start();
+  setTimeout(() => WLK.start(), 1200);
+});
+
+/* 상단 바: 지금 장 표시, 어두운 장에서는 어둡게 + 페이지 진입 시 3초 발표 멈춤(홀드) */
+const secs = $$('main > section'), links = $$('#bar a');
+const bar = $('#bar');
+const HOLD_MS = 1000;
+let lastSecId = secs[0]?.id || '', holdUntil = 0, holdY = 0, holdRaf = 0;
+let tocIdx = 0, tocLock = 0, hisIdx = 0, hisRaf = 0;
+
+let glideRaf = 0;
+function stopGlide() { if (glideRaf) { cancelAnimationFrame(glideRaf); glideRaf = 0; } }
+function clearHold() {
+  stopGlide();
+  holdUntil = 0;
+  if (holdRaf) { cancelAnimationFrame(holdRaf); holdRaf = 0; }
+  bar.style.setProperty('--hold', 0);
+}
+function startHold(sec, glideMs = 0) {
+  clearHold();
+  holdY = sec.offsetTop;
+  const startY = scrollY, dist = holdY - startY;
+  const doGlide = glideMs > 0 && Math.abs(dist) > 4;
+  if (!doGlide) {
+    scrollTo({ top: holdY, behavior: 'instant' });
+    beginLock();
+    return;
+  }
+  // 부드럽게 아래로 내려가는 동안에도 ↓/휠 차단
+  holdUntil = performance.now() + glideMs + HOLD_MS;
+  bar.style.setProperty('--hold', 1);
+  const t0 = performance.now();
+  const easeOut = t => 1 - (1 - t) ** 3;
+  const step = now => {
+    const t = clamp((now - t0) / glideMs, 0, 1);
+    scrollTo({ top: startY + dist * easeOut(t), behavior: 'instant' });
+    if (t < 1) { glideRaf = requestAnimationFrame(step); }
+    else { glideRaf = 0; beginLock(); }
+  };
+  glideRaf = requestAnimationFrame(step);
+}
+function beginLock() {
+  holdUntil = performance.now() + HOLD_MS;
+  scrollTo({ top: holdY, behavior: 'instant' });
+  const tick = now => {
+    const rem = holdUntil - now;
+    if (rem <= 0) { clearHold(); return; }
+    bar.style.setProperty('--hold', (rem / HOLD_MS).toFixed(4));
+    if (scrollY > holdY + 2) scrollTo({ top: holdY, behavior: 'instant' });
+    holdRaf = requestAnimationFrame(tick);
+  };
+  holdRaf = requestAnimationFrame(tick);
+}
+
+let prevScrollY = scrollY;
+const mark = () => {
+  const curY = scrollY, goingDown = curY > prevScrollY;
+  prevScrollY = curY;
+  // 화면 아래에 대기 중인 섹션은 보이기 전에 미리 1번 상태로 즉시 초기화 (진입 시 2층/후반 컷 깜빡임 방지)
+  if (zonS.getBoundingClientRect().top >= innerHeight - 2 && zonIdx !== 0) zonPick(0, true);
+  if (planS.getBoundingClientRect().top >= innerHeight - 2 && planIdx !== 0) planPick(0, true);
+  if (modS.getBoundingClientRect().top >= innerHeight - 2 && evoIdx !== 0) evoPick(0, true);
+  if (renS.getBoundingClientRect().top >= innerHeight - 2 && (renIdx !== 0 || renWipe > 0.5)) renPick(0, 0, true);
+
+  // 아래로 내려올 때는 섹션이 45% 지점에 진입하자마자 즉시 스냅 + 1초 홀드 (내부 2층/다음컷이 먼저 눌리는 현상 원천 차단)
+  const triggerY = goingDown ? innerHeight * .45 : innerHeight * .1 + 60;
+  const cur = secs.filter(s => s.getBoundingClientRect().top <= triggerY).pop();
+  bar.classList.toggle('dark', !!cur?.hasAttribute('data-dark') && !(cur === hisS && prog(hisS) > VEND));
+  const navId = cur?.id === 'model' ? 'route' : cur?.id;
+  links.forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + navId));
+  if (cur && cur.id !== lastSecId) {
+    const prevIdx = secs.findIndex(s => s.id === lastSecId);
+    const curIdx = secs.indexOf(cur);
+    lastSecId = cur.id;
+    // 아래로 내려오며 새 섹션에 진입했을 때 부드럽게 안착 + 1초간 자동 멈춤
+    if (goingDown && curIdx > prevIdx && curIdx > 0 && !glideRaf) {
+      stopHisPlay();
+      startHold(cur, 320);
+    }
+  }
+};
+let markRaf = 0;
+addEventListener('scroll', () => { if (!markRaf) markRaf = requestAnimationFrame(() => { markRaf = 0; mark(); }); }, { passive: true }); mark();
+
+// 3초 홀드 중 아래 방향 마우스 휠 차단 (위로 올리는 건 항상 허용)
+addEventListener('wheel', e => {
+  stopHisPlay();
+  if (performance.now() < holdUntil && e.deltaY > 0) {
+    e.preventDefault();
+    scrollTo({ top: holdY, behavior: 'instant' });
+  } else if (e.deltaY < 0) {
+    clearHold();
+  }
+}, { passive: false });
+addEventListener('touchstart', stopHisPlay, { passive: true });
+
+/* 발표: → / ← 로 장 넘기기, 목차(#toc)는 항목 1칸씩, 역사(#history)는 시대별 영상 1구간씩 재생 */
+const HIS_STOPS = [[0.00, 600], [0.40, 2600], [0.585, 1900], [0.732, 1700], [0.92, 950]];
+function stopHisPlay() { if (hisRaf) { cancelAnimationFrame(hisRaf); hisRaf = 0; } }
+function playHisTo(targetY, durMs) {
+  stopHisPlay();
+  const startY = scrollY, dist = targetY - startY;
+  if (Math.abs(dist) < 2) return;
+  const t0 = performance.now();
+  const easeFn = t => 1 - (1 - t) ** 3; // 목차처럼 매끄럽게 출발해 딱 멈추는 ease-out
+  const step = now => {
+    const t = clamp((now - t0) / durMs, 0, 1);
+    scrollTo({ top: startY + dist * easeFn(t), behavior: 'instant' });
+    if (t < 1) hisRaf = requestAnimationFrame(step);
+    else hisRaf = 0;
+  };
+  hisRaf = requestAnimationFrame(step);
+}
+
+let stepLockUntil = 0;
+function jumpSec(targetSec) {
+  stepLockUntil = performance.now() + 600;
+  lastSecId = targetSec.id;
+  stopHisPlay();
+  startHold(targetSec, 520);
+}
+addEventListener('keydown', e => {
+  if (e.target.closest('input')) return;
+  if (e.target.closest('[role=tab], .rail') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
+  // 1초 홀드 중 ↓ 키 차단 (발표용 페이지 진입 멈춤 보장)
+  if (e.key === 'ArrowDown' && performance.now() < holdUntil) {
+    e.preventDefault();
+    return;
+  }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ') clearHold();
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const d = e.key === 'ArrowDown' ? 1 : -1;
+    // 1) 목차(#toc): 항목 1칸씩 이동
+    const rt = tocS.getBoundingClientRect();
+    if (rt.top <= 8 && rt.bottom >= innerHeight - 8) {
+      const range = tocS.offsetHeight - innerHeight;
+      const now = performance.now();
+      if (now > tocLock) tocIdx = Math.round(clamp((scrollY - tocS.offsetTop) / range) * (TOC.length - 1));
+      const next = tocIdx + d;
+      if (next >= 0 && next < TOC.length) {
+        e.preventDefault();
+        tocIdx = next;
+        tocLock = now + 450;
+        scrollTo({ top: Math.round(tocS.offsetTop + range * (tocIdx / (TOC.length - 1))), behavior: 'smooth' });
+        return;
+      }
+    }
+    // 2) 역사(#history): 1932 -> 1949 -> 1958 -> 1978 구간별 1배속 재생 후 정지
+    const rh = hisS.getBoundingClientRect();
+    if (rh.top <= 8 && rh.bottom >= innerHeight - 8) {
+      const range = hisS.offsetHeight - innerHeight;
+      if (!hisRaf) {
+        const curP = clamp((scrollY - hisS.offsetTop) / range);
+        let best = 0, bestD = Infinity;
+        HIS_STOPS.forEach(([sp], idx) => { const dd = Math.abs(sp - curP); if (dd < bestD) { bestD = dd; best = idx; } });
+        hisIdx = best;
+      }
+      const next = hisIdx + d;
+      if (next >= 0 && next < HIS_STOPS.length) {
+        e.preventDefault();
+        hisIdx = next;
+        const [sp, dur] = HIS_STOPS[hisIdx];
+        const targetY = Math.round(hisS.offsetTop + range * sp);
+        playHisTo(targetY, d < 0 ? Math.min(dur, 900) : dur);
+        return;
+      }
+    }
+    // 이하 단일 화면 섹션들: 키 반복(e.repeat) 및 350ms 연타 차단으로 실수 스킵 방지
+    const now = performance.now();
+    const atFull = el => { const r = el.getBoundingClientRect(); return r.top <= 48 && r.top >= -48; };
+    // 2.5) 컨셉(#concept): ↓ 로 조닝 이동 (1초 홀드 보장)
+    if (atFull(conS) && d > 0) {
+      e.preventDefault();
+      if (e.repeat || now < stepLockUntil) return;
+      zonPick(0, true);
+      jumpSec(zonS);
+      return;
+    }
+    // 3) 조닝(#zoning): ↓ 로 1층 -> 2층 조닝 전환, 한 번 더 ↓ 로 평면도 이동 (1초 홀드 보장)
+    if (atFull(zonS)) {
+      e.preventDefault();
+      if (e.repeat || now < stepLockUntil) return;
+      stepLockUntil = now + 350;
+      if (d > 0 && zonIdx === 0) { zonPick(1); return; }
+      if (d < 0 && zonIdx === 1) { zonPick(0); return; }
+      if (d > 0 && zonIdx === 1) { planPick(0, true); jumpSec(planS); return; }
+      if (d < 0 && zonIdx === 0) { scrollTo({ top: conS.offsetTop, behavior: 'smooth' }); return; }
+    }
+    // 4) 평면도(#plan): ↓ 로 1층 -> 2층 데크 전환, 한 번 더 ↓ 로 동선 이동 (1초 홀드 보장)
+    if (atFull(planS)) {
+      e.preventDefault();
+      if (e.repeat || now < stepLockUntil) return;
+      stepLockUntil = now + 350;
+      if (d > 0 && planIdx === 0) { planPick(1); return; }
+      if (d < 0 && planIdx === 1) { planPick(0); return; }
+      if (d > 0 && planIdx === 1) { jumpSec(rouS); return; }
+      if (d < 0 && planIdx === 0) { scrollTo({ top: zonS.offsetTop, behavior: 'smooth' }); return; }
+    }
+    // 5) 시행착오(#model): ↓/↑ 로 01 -> 02 -> 03 -> 04 -> 05 순차 모션 전환, 05에서 ↓ 로 렌더링 이동
+    if (atFull(modS)) {
+      e.preventDefault();
+      if (e.repeat || now < stepLockUntil) return;
+      stepLockUntil = now + 350;
+      const next = evoIdx + d;
+      if (next >= 0 && next < EVO_COUNT) { evoPick(next); return; }
+      if (d > 0 && evoIdx === EVO_COUNT - 1) { renPick(0, 0, true); jumpSec(renS); return; }
+      if (d < 0 && evoIdx === 0) { scrollTo({ top: rouS.offsetTop + rouS.offsetHeight - innerHeight, behavior: 'smooth' }); return; }
+    }
+    // 6) 렌더링(#renders): ↓ 로 스캐너 바가 지나가며 컷 -> 랜더 전환, 한 번 더 ↓ 로 다음 뷰(4종류 순차)
+    if (atFull(renS)) {
+      e.preventDefault();
+      if (e.repeat || now < stepLockUntil) return;
+      stepLockUntil = now + 350;
+      if (d > 0) {
+        if (renWipe < 95) { animWipeTo(100, 1150); return; }
+        if (renIdx < RENDERS.length - 1) { renPick(renIdx + 1, 0); return; }
+      } else {
+        if (renWipe > 5) { animWipeTo(0, 850); return; }
+        if (renIdx > 0) { renPick(renIdx - 1, 100); return; }
+        scrollTo({ top: modS.offsetTop, behavior: 'smooth' });
+        return;
+      }
+    }
+  }
+  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+  stopHisPlay();
+  e.preventDefault();
+  const tops = secs.map(s => s.offsetTop), y = scrollY + 2;
+  const i = d > 0 ? tops.findIndex(t => t > y) : tops.findLastIndex(t => t < y - 4);
+  if (i >= 0) scrollTo({ top: tops[i], behavior: 'smooth' });
+});
+wake();
 </script>
 </body>
 </html>

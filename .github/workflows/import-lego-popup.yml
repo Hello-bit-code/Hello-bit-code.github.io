@@ -1,0 +1,85 @@
+name: Import LEGO popup source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-lego-popup.yml']
+permissions:
+  contents: write
+concurrency:
+  group: import-lego-popup
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download original HTML and assets
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, pathlib, time, concurrent.futures, tempfile, shutil
+          base = 'https://lego-popup-4m8v3n9q.pages.dev/'
+          files = [('','index.html'),('shared/walk.js','shared/walk.js')]
+          images = ['fig_pose1.png','fig_pose2.png','fig_pose3.png','zoning_1f.jpg','zoning_2f.jpg?v=2','plan1.jpg?v=3','plan2_overlay.png?v=3','walkmap_1f.png','walkmap_2f.png','why_01_family.jpg','r-scatter.png','why_03_castle.jpg']
+          images += [f'evo_{i:02d}.png' for i in range(1,6)]
+          images += [f'bricks-cut/b{i:02d}.png' for i in [1,2,3,4,6,7,8,9,10,11,12]]
+          for i in range(1,10):
+              cut = 'jpg' if i == 1 else 'png'
+              ren = 'jpg' if i <= 3 else 'png'
+              cq = '?v=2' if i >= 5 else ''
+              rq = '?v=3' if i == 5 else '?v=2' if i >= 6 else ''
+              images += [f'ren_{i:02d}_cut.{cut}{cq}', f'ren_{i:02d}_render.{ren}{rq}']
+          for p in images:
+              files.append(('img/'+p,'img/'+p.split('?')[0]))
+          for d,n in [('frames',182),('film',480),('walk',495)]:
+              files += [(f'{d}/{i:03d}.jpg',f'{d}/{i:03d}.jpg') for i in range(1,n+1)]
+          with tempfile.TemporaryDirectory() as temp:
+              root = pathlib.Path(temp)
+              def get(item):
+                  url, rel = item
+                  for attempt in range(3):
+                      try:
+                          req = urllib.request.Request(base+url, headers={'User-Agent':'Mozilla/5.0 (compatible; personal website migration)'})
+                          with urllib.request.urlopen(req, timeout=30) as resp:
+                              if urllib.parse.urlsplit(resp.geturl()).netloc != urllib.parse.urlsplit(base).netloc:
+                                  raise ValueError('unexpected redirect')
+                              data = resp.read(100_000_001)
+                          if len(data)>100_000_000: raise ValueError('file exceeds GitHub size limit')
+                          if rel.endswith('.jpg') and not data.startswith(b'\xff\xd8'): raise ValueError('not JPEG')
+                          if rel.endswith('.png') and not data.startswith(b'\x89PNG\r\n\x1a\n'): raise ValueError('not PNG')
+                          if rel=='index.html' and not (b'shared/walk.js' in data and b'drawHistory' in data): raise ValueError('unexpected HTML')
+                          if rel.endswith('.js') and (b'WALK' not in data or data.lstrip().startswith(b'<')): raise ValueError('unexpected JavaScript')
+                          dest=root/rel
+                          dest.parent.mkdir(parents=True,exist_ok=True)
+                          dest.write_bytes(data)
+                          return rel,None
+                      except Exception as e:
+                          error=str(e)
+                          time.sleep(attempt+1)
+                  return rel,error
+              # Verify the main source before downloading the large frame set.
+              for item in files[:2]:
+                  name,err=get(item)
+                  if err: raise SystemExit(f'{name}: {err}')
+              failures=[]
+              with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+                  for i,(name,err) in enumerate(pool.map(get,files[2:]),3):
+                      if err:
+                          failures.append((name,err))
+                          print(f'FAILED {name}: {err}',flush=True)
+                      if i%50==0: print(f'{i}/{len(files)}',flush=True)
+              if failures: raise SystemExit(f'{len(failures)} missing files; existing site unchanged.')
+              dest=pathlib.Path('lego-popup')
+              shutil.copytree(root,dest,dirs_exist_ok=True)
+              print(f'Validated and copied {len(files)} original files.')
+          PY
+      - name: Commit imported source only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- lego-popup/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Import original LEGO popup HTML, scripts and assets"
+          git push origin HEAD:main

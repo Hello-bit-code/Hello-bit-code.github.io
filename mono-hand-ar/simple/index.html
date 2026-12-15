@@ -157,7 +157,7 @@ function trackHands(result,t,r){const obs=(result.landmarks||[]).slice(0,2).map(
  const agreeing=tr.votes.filter(sample=>sample.mask===raw).length;
  if(tr.stable===null || (recent.length>=2 && recent.slice(-2).every(sample=>sample.mask===raw) &&
      (score>.87 || agreeing>tr.votes.length/2))) tr.stable=raw;
- tr.result={...geom,mask:tr.stable};
+ tr.result={...geom,geometryMask:geom.mask,mask:tr.stable};
  const observed=score>=.74 && categoryMasks[cat]===tr.stable?cat:'';
  if(observed!==tr.aiCandidate){tr.aiCandidate=observed;tr.aiSince=t}
  if(observed&&t-tr.aiSince>=80){tr.ai=observed;tr.aiLast=t}
@@ -236,7 +236,11 @@ function trackingInput(t){if(!$('enhance').checked)return rawFrame;if(t-lastLigh
 function modePose(tr){
  if(!recognizerMode)return tr.result.mask===31?'open':tr.result.mask===0?'fist':null;
  const category=tr.category;
- if(!category || category.score<.74)return null;
+ if(!category)return null;
+ // Accept a moderate open-palm score only when all five fingers are also
+ // extended in the measured geometry. The hold timer still applies.
+ const threshold=category.categoryName==='Open_Palm' && tr.result.geometryMask===31 ? .55 : .74;
+ if(category.score<threshold)return null;
  if(category.categoryName==='Open_Palm' && tr.result.mask===31)return 'open';
  if(category.categoryName==='Closed_Fist' && tr.result.mask===0)return 'fist';
  return null;

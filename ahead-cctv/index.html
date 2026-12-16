@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10161d">
+<meta name="description" content="주행 중 반경 1km 이내 전방 CCTV가 자동으로 바뀌는 교통 화면 샘플">
+<title>전방 CCTV · 주행 데모</title>
+<style>
+  :root{color-scheme:dark;--base:#10161d;--panel:#171f28;--stroke:#2b3944;--ink:#f0f5f3;--muted:#a6b4bb;--mint:#a8f2ca;--amber:#ffcb81}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--base);color:var(--ink);font:16px/1.45 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  button:disabled{cursor:default;opacity:.45}
+  button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+  .shell{width:min(100% - 36px, 960px);margin:auto;padding:25px 0 26px}
+  .header,.section-top,.feed-bottom,.controls,.road-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .header{margin-bottom:17px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-icon,.maneuver{display:grid;place-items:center;flex:none;color:var(--mint);background:#233d37;border:1px solid #37564a;border-radius:13px}
+  .brand-icon{width:43px;height:43px;font-size:22px}
+  h1,h2,p{margin:0}
+  h1{font-size:clamp(1.25rem,3vw,1.55rem);line-height:1.2;letter-spacing:-.055em}
+  h2{font-size:1rem;letter-spacing:-.02em}
+  .subtitle,.muted{color:var(--muted);font-size:.83rem}
+  .subtitle{margin-top:3px}
+  .mode{display:flex;gap:3px;padding:3px;border:1px solid var(--stroke);border-radius:11px;background:#121a22;flex:none}
+  .mode button{border:0;padding:7px 10px;border-radius:7px;background:transparent;color:#b8c4cb;font-size:.85rem;white-space:nowrap}
+  .mode button[aria-pressed=true]{background:#284238;color:#d3ffe5}
+  .panel{overflow:hidden;border:1px solid var(--stroke);border-radius:17px;background:var(--panel);margin-bottom:12px}
+  .drive-stack{margin-bottom:12px;overflow:hidden;border:1px solid var(--stroke);border-radius:17px;background:var(--panel)}
+  .drive-stack .panel{margin:0;border:0;border-radius:0}
+  .map-link{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 15px;border-block:1px solid var(--stroke);background:#222b2c;color:var(--amber);font-size:.85rem}
+  .map-link::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+  .map-link[data-matched="false"]{color:var(--muted)}
+  #realMap{position:absolute;inset:0}
+  .map-provider{margin-top:12px;color:var(--muted);font-size:.875rem}
+  .map-provider summary{color:var(--ink);cursor:pointer}
+  .map-provider form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .map-provider input{width:min(100%,21rem);padding:7px 10px;background:#121a22;color:var(--ink);border:1px solid var(--stroke);border-radius:8px}
+  .map-provider a{color:var(--mint)}
+  .guidance,.compass,.map-legend{z-index:2}
+  .section-top{min-height:47px;padding:9px 15px}
+  .section-title,.status,.road-data,.map-legend,.actions{display:flex;align-items:center;gap:8px}
+  .tag{font-size:.75rem;font-weight:700;white-space:nowrap;padding:3px 8px;border-radius:6px;background:#2a322e;color:var(--amber)}
+  .status{color:var(--mint);font-size:.85rem;white-space:nowrap}
+  .status::before{content:"";background:currentColor;width:7px;height:7px;border-radius:50%;flex:none}
+  .status.empty{color:var(--muted)}
+  .feed{position:relative;height:clamp(195px,30vw,268px);overflow:hidden;background:#0d1821}
+  #video{width:100%;height:100%;display:block}
+  .feed::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0b131d56,transparent 26%,transparent 64%,#08111bb8)}
+  .feed-osd{position:absolute;z-index:1;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;color:#f4f7f7;font-size:.76rem;font-variant-numeric:tabular-nums}
+  .feed-osd span{padding:4px 8px;background:#0e1825bb;border:1px solid #d5eaf532;border-radius:5px}
+  .feed-empty{position:absolute;z-index:2;inset:0;display:grid;place-content:center;text-align:center;gap:5px;background:radial-gradient(ellipse at center,#1e2e39,#101923 72%);padding:20px}
+  .feed-empty strong{font-size:1.06rem}
+  .feed-empty[hidden], [hidden]{display:none!important}
+  .feed-bottom{padding:10px 15px;min-height:56px}
+  #cameraName{font-weight:750;font-size:1.02rem}
+  .distance{text-align:right;color:var(--amber);font-size:1.13rem;font-weight:780;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .distance small{display:block;font-size:.72rem;font-weight:450;color:var(--muted)}
+  .navstate{color:var(--mint);font-size:.85rem}
+  .map-stage{height:clamp(247px,35vw,345px);position:relative;background:#1b2b35;overflow:hidden}
+  #map{width:100%;height:100%;display:block}
+  .guidance{position:absolute;display:flex;align-items:center;gap:10px;top:12px;left:12px;max-width:calc(100% - 74px);border:1px solid #3c4e56;border-radius:12px;padding:7px 11px 7px 7px;background:#15232de8;box-shadow:0 6px 16px #0b141b50}
+  .maneuver{width:37px;height:37px;font-weight:700;font-size:22px;border-radius:9px}
+  #maneuverText{font-weight:725;line-height:1.22;letter-spacing:-.035em}
+  .compass{position:absolute;right:13px;top:13px;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#14212cdb;border:1px solid #435962;font-size:.78rem;color:#d0dfdf}
+  .compass::before{content:"";position:absolute;width:5px;height:5px;background:var(--mint);top:3px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .map-legend{position:absolute;right:11px;bottom:9px;background:#14212de3;border:1px solid #3e535d;border-radius:7px;padding:4px 7px;color:#dbe9e7;font-size:.75rem}
+  .legend-line{width:15px;height:3px;background:var(--mint);border-radius:3px}
+  .legend-camera{width:9px;height:9px;border-radius:50%;background:var(--amber)}
+  .road-footer{padding:8px 15px;min-height:40px;font-size:.85rem}
+  .road-data{gap:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .road-data strong{color:var(--mint)}
+  .controls{align-items:center}
+  .actions{gap:6px;flex-wrap:wrap}
+  .action{min-height:38px;padding:7px 12px;border:1px solid #384951;border-radius:9px;background:#1b2630;color:var(--ink);font-size:.85rem;white-space:nowrap}
+  .action.primary{background:var(--mint);color:#132c23;border-color:transparent;font-weight:750}
+  .timeline{flex:1;display:flex;align-items:center;gap:9px;max-width:355px;color:var(--muted);font-size:.8rem}
+  .timeline span{white-space:nowrap}
+  .timeline input{min-width:45px;width:100%;accent-color:var(--mint)}
+  .timeline output{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:65px}
+  #gpsHelp{padding:4px 0 0;color:#ccd6da}
+  @media(max-width:580px){
+    .shell{width:calc(100% - 22px);padding-top:14px}
+    .header{gap:6px;margin-bottom:12px}
+    .brand{gap:7px}
+    .brand-icon{display:none}
+    .mode button{padding:7px 7px}
+    .section-top,.feed-bottom,.road-footer{padding-left:10px;padding-right:10px}
+    .feed{height:clamp(174px,48vw,245px)}
+    .controls{align-items:stretch;flex-direction:column;gap:4px}
+    .timeline{max-width:none;min-height:30px}
+    .map-legend{font-size:.69rem}
+  }
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">⌁</span>
+      <div><h1>전방 CCTV</h1><p class="subtitle">주행 화면 데모</p></div>
+    </div>
+    <div class="mode" role="group" aria-label="위치 데이터 선택">
+      <button id="demoMode" aria-pressed="true">가상 주행</button>
+      <button id="gpsMode" aria-pressed="false">실제 GPS</button>
+    </div>
+  </header>
+
+  <div class="drive-stack">
+  <section class="panel" aria-labelledby="cameraTitle">
+    <div class="section-top">
+      <div class="section-title"><h2 id="cameraTitle">전방 교통 CCTV</h2><span class="tag" id="feedType">모의 영상</span></div>
+      <span class="status" id="cameraStatus">전방 1km</span>
+    </div>
+    <div class="feed">
+      <canvas id="video" aria-label="샘플 차량이 움직이는 모의 교통 CCTV 화면" role="img"></canvas>
+      <div class="feed-osd" id="feedOsd"><span id="cameraId">CAM 01</span><span id="feedClock">00:00</span></div>
+      <div class="feed-empty" id="emptyFeed" hidden><strong id="emptyTitle"></strong><span class="muted" id="emptyHint"></span></div>
+    </div>
+    <div class="feed-bottom">
+      <div><div id="cameraName" aria-live="polite">북측 진입로</div><div class="muted" id="cameraMeta">샘플 카메라</div></div>
+      <div class="distance"><span id="cameraDistance">430 m</span><small>현재 위치에서 직선거리</small></div>
+    </div>
+  </section>
+
+  <div class="map-link" id="mapLink" role="status">지도에 표시된 CCTV · 북측 진입로</div>
+  <section class="panel" aria-labelledby="navTitle">
+    <div class="section-top"><h2 id="navTitle">안심주행 지도</h2><span class="navstate" id="navState">가상 경로</span></div>
+    <div class="map-stage">
+      <canvas id="map" aria-label="가상 경로와 내 위치 및 샘플 CCTV를 표시하는 지도" role="img"></canvas>
+      <div id="realMap" aria-label="TMAP 현재 위치 지도" hidden></div>
+      <div class="guidance"><span class="maneuver" id="maneuver" aria-hidden="true">↑</span><div><div id="maneuverText">직진</div><div class="muted" id="maneuverDistance">다음 안내 지점까지 380 m</div></div></div>
+      <span class="compass" aria-label="지도 위쪽이 북쪽">N</span>
+      <div class="map-legend" id="mapLegend"><span class="legend-line"></span>가상 경로 <span class="legend-camera"></span>선택 CCTV</div>
+    </div>
+    <div class="road-footer"><span id="roadLabel">샘플 경로 · 북쪽 방면</span><div class="road-data"><span id="headingLabel">북 000°</span><span><strong id="speedValue">0</strong> km/h</span></div></div>
+  </section>
+
+  </div>
+
+  <div class="controls" id="demoControls">
+    <div class="actions">
+      <button class="action primary" id="playButton">주행 시작</button>
+      <button class="action" id="directionButton">방향 바꾸기</button>
+      <button class="action" id="resetButton">처음으로</button>
+    </div>
+    <label class="timeline"><span>주행 위치</span><input type="range" id="progress" min="0" value="0" aria-label="가상 주행 위치"><output id="progressValue" for="progress">0 m</output></label>
+  </div>
+  <p class="muted" id="gpsHelp" hidden role="status"></p>
+  <details class="map-provider" id="mapProvider" hidden>
+    <summary>TMAP 웹 지도 연결</summary>
+    <p>현재 위치 주변의 지도를 불러오기 위해 TMAP에 지도 요청을 보냅니다. 웹 지도용 AppKey는 이 탭에서만 사용합니다.</p>
+    <form id="mapKeyForm">
+      <label for="mapKey">웹 지도 AppKey</label>
+      <input id="mapKey" type="password" autocomplete="off" required>
+      <button class="action" id="mapConnect">지도 연결</button>
+    </form>
+    <p id="mapMessage" role="status"></p>
+    <a href="https://openapi.sk.com/" target="_blank" rel="noopener noreferrer">SK open API에서 AppKey 발급</a>
+  </details>
+</main>
+<script>
+'use strict';
+
+const RADIUS = 1000;
+const MAX_ANGLE = 55;
+const SIM_SPEED = 42;
+const SIM_RATE = 12;
+const METERS_PER_DEGREE = 111195;
+const route = [
+  {x:0, n:0}, {x:0, n:380}, {x:135, n:640}, {x:140, n:1010},
+  {x:320, n:1260}, {x:520, n:1490}, {x:520, n:1800}, {x:450, n:2150},
+  {x:450, n:2590}, {x:520, n:2890}
+];
+const cameras = [
+  {id:'01', name:'북측 진입로', road:'샘플 도로 · 진입부', x:32, n:430, scene:0},
+  {id:'02', name:'중앙 교차로', road:'샘플 도로 · 교차로', x:294, n:1220, scene:1},
+  {id:'03', name:'강변 연결로', road:'샘플 도로 · 연결로', x:500, n:2040, scene:2},
+  {id:'04', name:'남측 진입로', road:'샘플 도로 · 진입부', x:-28, n:-240, scene:1},
+  {id:'05', name:'동측 평행도로', road:'샘플 도로 · 평행 구간', x:1030, n:540, scene:2}
+];
+
+function distance(a, b) {
+  return Math.hypot(b.x - a.x, b.n - a.n);
+}
+function bearing(a, b) {
+  return (Math.atan2(b.x - a.x, b.n - a.n) * 180 / Math.PI + 360) % 360;
+}
+function angleDiff(a, b) {
+  return Math.abs((a - b + 540) % 360 - 180);
+}
+function selectCamera(position, heading, nearbyCameras = cameras) {
+  if (!position || !Number.isFinite(heading)) return null;
+  let best = null;
+  for (const camera of nearbyCameras) {
+    const meters = distance(position, camera);
+    if (meters === 0 || meters > RADIUS || angleDiff(bearing(position, camera), heading) > MAX_ANGLE) continue;
+    if (!best || meters < best.meters) best = {camera, meters};
+  }
+  return best;
+}
+const marks = [0];
+for (let i = 1; i < route.length; i++) marks.push(marks[i - 1] + distance(route[i - 1], route[i]));
+const total = marks.at(-1);
+
+function routePosition(along, direction) {
+  let next = marks.findIndex(mark => direction === 1 ? mark > along : mark >= along);
+  if (next < 1) next = next === -1 ? route.length - 1 : 1;
+  const a = route[next - 1];
+  const b = route[next];
+  const fraction = (along - marks[next - 1]) / (marks[next] - marks[next - 1]);
+  return {
+    x: a.x + (b.x - a.x) * fraction,
+    n: a.n + (b.n - a.n) * fraction,
+    heading: direction === 1 ? bearing(a, b) : bearing(b, a),
+    next
+  };
+}
+function fromGps(origin, coords) {
+  const averageLatitude = (origin.latitude + coords.latitude) / 2 * Math.PI / 180;
+  const longitudeDelta = (coords.longitude - origin.longitude + 540) % 360 - 180;
+  return {
+    x: longitudeDelta * METERS_PER_DEGREE * Math.cos(averageLatitude),
+    n: (coords.latitude - origin.latitude) * METERS_PER_DEGREE
+  };
+}
+function metersText(value) {
+  return value >= 1000 ? (value / 1000).toFixed(1) + ' km' : Math.round(value) + ' m';
+}
+function headingText(heading) {
+  if (!Number.isFinite(heading)) return '방향 대기';
+  const compass = ['북','북동','동','남동','남','남서','서','북서'];
+  return compass[Math.round(heading / 45) % 8] + ' ' + String(Math.round(heading) % 360).padStart(3,'0') + '°';
+}
+
+const byId = id => document.getElementById(id);
+const elements = Object.fromEntries([
+  'demoMode','gpsMode','cameraStatus','video','feedOsd','cameraId','feedClock','emptyFeed','emptyTitle','emptyHint',
+  'cameraName','cameraMeta','cameraDistance','navState','map','maneuver','maneuverText','maneuverDistance',
+  'feedType','mapLink','realMap','mapLegend','mapProvider','mapKeyForm','mapKey','mapConnect','mapMessage','roadLabel','headingLabel','speedValue','demoControls','playButton','directionButton','resetButton','progress','progressValue','gpsHelp'
+].map(id => [id, byId(id)]));
+const state = {mode:'demo', along:0, direction:1, playing:false, position:null, match:null, gps:null};
+let gpsWatch = null;
+let gpsSession = 0;
+let realMap = null;
+let sdkPromise = null;
+
+function loadTmap(key) {
+  if (window.Tmapv2?.Map) return Promise.resolve();
+  if (!sdkPromise) {
+    sdkPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      const url = new URL('https://apis.openapi.sk.com/tmap/jsv2');
+      url.search = new URLSearchParams({version:'1', appKey:key});
+      script.src = url;
+      const fail = () => {
+        clearTimeout(timeout);
+        script.remove();
+        reject(new Error('TMAP SDK load failed'));
+      };
+      const timeout = setTimeout(fail, 12000);
+      script.onerror = fail;
+      script.onload = () => {
+        if (!window.Tmapv2?.Map) { fail(); return; }
+        clearTimeout(timeout);
+        resolve();
+      };
+      document.head.append(script);
+    }).catch(error => { sdkPromise = null; throw error; });
+  }
+  return sdkPromise;
+}
+
+function showRealMap(position) {
+  elements.realMap.hidden = !position;
+  if (position) realMap.setCenter(new Tmapv2.LatLng(position.latitude, position.longitude));
+}
+
+elements.mapKeyForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (elements.mapConnect.disabled) return;
+  if (!state.gps?.fix) {
+    setText(elements.mapMessage, 'GPS 위치를 수신한 뒤 연결해 주세요.');
+    return;
+  }
+  const key = elements.mapKey.value.trim();
+  if (!key) return;
+  const session = gpsSession;
+  elements.mapKey.value = '';
+  elements.mapConnect.disabled = true;
+  setText(elements.mapMessage, 'TMAP 지도 불러오는 중');
+  try {
+    await loadTmap(key);
+    if (session !== gpsSession || !state.gps?.fix) return;
+    const {latitude, longitude} = state.gps.fix;
+    elements.realMap.hidden = false;
+    realMap = new Tmapv2.Map('realMap', {
+      center:new Tmapv2.LatLng(latitude, longitude), width:'100%', height:'100%', zoom:16
+    });
+    elements.mapKeyForm.hidden = true;
+    setText(elements.mapMessage, 'TMAP 지도 모듈을 불러왔습니다.');
+    render();
+  } catch {
+    elements.realMap.hidden = true;
+    setText(elements.mapMessage, '지도를 불러오지 못했습니다. AppKey와 사용 권한을 확인해 주세요.');
+  } finally {
+    elements.mapConnect.disabled = false;
+  }
+});
+const mapContext = elements.map.getContext('2d');
+const videoContext = elements.video.getContext('2d');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function setText(element, value) {
+  if (element.textContent !== value) element.textContent = value;
+}
+
+function render() {
+  const isDemo = state.mode === 'demo';
+  const position = isDemo ? routePosition(state.along, state.direction) : state.gps?.fix;
+  state.position = position;
+  const match = isDemo ? selectCamera(position, position?.heading) : null;
+  state.match = match;
+  const waiting = !Number.isFinite(position?.heading);
+  elements.emptyFeed.hidden = Boolean(match);
+  elements.feedOsd.hidden = !match;
+  elements.cameraStatus.classList.toggle('empty', !match);
+  setText(elements.feedType, isDemo ? '모의 영상' : '실시간 미연결');
+  elements.mapLink.dataset.matched = String(Boolean(match));
+  setText(elements.mapLink, match ? '지도에 표시된 CCTV · ' + match.camera.name : isDemo ? '지도에 표시된 전방 CCTV 없음' : '실제 GPS · 실시간 CCTV 데이터 미연결');
+  setText(elements.cameraStatus, !isDemo ? '연동 대기' : match ? '전방 1km 내 감지' : waiting ? '검색 대기' : '감지 없음');
+
+  if (match) {
+    setText(elements.cameraId, 'CAM ' + match.camera.id);
+    setText(elements.cameraName, match.camera.name);
+    setText(elements.cameraMeta, match.camera.road + ' · 모의 영상');
+    setText(elements.cameraDistance, metersText(match.meters));
+  } else {
+    setText(elements.emptyTitle, !isDemo ? '실시간 CCTV 데이터 미연결' : waiting ? '위치 및 진행 방향을 확인하는 중' : '전방 1km 내 CCTV 없음');
+    setText(elements.emptyHint, !isDemo ? '가상 주행에서 CCTV와 지도의 연동을 확인할 수 있습니다.' : waiting ? '위치와 방향이 확인되면 검색을 시작합니다.' : '이동하면 근처 전방 카메라를 다시 검색합니다.');
+    setText(elements.cameraName, '표시할 카메라 없음');
+    setText(elements.cameraMeta, '');
+    setText(elements.cameraDistance, '—');
+  }
+  setText(elements.headingLabel, headingText(position?.heading));
+  setText(elements.speedValue, isDemo ? (state.playing ? '42' : '0') : Number.isFinite(position?.speed) ? String(Math.round(position.speed * 3.6)) : '—');
+  elements.mapLegend.hidden = !isDemo;
+  if (realMap) showRealMap(isDemo ? null : position);
+  if (isDemo) updateDemoGuidance(position);
+  else {
+    setText(elements.navState, realMap && position ? 'TMAP 웹 지도' : 'GPS 위치 테스트');
+    setText(elements.maneuver, Number.isFinite(position?.heading) ? '↑' : '·');
+    setText(elements.maneuverText, position ? '실제 위치 수신 중' : 'GPS 대기');
+    setText(elements.maneuverDistance, position ? (realMap ? '현재 위치 중심' : 'GPS 방향과 속도 표시') : '위치 권한 및 수신 상태를 확인합니다');
+    setText(elements.roadLabel, position ? '실제 GPS 위치' : '위치 수신 대기');
+  }
+  drawMap();
+}
+
+function updateDemoGuidance(position) {
+  const forward = state.direction === 1;
+  const remaining = forward ? total - state.along : state.along;
+  const junction = forward ? position.next : position.next - 1;
+  const nextNode = junction + state.direction;
+  const atEnd = remaining < 0.5;
+  const nextHeading = route[nextNode] ? bearing(route[junction], route[nextNode]) : position.heading;
+  const change = (nextHeading - position.heading + 540) % 360 - 180;
+  const turn = Math.abs(change) > 19;
+  setText(elements.navState, state.playing ? '가상 경로 안내 중' : atEnd ? '주행 완료' : '가상 경로');
+  setText(elements.maneuver, atEnd ? '✓' : turn ? (change > 0 ? '→' : '←') : '↑');
+  setText(elements.maneuverText, atEnd ? '목적지 도착' : turn ? (change > 0 ? '우측 방향' : '좌측 방향') : '직진');
+  setText(elements.maneuverDistance, atEnd ? '가상 주행을 완료했습니다' : '다음 안내 지점까지 ' + metersText(Math.abs(marks[junction] - state.along)));
+  setText(elements.roadLabel, '샘플 경로 · ' + (forward ? '북쪽 방면' : '남쪽 방면'));
+  setText(elements.playButton, state.playing ? '일시정지' : atEnd ? '다시 시작' : '주행 시작');
+  elements.progress.value = String(Math.round(state.along));
+  elements.progress.setAttribute('aria-valuetext', metersText(state.along));
+  setText(elements.progressValue, metersText(state.along));
+}
+
+function resizeCanvas(canvas, context) {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const scale = Math.min(2, window.devicePixelRatio || 1);
+  if (canvas.width !== Math.round(w * scale) || canvas.height !== Math.round(h * scale)) {
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+  }
+  context.setTransform(scale, 0, 0, scale, 0, 0);
+  return [w, h];
+}
+
+function drawMap() {
+  const ctx = mapContext;
+  const [w, h] = resizeCanvas(elements.map, ctx);
+  if (!w || !h) return;
+  if (state.mode === 'gps') {
+    ctx.fillStyle = '#263740';
+    ctx.fillRect(0,0,w,h);
+    if (!elements.realMap.hidden) {
+      ctx.clearRect(0,0,w,h);
+    }
+    return;
+  }
+  const position = state.position ?? {x:0,n:0};
+  const scale = Math.min(h / 1490, w / 1240);
+  const point = (x, n) => [w * .50 + (x - position.x) * scale, h * .70 - (n - position.n) * scale];
+  const origin = point(0, 0);
+  const line = (points, color, width, dash = []) => {
+    ctx.beginPath();
+    points.forEach(([x,n], index) => index ? ctx.lineTo(...point(x,n)) : ctx.moveTo(...point(x,n)));
+    ctx.lineWidth = width;
+    ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.strokeStyle = color;
+    ctx.setLineDash(dash);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  };
+  ctx.fillStyle = '#263740';
+  ctx.fillRect(0, 0, w, h);
+  const block = 180 * scale;
+  const shift = value => ((value % block) + block) % block;
+  for (let col = 0, x = shift(origin[0]) - block; x < w; x += block, col++) {
+    for (let row = 0, y = shift(origin[1]) - block; y < h; y += block, row++) {
+      const ix = Math.round((x - origin[0]) / block), iy = Math.round((y - origin[1]) / block);
+      ctx.fillStyle = ['#2b3d46','#293943','#30434b','#2e4547','#273944'][Math.abs(ix * 13 + iy * 7) % 5];
+      ctx.fillRect(x + 4,y + 4,block - 8,block - 8);
+      if ((ix + 2 * iy) % 4 === 0) {
+        ctx.fillStyle = '#344851';
+        ctx.fillRect(x + 9,y + 9,block * .29,block * .32);
+        ctx.fillRect(x + block * .56,y + block * .52,block * .20,block * .30);
+      }
+    }
+  }
+  const river = [[-735,-1300],[-710,60],[-805,540],[-730,1120],[-780,1640],[-660,2240],[-705,4100]];
+  line(river,'#294955',Math.max(25,260 * scale));
+  line(river,'#2d5262',Math.max(23,216 * scale));
+  line([[-1600,610],[-450,610],[125,645],[610,610],[1500,540]],'#65716d',7);
+  line([[-1400,1250],[-350,1260],[320,1260],[1450,1210]],'#64726f',7);
+  line([[-1560,1950],[-450,1960],[500,2040],[1490,2225]],'#54635f',6);
+  line([[1030,-550],[1030,750],[1090,1500],[1060,2990]],'#5c6b66',7);
+  const routePoints = route.map(item => [item.x,item.n]);
+  line(routePoints,'#102820',12);
+  line(routePoints,'#a8f2ca',6);
+  const [px,py] = point(position.x,position.n);
+  ctx.beginPath();
+  ctx.arc(px,py,RADIUS*scale,0,Math.PI*2);
+  ctx.strokeStyle = '#b7e7d637';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([5,8]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  if (Number.isFinite(position.heading)) {
+    const angle = (position.heading - 90) * Math.PI / 180;
+    ctx.beginPath();
+    ctx.moveTo(px,py);
+    ctx.arc(px,py,RADIUS*scale,angle - MAX_ANGLE*Math.PI/180,angle + MAX_ANGLE*Math.PI/180);
+    ctx.closePath();
+    ctx.fillStyle = '#a8f2ca12';
+    ctx.fill();
+  }
+  const selected = state.match?.camera;
+  for (const camera of cameras) {
+    const [x,y] = point(camera.x,camera.n);
+    if (x < -15 || x > w + 15 || y < -15 || y > h + 15) continue;
+    const active = selected?.id === camera.id;
+    ctx.beginPath();
+    ctx.arc(x,y,active ? 9 : 6,0,Math.PI*2);
+    ctx.fillStyle = active ? '#ffcb81' : '#83949e';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#111c24';
+    ctx.stroke();
+    if (active) {
+      ctx.font = '700 12px system-ui, sans-serif';
+      const title = camera.name;
+      const tw = ctx.measureText(title).width + 14;
+      const lx = Math.min(w - tw - 8,Math.max(8,x + 13));
+      const ly = Math.min(h - 39,Math.max(60,y - 12));
+      ctx.fillStyle = '#17232d';
+      ctx.fillRect(lx,ly,tw,23);
+      ctx.fillStyle = '#ffddab';
+      ctx.fillText(title,lx + 7,ly + 15);
+    }
+  }
+  if (state.position) {
+    ctx.save();
+    ctx.translate(px,py);
+    ctx.rotate(Number.isFinite(position.heading) ? position.heading * Math.PI / 180 : 0);
+    ctx.beginPath();
+    ctx.arc(0,0,15,0,Math.PI*2);
+    ctx.fillStyle = '#133b33';
+    ctx.fill();
+    ctx.strokeStyle = '#dbffed';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    if (Number.isFinite(position.heading)) {
+      ctx.beginPath();
+      ctx.moveTo(0,-9);
+      ctx.lineTo(6,7);
+      ctx.lineTo(0,3);
+      ctx.lineTo(-6,7);
+      ctx.closePath();
+      ctx.fillStyle = '#b8ffda';
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  ctx.fillStyle = '#c3d0d7';
+  ctx.fillRect(13,h - 15,200 * scale,2);
+  ctx.fillRect(13,h - 18,1,6);
+  ctx.fillRect(13 + 200*scale,h - 18,1,6);
+  ctx.font = '11px system-ui,sans-serif';
+  ctx.fillText('200 m',13,h - 23);
+}
+
+function drawTraffic(time) {
+  if (!state.match) return;
+  const ctx = videoContext;
+  const [w,h] = resizeCanvas(elements.video,ctx);
+  if (!w || !h) return;
+  const scene = state.match.camera.scene;
+  const horizon = h * .40;
+  const vanishing = w * [.53,.46,.59][scene];
+  const palette = [['#748b9b','#c5c8bc','#849189'],['#7d889b','#d0c0ae','#777d76'],['#6b8b9b','#b1c2c5','#6d887d']][scene];
+  const sky = ctx.createLinearGradient(0,0,0,horizon + 22);
+  sky.addColorStop(0,palette[0]);
+  sky.addColorStop(1,palette[1]);
+  ctx.fillStyle = sky;
+  ctx.fillRect(0,0,w,h);
+  const land = ctx.createLinearGradient(0,horizon,0,h);
+  land.addColorStop(0,palette[2]);
+  land.addColorStop(1,'#414f4b');
+  ctx.fillStyle = land;
+  ctx.fillRect(0,horizon,w,h - horizon);
+  for (let i = 0; i < 39; i++) {
+    const x = i * w / 37;
+    if (Math.abs(x - vanishing) < w * .071) continue;
+    const bh = h * (.035 + ((i * 17 + scene * 11) % 21) / 125);
+    const bw = w * (.013 + (i * 7 % 9) / 550);
+    ctx.fillStyle = ['#71868a','#8b9797','#546a70','#a2a8a3','#7e9298'][i % 5];
+    ctx.fillRect(x,horizon - bh,bw,bh + 2);
+    ctx.fillStyle = '#d4dcce45';
+    for(let y = horizon - bh + 4; y < horizon - 2; y += 5) ctx.fillRect(x + bw*.2,y,bw*.57,1);
+  }
+  const roadLeft = -w * .09;
+  const roadRight = w * 1.08;
+  const topHalf = w * .037;
+  function roadX(lane,depth) {
+    const left = vanishing - topHalf + (roadLeft - vanishing + topHalf) * depth;
+    const right = vanishing + topHalf + (roadRight - vanishing - topHalf) * depth;
+    return left + (right - left) * lane;
+  }
+  const roadY = depth => horizon + (h - horizon) * depth;
+  function quad(a,b,near,far,color) {
+    ctx.beginPath();
+    ctx.moveTo(roadX(a,near),roadY(near));
+    ctx.lineTo(roadX(b,near),roadY(near));
+    ctx.lineTo(roadX(b,far),roadY(far));
+    ctx.lineTo(roadX(a,far),roadY(far));
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  quad(0,1,0,1,'#3a4247');
+  quad(.018,.023,0,1,'#d9ddcf');
+  quad(.977,.982,0,1,'#d9ddcf');
+  quad(.495,.506,0,1,'#c3ad78');
+  for (const lane of [.25,.75]) {
+    for (let k = 1; k < 13; k++) {
+      const start = (k / 13) ** 2;
+      quad(lane - .003,lane + .003,start,Math.min(1,start + start * .14),'#d4d9d2');
+    }
+  }
+  const vehicleColors = ['#c5d0d5','#737f85','#e0dfcc','#607483','#b97461','#bcc9c4','#404c56'];
+  const cars = [];
+  for (let i = 0; i < 18; i++) {
+    const lane = [.125,.375,.625,.875][i % 4];
+    const offset = i * .219 + scene * .13 + (i % 3) * .082;
+    const cycle = (offset + (i % 4 < 2 ? time : -time) * (.066 + (i % 4) * .009) + 1000) % 1;
+    cars.push({i,lane,depth:.017 + cycle * cycle * 1.05});
+  }
+  cars.sort((a,b) => a.depth - b.depth);
+  for (const {i,lane,depth} of cars) {
+    const x = roadX(lane,depth), y = roadY(depth);
+    const cw = Math.max(2,w * (.004 + .054 * depth)), ch = Math.max(2,h * (.009 + .094 * depth));
+    ctx.fillStyle = '#17222ab9';
+    ctx.fillRect(x - cw*.50,y - ch*.30,cw*1.15,ch*.47);
+    ctx.fillStyle = vehicleColors[(i + scene) % vehicleColors.length];
+    ctx.fillRect(x - cw*.5,y - ch*.62,cw,ch*.56);
+    ctx.fillRect(x - cw*.36,y - ch*.79,cw*.70,ch*.33);
+    ctx.fillStyle = '#273b49';
+    ctx.fillRect(x - cw*.30,y - ch*.65,cw*.60,ch*.17);
+    ctx.fillStyle = lane < .5 ? '#f0e6b9' : '#dd8c76';
+    ctx.fillRect(x - cw*.42,y - ch*.23,cw*.19,Math.max(.5,ch*.10));
+    ctx.fillRect(x + cw*.24,y - ch*.23,cw*.19,Math.max(.5,ch*.10));
+  }
+  ctx.fillStyle = '#04151c12';
+  for(let y = 1; y < h; y += 3) ctx.fillRect(0,y,w,1);
+  const seconds = Math.floor(time);
+  setText(elements.feedClock, String(Math.floor(seconds/60)%60).padStart(2,'0') + ':' + String(seconds%60).padStart(2,'0') + ' · DEMO');
+}
+
+function stopGps() {
+  gpsSession++;
+  if (gpsWatch !== null) navigator.geolocation.clearWatch(gpsWatch);
+  gpsWatch = null;
+  state.gps = null;
+}
+function setMode(mode) {
+  if (state.mode === mode) return;
+  state.playing = false;
+  stopGps();
+  state.mode = mode;
+  const isDemo = mode === 'demo';
+  elements.demoMode.setAttribute('aria-pressed',String(isDemo));
+  elements.gpsMode.setAttribute('aria-pressed',String(!isDemo));
+  elements.demoControls.hidden = !isDemo;
+  elements.gpsHelp.hidden = isDemo;
+  elements.mapProvider.hidden = isDemo;
+  render();
+  if (isDemo) return;
+  if (!window.isSecureContext || !navigator.geolocation) {
+    setText(elements.gpsHelp,'이 브라우저에서 GPS를 사용할 수 없습니다. HTTPS 페이지에서 위치 권한을 확인해 주세요.');
+    return;
+  }
+  setText(elements.gpsHelp,'위치 권한을 허용해 주세요. TMAP 지도는 별도로 연결할 수 있습니다.');
+  const session = gpsSession;
+  gpsWatch = navigator.geolocation.watchPosition(({coords,timestamp}) => {
+    if (session !== gpsSession) return;
+    state.gps ??= {origin:{latitude:coords.latitude,longitude:coords.longitude}, reference:null, lastHeading:null, fix:null};
+    const gps = state.gps;
+    const point = fromGps(gps.origin,coords);
+    const stopped = coords.speed === 0;
+    let heading = !stopped && Number.isFinite(coords.heading) ? (coords.heading + 360) % 360 : null;
+    if (gps.reference && !stopped && timestamp - gps.reference.timestamp >= 1000 && distance(gps.reference,point) >= 15) {
+      heading ??= bearing(gps.reference,point);
+      gps.reference = {...point,timestamp};
+    }
+    gps.reference ??= {...point,timestamp};
+    if (stopped) {
+      gps.reference = {...point,timestamp};
+      gps.lastHeading = null;
+    }
+    if (heading !== null) gps.lastHeading = {heading,timestamp};
+    if (gps.lastHeading && timestamp - gps.lastHeading.timestamp <= 8000) heading = gps.lastHeading.heading;
+    gps.fix = {...point,heading,speed:coords.speed,latitude:coords.latitude,longitude:coords.longitude};
+    setText(elements.gpsHelp, heading === null
+      ? 'GPS 수신 완료. 이동 방향을 확인하는 중입니다.'
+      : '현재 위치, 이동 방향과 속도를 수신 중입니다.');
+    render();
+  }, error => {
+    if (session !== gpsSession) return;
+    if (state.gps) state.gps.fix = null;
+    setText(elements.gpsHelp, error.code === 1
+      ? '위치 접근이 차단되었습니다. 브라우저의 위치 권한을 확인하거나 가상 주행을 사용해 주세요.'
+      : 'GPS 위치를 수신하지 못했습니다. 잠시 기다리거나 가상 주행을 사용해 주세요.');
+    render();
+  }, {enableHighAccuracy:true, maximumAge:1000, timeout:12000});
+}
+elements.demoMode.addEventListener('click',() => setMode('demo'));
+elements.gpsMode.addEventListener('click',() => setMode('gps'));
+elements.playButton.addEventListener('click',() => {
+  if (!state.playing && (state.direction === 1 ? total - state.along < .5 : state.along < .5)) {
+    state.along = state.direction === 1 ? 0 : total;
+  }
+  state.playing = !state.playing;
+  render();
+});
+elements.directionButton.addEventListener('click',() => { state.direction *= -1; render(); });
+elements.resetButton.addEventListener('click',() => {
+  state.along = 0;
+  state.direction = 1;
+  state.playing = false;
+  render();
+});
+elements.progress.max = String(Math.ceil(total));
+elements.progress.addEventListener('input',() => {
+  state.along = Math.min(total,Number(elements.progress.value));
+  render();
+});
+window.addEventListener('pagehide',() => { if (state.mode === 'gps') setMode('demo'); });
+document.addEventListener('visibilitychange',() => {
+  if (document.hidden && state.playing) { state.playing = false; render(); }
+});
+const sizes = new ResizeObserver(() => { drawMap(); drawTraffic(reducedMotion.matches ? 0 : performance.now()/1000); });
+sizes.observe(elements.map);
+sizes.observe(elements.video);
+let previousFrame = performance.now();
+let previousMap = 0;
+let previousFeed = 0;
+function animate(now) {
+  const delta = Math.min(.12,(now - previousFrame)/1000);
+  previousFrame = now;
+  if (state.playing) {
+    state.along = Math.max(0,Math.min(total,state.along + state.direction * SIM_SPEED/3.6 * SIM_RATE * delta));
+    const finish = state.along === 0 || state.along === total;
+    if (finish) state.playing = false;
+    if (finish || now - previousMap > 70) { render(); previousMap = now; }
+  }
+  if (now - previousFeed > 40) { drawTraffic(reducedMotion.matches ? 0 : now/1000); previousFeed = now; }
+  requestAnimationFrame(animate);
+}
+render();
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

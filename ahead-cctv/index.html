@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#10161d">
 <meta name="description" content="주행 중 반경 1km 이내 전방 CCTV가 자동으로 바뀌는 교통 화면 샘플">
 <title>전방 CCTV · 주행 데모</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
   :root{color-scheme:dark;--base:#10161d;--panel:#171f28;--stroke:#2b3944;--ink:#f0f5f3;--muted:#a6b4bb;--mint:#a8f2ca;--amber:#ffcb81}
   *{box-sizing:border-box}
@@ -35,12 +37,8 @@
   .map-link::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
   .map-link[data-matched="false"]{color:var(--muted)}
   #realMap{position:absolute;inset:0}
-  .map-provider{margin-top:12px;color:var(--muted);font-size:.875rem}
-  .map-provider summary{color:var(--ink);cursor:pointer}
-  .map-provider form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-  .map-provider input{width:min(100%,21rem);padding:7px 10px;background:#121a22;color:var(--ink);border:1px solid var(--stroke);border-radius:8px}
-  .map-provider a{color:var(--mint)}
-  .guidance,.compass,.map-legend{z-index:2}
+  .guidance,.compass,.map-legend{z-index:500;pointer-events:none}
+  #realMap .leaflet-control-attribution a{color:#174766}
   .section-top{min-height:47px;padding:9px 15px}
   .section-title,.status,.road-data,.map-legend,.actions{display:flex;align-items:center;gap:8px}
   .tag{font-size:.75rem;font-weight:700;white-space:nowrap;padding:3px 8px;border-radius:6px;background:#2a322e;color:var(--amber)}
@@ -132,7 +130,7 @@
     <div class="section-top"><h2 id="navTitle">안심주행 지도</h2><span class="navstate" id="navState">가상 경로</span></div>
     <div class="map-stage">
       <canvas id="map" aria-label="가상 경로와 내 위치 및 샘플 CCTV를 표시하는 지도" role="img"></canvas>
-      <div id="realMap" aria-label="TMAP 현재 위치 지도" hidden></div>
+      <div id="realMap" aria-label="OpenStreetMap 현재 위치 지도" hidden></div>
       <div class="guidance"><span class="maneuver" id="maneuver" aria-hidden="true">↑</span><div><div id="maneuverText">직진</div><div class="muted" id="maneuverDistance">다음 안내 지점까지 380 m</div></div></div>
       <span class="compass" aria-label="지도 위쪽이 북쪽">N</span>
       <div class="map-legend" id="mapLegend"><span class="legend-line"></span>가상 경로 <span class="legend-camera"></span>선택 CCTV</div>
@@ -151,17 +149,6 @@
     <label class="timeline"><span>주행 위치</span><input type="range" id="progress" min="0" value="0" aria-label="가상 주행 위치"><output id="progressValue" for="progress">0 m</output></label>
   </div>
   <p class="muted" id="gpsHelp" hidden role="status"></p>
-  <details class="map-provider" id="mapProvider" hidden>
-    <summary>TMAP 웹 지도 연결</summary>
-    <p>현재 위치 주변의 지도를 불러오기 위해 TMAP에 지도 요청을 보냅니다. 웹 지도용 AppKey는 이 탭에서만 사용합니다.</p>
-    <form id="mapKeyForm">
-      <label for="mapKey">웹 지도 AppKey</label>
-      <input id="mapKey" type="password" autocomplete="off" required>
-      <button class="action" id="mapConnect">지도 연결</button>
-    </form>
-    <p id="mapMessage" role="status"></p>
-    <a href="https://openapi.sk.com/" target="_blank" rel="noopener noreferrer">SK open API에서 AppKey 발급</a>
-  </details>
 </main>
 <script>
 'use strict';
@@ -241,76 +228,65 @@ const byId = id => document.getElementById(id);
 const elements = Object.fromEntries([
   'demoMode','gpsMode','cameraStatus','video','feedOsd','cameraId','feedClock','emptyFeed','emptyTitle','emptyHint',
   'cameraName','cameraMeta','cameraDistance','navState','map','maneuver','maneuverText','maneuverDistance',
-  'feedType','mapLink','realMap','mapLegend','mapProvider','mapKeyForm','mapKey','mapConnect','mapMessage','roadLabel','headingLabel','speedValue','demoControls','playButton','directionButton','resetButton','progress','progressValue','gpsHelp'
+  'feedType','mapLink','realMap','mapLegend','roadLabel','headingLabel','speedValue','demoControls','playButton','directionButton','resetButton','progress','progressValue','gpsHelp'
 ].map(id => [id, byId(id)]));
 const state = {mode:'demo', along:0, direction:1, playing:false, position:null, match:null, gps:null};
 let gpsWatch = null;
 let gpsSession = 0;
 let realMap = null;
-let sdkPromise = null;
+let locationMarker = null;
+let realMapStatus = 'idle';
 
-function loadTmap(key) {
-  if (window.Tmapv2?.Map) return Promise.resolve();
-  if (!sdkPromise) {
-    sdkPromise = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      const url = new URL('https://apis.openapi.sk.com/tmap/jsv2');
-      url.search = new URLSearchParams({version:'1', appKey:key});
-      script.src = url;
-      const fail = () => {
-        clearTimeout(timeout);
-        script.remove();
-        reject(new Error('TMAP SDK load failed'));
-      };
-      const timeout = setTimeout(fail, 12000);
-      script.onerror = fail;
-      script.onload = () => {
-        if (!window.Tmapv2?.Map) { fail(); return; }
-        clearTimeout(timeout);
-        resolve();
-      };
-      document.head.append(script);
-    }).catch(error => { sdkPromise = null; throw error; });
+function loadRoadMap() {
+  realMapStatus = 'loading';
+  const script = document.createElement('script');
+  script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+  script.crossOrigin = 'anonymous';
+  const timeout = setTimeout(fail, 12000);
+  function fail() {
+    clearTimeout(timeout);
+    script.remove();
+    realMapStatus = 'error';
+    render();
   }
-  return sdkPromise;
+  script.onerror = fail;
+  script.onload = () => {
+    if (!window.L?.map) { fail(); return; }
+    clearTimeout(timeout);
+    realMapStatus = 'ready';
+    render();
+  };
+  document.head.append(script);
 }
 
 function showRealMap(position) {
-  elements.realMap.hidden = !position;
-  if (position) realMap.setCenter(new Tmapv2.LatLng(position.latitude, position.longitude));
+  elements.realMap.hidden = !position || realMapStatus === 'error';
+  if (elements.realMap.hidden) return;
+  const coords = [position.latitude, position.longitude];
+  const L = window.L;
+  if (!realMap) {
+    realMap = L.map(elements.realMap, {zoomControl:false, attributionControl:true});
+    realMap.attributionControl.setPrefix(false);
+    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom:19
+    });
+    tiles.on('tileerror', () => { setText(elements.navState, '일부 지도 타일 수신 실패'); });
+    tiles.on('load', () => {
+      if (state.mode === 'gps' && !elements.realMap.hidden) setText(elements.navState, 'OpenStreetMap');
+    });
+    realMap.setView(coords, 16);
+    tiles.addTo(realMap);
+    locationMarker = L.circleMarker(coords, {radius:8, color:'#ffffff', weight:2,
+      fillColor:'#087b58', fillOpacity:1, interactive:false}).addTo(realMap);
+  } else {
+    realMap.invalidateSize({pan:false, debounceMoveend:true});
+    realMap.panTo(coords, {animate:false});
+    locationMarker.setLatLng(coords);
+  }
 }
 
-elements.mapKeyForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (elements.mapConnect.disabled) return;
-  if (!state.gps?.fix) {
-    setText(elements.mapMessage, 'GPS 위치를 수신한 뒤 연결해 주세요.');
-    return;
-  }
-  const key = elements.mapKey.value.trim();
-  if (!key) return;
-  const session = gpsSession;
-  elements.mapKey.value = '';
-  elements.mapConnect.disabled = true;
-  setText(elements.mapMessage, 'TMAP 지도 불러오는 중');
-  try {
-    await loadTmap(key);
-    if (session !== gpsSession || !state.gps?.fix) return;
-    const {latitude, longitude} = state.gps.fix;
-    elements.realMap.hidden = false;
-    realMap = new Tmapv2.Map('realMap', {
-      center:new Tmapv2.LatLng(latitude, longitude), width:'100%', height:'100%', zoom:16
-    });
-    elements.mapKeyForm.hidden = true;
-    setText(elements.mapMessage, 'TMAP 지도 모듈을 불러왔습니다.');
-    render();
-  } catch {
-    elements.realMap.hidden = true;
-    setText(elements.mapMessage, '지도를 불러오지 못했습니다. AppKey와 사용 권한을 확인해 주세요.');
-  } finally {
-    elements.mapConnect.disabled = false;
-  }
-});
 const mapContext = elements.map.getContext('2d');
 const videoContext = elements.video.getContext('2d');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -349,13 +325,13 @@ function render() {
   setText(elements.headingLabel, headingText(position?.heading));
   setText(elements.speedValue, isDemo ? (state.playing ? '42' : '0') : Number.isFinite(position?.speed) ? String(Math.round(position.speed * 3.6)) : '—');
   elements.mapLegend.hidden = !isDemo;
-  if (realMap) showRealMap(isDemo ? null : position);
+  if (realMapStatus === 'ready') showRealMap(isDemo ? null : position);
   if (isDemo) updateDemoGuidance(position);
   else {
-    setText(elements.navState, realMap && position ? 'TMAP 웹 지도' : 'GPS 위치 테스트');
+    setText(elements.navState, realMap && position ? 'OpenStreetMap' : realMapStatus === 'error' ? '지도 로드 실패' : 'GPS 위치 테스트');
     setText(elements.maneuver, Number.isFinite(position?.heading) ? '↑' : '·');
     setText(elements.maneuverText, position ? '실제 위치 수신 중' : 'GPS 대기');
-    setText(elements.maneuverDistance, position ? (realMap ? '현재 위치 중심' : 'GPS 방향과 속도 표시') : '위치 권한 및 수신 상태를 확인합니다');
+    setText(elements.maneuverDistance, position ? (realMap ? '현재 위치 중심' : realMapStatus === 'error' ? 'GPS 방향과 속도 표시' : '도로 지도 불러오는 중') : '위치 권한 및 수신 상태를 확인합니다');
     setText(elements.roadLabel, position ? '실제 GPS 위치' : '위치 수신 대기');
   }
   drawMap();
@@ -620,14 +596,13 @@ function setMode(mode) {
   elements.gpsMode.setAttribute('aria-pressed',String(!isDemo));
   elements.demoControls.hidden = !isDemo;
   elements.gpsHelp.hidden = isDemo;
-  elements.mapProvider.hidden = isDemo;
   render();
   if (isDemo) return;
   if (!window.isSecureContext || !navigator.geolocation) {
     setText(elements.gpsHelp,'이 브라우저에서 GPS를 사용할 수 없습니다. HTTPS 페이지에서 위치 권한을 확인해 주세요.');
     return;
   }
-  setText(elements.gpsHelp,'위치 권한을 허용해 주세요. TMAP 지도는 별도로 연결할 수 있습니다.');
+  setText(elements.gpsHelp,'위치 권한을 허용해 주세요. 위치를 수신하면 OpenStreetMap 도로 지도를 불러옵니다.');
   const session = gpsSession;
   gpsWatch = navigator.geolocation.watchPosition(({coords,timestamp}) => {
     if (session !== gpsSession) return;
@@ -648,6 +623,7 @@ function setMode(mode) {
     if (heading !== null) gps.lastHeading = {heading,timestamp};
     if (gps.lastHeading && timestamp - gps.lastHeading.timestamp <= 8000) heading = gps.lastHeading.heading;
     gps.fix = {...point,heading,speed:coords.speed,latitude:coords.latitude,longitude:coords.longitude};
+    if (realMapStatus === 'idle') loadRoadMap();
     setText(elements.gpsHelp, heading === null
       ? 'GPS 수신 완료. 이동 방향을 확인하는 중입니다.'
       : '현재 위치, 이동 방향과 속도를 수신 중입니다.');

@@ -212,8 +212,8 @@ function startGps() {
     if (session !== gpsSession) return;
     if (gps) gps.fix = null;
     setText(elements.gpsHelp, error.code === 1
-      ? '위치 접근이 차단되었습니다. 브라우저의 위치 권한을 확인하거나 가상 주행을 사용해 주세요.'
-      : 'GPS 위치를 수신하지 못했습니다. 잠시 기다리거나 가상 주행을 사용해 주세요.');
+      ? '위치 접근이 차단되었습니다. 브라우저의 위치 권한을 확인한 뒤 GPS를 다시 시작해 주세요.'
+      : 'GPS 위치를 수신하지 못했습니다. 잠시 기다린 뒤 GPS를 다시 시작해 주세요.');
     render();
   }, {enableHighAccuracy:true, maximumAge:1000, timeout:12000});
   render();

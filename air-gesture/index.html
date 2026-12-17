@@ -1,20 +1,79 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>Air Touch · 에어 터치</title>
 <style>
-:root{color-scheme:dark;--ink:#f2f3e9;--muted:#adb5a8;--lime:#d7fa72;--panel:#20271f;font:16px/1.5 system-ui,sans-serif;background:#121712;color:var(--ink)}*{box-sizing:border-box}body{margin:0}main{width:min(100%,680px);margin:auto;padding:18px clamp(15px,4vw,28px) 24px}header,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #3e473b;padding-bottom:12px}.brand{font-weight:750;letter-spacing:-.04em;font-size:23px}.status{font-size:13px;color:var(--lime)}h1{margin:16px 0 3px;letter-spacing:-.06em;font-size:clamp(26px,6vw,42px)}p{margin:0;color:var(--muted)}button{background:var(--lime);color:#15200e;border:0;border-radius:12px;font:inherit;font-weight:700;min-height:44px;padding:8px 14px;cursor:pointer}.control{margin:13px 0}.control button{white-space:nowrap}.control small{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile,.panel{border-radius:15px;background:var(--panel);border:1px solid #384336}.tile{text-align:left;display:grid;gap:2px;color:var(--ink);padding:12px 14px;min-height:82px}.tile small,.panel small{color:var(--muted);font-size:12px}.tile strong{font-size:18px}.on{background:#4b5a27}.panel{margin-top:8px;padding:10px 14px}.track{position:relative;height:43px;touch-action:none;cursor:ew-resize}.track:before{content:"";position:absolute;inset:20px 0 auto;height:4px;border-radius:3px;background:#61704c}.thumb{position:absolute;left:45%;top:11px;width:22px;height:22px;background:var(--lime);border-radius:50%;transform:translateX(-50%)}#list{overflow:auto;max-height:98px;overscroll-behavior:contain;touch-action:none;margin-top:6px}#list div{padding:8px 4px;border-top:1px solid #3d4838}#feedback{min-height:24px;margin-top:7px;font-size:14px;color:var(--lime)}#point{position:fixed;z-index:20;width:22px;height:22px;border:2px solid white;box-shadow:0 0 0 2px #29351a;background:#bfff677d;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}#point.held{background:#f4b476;box-shadow:0 0 0 6px #f4b47655}.pressed{outline:2px solid var(--lime);outline-offset:-3px}video{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}dialog{background:var(--panel);color:var(--ink);border:1px solid #627153;border-radius:20px;padding:22px;max-width:85vw}dialog::backdrop{background:#000a}dialog h2{margin:0 0 8px}dialog button{margin-top:16px}.camera-note{font-size:12px;margin-top:8px}@media(max-height:520px){main{padding-block:7px}h1{font-size:22px;margin:4px 0}.tile{min-height:55px}.panel{margin:4px 0}.control{margin:5px 0}#list{height:64px}}
-</style></head>
-<body><main><header><span class="brand">Air Touch</span><span class="status" id="status" role="status">카메라 대기</span></header>
-<h1>손끝으로 조작하기</h1><p>손을 움직여 겨누고, 엄지와 검지를 맞대면 누릅니다. 벌리면 놓습니다.</p>
-<div class="bar control"><button id="camera" data-air="button">카메라 시작</button><small>한 손 · 전면 카메라</small></div>
-<div class="grid"><button class="tile" id="lamp" data-air="tap" aria-pressed="false"><small>한 번 집기</small><strong>조명 꺼짐</strong></button>
-<button class="tile" id="folder" data-air="double"><small>빠르게 두 번 집기</small><strong>폴더 열기</strong></button></div>
-<section class="panel"><div class="row"><b>슬라이더</b><output id="value">45%</output></div><div class="track" data-air="slider" id="slider" role="slider" tabindex="0" aria-label="값 조절" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><i class="thumb"></i></div></section>
-<section class="panel"><div class="row"><b>목록</b><small>잡고 위아래로 이동</small></div><div id="list" data-air="scroll" tabindex="0" aria-label="연습 목록"></div></section>
-<p id="feedback" role="status">첫 시작과 카메라 권한 허용은 화면을 터치해 주세요.</p>
-<p class="camera-note">페이지 스크롤은 손을 편 채 포인터를 위·아래 끝에 잠시 두세요. 다른 탭이나 앱으로 이동하면 카메라를 끕니다.</p>
-</main><video playsinline muted></video><div id="point" hidden></div>
-<dialog id="dialog"><h2>연습 폴더</h2><p>더블 탭으로 폴더를 열었습니다.</p><button id="close" data-air="button">닫기</button></dialog>
+:root{color-scheme:dark;--bg:#11151b;--panel:#1a2029;--field:#141923;--line:#313c4c;--text:#f1f5fb;--muted:#aebacb;--accent:#91ebe0;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}
+button{font:inherit;cursor:pointer}button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.page{width:min(1100px,100%);margin:auto;padding:clamp(16px,5vw,48px) clamp(14px,4vw,30px) 48px}
+header{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:26px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{font-size:1.55rem;font-weight:780;letter-spacing:-.055em}.status{color:var(--accent);font-size:.85rem;text-align:right}
+h1,h2,p{margin:0}h1{font-size:clamp(1.65rem,5vw,2.5rem);letter-spacing:-.06em;line-height:1.16;margin-bottom:7px}
+h2{font-size:1.05rem;letter-spacing:-.035em}.intro,p,small{color:var(--muted)}
+.frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,296px);gap:16px;margin-top:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}
+.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.action{background:var(--accent);color:#12231f;border:0;border-radius:9px;font-weight:750;min-height:44px;padding:8px 15px}
+.preview{position:relative;display:grid;place-items:center;background:#10141a;border:1px solid #2b3340;border-radius:10px;height:clamp(116px,26vw,215px);overflow:hidden;margin-top:12px;color:var(--muted);font-size:.85rem}
+video{display:none;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;transform:scaleX(-1)}
+.preview.live video{display:block}.preview.live span{visibility:hidden}
+#feedback{min-height:2.6em;margin-top:8px;color:var(--accent);font-size:.86rem;overflow-wrap:anywhere}
+.practice{display:grid;gap:9px;margin-top:14px}.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{border-radius:12px;border:1px solid var(--line);text-align:left;background:var(--panel);color:var(--text);display:grid;gap:3px;padding:12px 14px;min-height:72px}
+.tile strong{font-size:1.01rem}.tile small,.panel small{font-size:.77rem}.on{background:#244343;border-color:#43786f}
+.track{position:relative;height:42px;touch-action:none;cursor:ew-resize}.track::before{content:"";position:absolute;inset:19px 0 auto;height:4px;border-radius:3px;background:#4c5f72}
+.thumb{position:absolute;left:45%;top:10px;width:22px;height:22px;background:var(--accent);border-radius:50%;transform:translateX(-50%)}
+#list{overflow:auto;max-height:102px;overscroll-behavior:contain;touch-action:none;margin-top:6px}
+#list div{padding:8px 4px;border-top:1px solid var(--line)}
+#zoom-area{overflow:hidden}.zoom-view{min-height:76px;margin-top:7px;display:grid;place-items:center;border-radius:8px;background:var(--field);overflow:hidden}
+#zoom-content{color:var(--accent);font-size:1.15rem;font-weight:750;text-align:center;transform-origin:center;transition:transform .12s}
+.guide{position:sticky;top:14px}.guide dl{margin:4px 0 0}.guide dt{margin-top:12px;color:var(--text);font-weight:700;font-size:.91rem}.guide dd{margin:2px 0 0;color:var(--muted);font-size:.85rem}.guide p{margin-top:13px;border-top:1px solid var(--line);padding-top:10px;font-size:.77rem}
+#point{position:fixed;z-index:20;width:21px;height:21px;border:2px solid white;box-shadow:0 0 0 2px #153d3a;background:#91ebe082;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#point.held{background:#f0af7b;box-shadow:0 0 0 5px #f0af7b55}.pressed{outline:2px solid var(--accent);outline-offset:-3px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:85vw}dialog::backdrop{background:#000b}dialog .action{margin-top:15px}
+@media(max-width:680px){.frame{grid-template-columns:1fr}.guide{position:static;grid-row:2}.guide dl{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.guide dl div:last-child{grid-column:1/-1}header{margin-bottom:19px;padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){#zoom-content{transition:none}}
+</style>
+</head>
+<body><main class="page">
+<header><span class="brand">Air Touch</span><span class="status" id="status" role="status">카메라 대기</span></header>
+<h1>손끝으로 조작하기</h1>
+<p class="intro">조명, 폴더, 슬라이더에서 에어 제스처를 연습하세요.</p>
+<div class="frame">
+<div>
+<section class="panel" aria-label="카메라">
+  <div class="bar"><button class="action" id="camera" data-air="button">카메라 시작</button><small>한 손 · 전면 카메라</small></div>
+  <div class="preview" id="preview"><video playsinline muted></video><span>카메라 미리보기</span></div>
+  <p id="feedback" role="status">카메라 시작을 누르고 권한을 허용해 주세요.</p>
+</section>
+<section class="practice" aria-label="제스처 연습">
+  <div class="tile-grid">
+    <button class="tile" id="lamp" data-air="tap" aria-pressed="false"><small>한 번 집기</small><strong>조명 꺼짐</strong></button>
+    <button class="tile" id="folder" data-air="double"><small>빠르게 두 번 집기</small><strong>폴더 열기</strong></button>
+  </div>
+  <section class="panel"><div class="row"><h2>슬라이더</h2><output id="value">45%</output></div><div class="track" data-air="slider" id="slider" role="slider" tabindex="0" aria-label="값 조절" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><i class="thumb"></i></div></section>
+  <section class="panel"><div class="row"><h2>스크롤 목록</h2><small>검지와 중지로 위아래로 쓸기</small></div><div id="list" data-air="scroll" tabindex="0" aria-label="연습 목록"></div></section>
+  <section class="panel" id="zoom-area"><div class="row"><h2>확대·축소</h2><output id="zoom-value">100%</output></div><div class="zoom-view"><div id="zoom-content">손으로 크기 조절</div></div></section>
+</section>
+</div>
+<aside class="panel guide" aria-labelledby="guide-heading">
+<h2 id="guide-heading">제스처 안내</h2>
+<dl>
+  <div><dt>이동</dt><dd>손을 벌리고 움직이기</dd></div>
+  <div><dt>누르기 · 더블 탭</dt><dd>엄지와 검지를 한 번 또는 빠르게 두 번 맞대기</dd></div>
+  <div><dt>드래그</dt><dd>엄지와 검지를 맞댄 상태로 이동하기</dd></div>
+  <div><dt>스크롤</dt><dd>검지·중지를 펴고 위로 쓸면 아래로, 아래로 쓸면 위로</dd></div>
+  <div><dt>확대·축소</dt><dd>검지·중지·약지를 펴고 위로 움직여 확대, 아래로 움직여 축소</dd></div>
+</dl>
+<p>브라우저 안에서 조작합니다. 카메라 영상은 기기에서 처리하며 다른 탭이나 앱으로 이동하면 카메라를 끕니다.</p>
+</aside>
+</div></main>
+<div id="point" hidden></div>
+<dialog id="dialog"><h2>연습 폴더</h2><p>더블 탭으로 폴더를 열었습니다.</p><button class="action" id="close" data-air="button">닫기</button></dialog>
 <script type="module">
 const $=id=>document.getElementById(id), camera=$('camera'), point=$('point'), video=document.querySelector('video'), dialog=$('dialog');
 const cdn='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
@@ -23,6 +82,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 for(const name of ['카메라','사진','음악','메모','달력','지도','연락처','설정']){const item=document.createElement('div');item.textContent=name;$('list').append(item)}
 let mode='off',generation=0,stream=null,model=null,raf=0,lastVideo=-1,lastFrame=0,lastSeen=null,xy=null;
 let down=false,armed=false,since=null,press=null,previousTap=null,edgeSince=0,edgeDir=0;
+let pose=null,poseSince=0,poseSeen=0,poseY=0,zoom=100;
 function tell(s){$('feedback').textContent=s}
 function valueAt(x){const box=$('slider').getBoundingClientRect();setValue(Math.round(clamp((x-box.left)/box.width,0,1)*100))}
 function setValue(n){$('slider').firstElementChild.style.left=n+'%';$('slider').setAttribute('aria-valuenow',n);$('value').textContent=n+'%'}
@@ -70,13 +130,48 @@ for(const el of [$('slider'),$('list')]){
 }
 function resetHand(){
  end(0,0,'air',true);edgeSince=edgeDir=0;down=armed=false;xy=lastSeen=since=previousTap=null;
+ pose=null;poseSeen=0;
  point.hidden=true;point.classList.remove('held');
 }
 function stop(message){
  generation++;cancelAnimationFrame(raf);resetHand();
  stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;
+ $('preview').classList.remove('live');
  model?.close();model=null;mode='off';lastVideo=-1;lastFrame=0;
  camera.textContent='카메라 시작';$('status').textContent='카메라 대기';tell(message);
+}
+function swipePose(lm, ratio, w, h){
+ if(ratio<=.44)return null;
+ const distance=(a,b)=>Math.hypot((lm[a].x-lm[b].x)*w,(lm[a].y-lm[b].y)*h,(lm[a].z-lm[b].z)*w);
+ const straight=base=>distance(base,base+3)>.84*(distance(base,base+1)+distance(base+1,base+2)+distance(base+2,base+3));
+ if(!straight(5)||!straight(9)||straight(17))return null;
+ return straight(13)?'zoom':'scroll';
+}
+function swipe(next,handY,now){
+ if(!next){
+  if(pose&&now-poseSeen<85)return true;
+  if(pose){xy=null;armed=false}
+  pose=null;return false;
+ }
+ if(next!==pose){pose=next;poseSince=now;poseY=handY}
+ else if(now-poseSeen>85)poseY=handY;
+ poseSeen=now;since=previousTap=null;edgeSince=edgeDir=0;
+ if(now-poseSince<50)return true;
+ const step=pose==='zoom'?.052:.030;
+ const ticks=clamp(Math.trunc((handY-poseY)/step),-3,3);
+ if(!ticks)return true;
+ poseY+=ticks*step;
+ if(pose==='zoom'){
+  zoom=clamp(zoom-ticks*10,60,200);
+  $('zoom-value').textContent=zoom+'%';$('zoom-content').style.transform='scale('+zoom/100+')';
+  tell('확대·축소 '+zoom+'%');
+ }else if(!dialog.open){
+  const target=xy&&document.elementFromPoint(xy.x,xy.y)?.closest('#list');
+  if(target)target.scrollTop-=ticks*52;
+  else window.scrollBy(0,-ticks*52);
+  tell(ticks<0?'아래로 스크롤':'위로 스크롤');
+ }
+ return true;
 }
 function observe(lm,now){
  if(lastSeen!==null&&now-lastSeen>200)resetHand();
@@ -84,8 +179,10 @@ function observe(lm,now){
  const dt=lastSeen===null?0:now-lastSeen;lastSeen=now;
  const w=video.videoWidth,h=video.videoHeight,dist=(a,b)=>Math.hypot((lm[a].x-lm[b].x)*w,(lm[a].y-lm[b].y)*h);
  const ratio=dist(4,8)/Math.max(1,dist(0,9),dist(5,17));
+ if(armed&&!down&&swipe(swipePose(lm,ratio,w,h),lm[9].y,now))return;
  const tx=clamp((1-lm[5].x-.12)/.76,0,1)*(innerWidth-1),ty=clamp((lm[5].y-.12)/.76,0,1)*(innerHeight-1);
- const gain=1-Math.exp(-dt/43);
+ const travel=xy?Math.hypot(xy.x-tx,xy.y-ty):0;
+ const gain=1-Math.exp(-dt/(45-29*clamp(travel/(.12*Math.min(innerWidth,innerHeight)),0,1)));
  xy=xy?{x:xy.x+(tx-xy.x)*gain,y:xy.y+(ty-xy.y)*gain}:{x:tx,y:ty};
  const {x,y}=xy;
  point.hidden=false;point.style.left=x+'px';point.style.top=y+'px';
@@ -94,8 +191,8 @@ function observe(lm,now){
  if(edgeDir!==dir){edgeDir=dir;edgeSince=now}
  if(dir && now-edgeSince>480)window.scrollBy(0,dir*Math.min(dt,80)*.38);
  if(!armed){armed=ratio>.44;return}
- if(!(down?ratio>.44:ratio<.27)){since=null;return}
- since??=now;if(now-since<38)return;
+ if(!(down?ratio>.44:ratio<.31)){since=null;return}
+ since??=now;if(now-since<25)return;
  since=null;down=!down;point.classList.toggle('held',down);
  if(down)begin(document.elementFromPoint(x,y)?.closest('[data-air]'),x,y,'air');
  else end(x,y,'air');
@@ -104,7 +201,7 @@ function frame(t){
  if(mode!=='on')return;
  try{
   if(lastSeen!==null&&t-lastSeen>200)resetHand();
-  if(video.readyState>=2&&video.currentTime!==lastVideo&&t-lastFrame>=32){
+  if(video.readyState>=2&&video.currentTime!==lastVideo&&t-lastFrame>=24){
    lastVideo=video.currentTime;lastFrame=t;
    const result=model.detectForVideo(video,t);
    observe(result.landmarks[0],t);
@@ -121,11 +218,12 @@ async function start(){
   if(id!==generation){cam.getTracks().forEach(t=>t.stop());return}
   stream=cam;cam.getVideoTracks()[0].onended=()=>{if(id===generation)stop('카메라 연결이 해제되었습니다.')};
   video.srcObject=cam;await video.play();if(id!==generation)return;
+  $('preview').classList.add('live');
   tell('손 인식 모델을 불러오는 중입니다.');
   const {FilesetResolver,HandLandmarker}=await import(cdn+'/vision_bundle.mjs');
   const files=await FilesetResolver.forVisionTasks(cdn+'/wasm');
   if(id!==generation)return;
-  const detector=await HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:modelURL},runningMode:'VIDEO',numHands:1});
+  const detector=await HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:modelURL},runningMode:'VIDEO',numHands:1,minHandDetectionConfidence:.45,minHandPresenceConfidence:.45,minTrackingConfidence:.50});
   if(id!==generation){detector.close();return}
   model=detector;mode='on';camera.textContent='중지';$('status').textContent='손 추적 중';tell('손끝을 벌리고 검지 뿌리로 초록 포인터를 움직여 보세요.');raf=requestAnimationFrame(frame);
  }catch(e){if(id===generation)stop(e.name==='NotAllowedError'?'브라우저에서 카메라 권한을 허용해 주세요.':e.name==='NotFoundError'?'사용할 카메라가 없습니다.':('시작 실패 · '+e.message))}

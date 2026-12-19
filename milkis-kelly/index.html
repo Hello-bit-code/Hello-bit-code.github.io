@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a2c"><meta name="description" content="밀키스와 켈리의 비공식 믹스 콘셉트. 비율에 따른 예상 맛과 도수를 확인하세요.">
+<title>Blue &amp; Gold — Milkis × Kelly Mix</title>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="header"><div class="header-in"><a class="wordmark" href="#main" aria-label="Blue and Gold 홈">BLUE<span>&amp;</span>GOLD<small>MIX CONCEPT</small></a><nav aria-label="주 메뉴"><a href="#story">THE BLEND</a><a href="#mix">MIX LAB</a></nav><div class="header-end"><button class="motion" type="button" aria-pressed="false" hidden>모션 끄기</button><a class="nav-cta" href="#mix">비율 계산 <span aria-hidden="true">↗</span></a></div></div><div class="progress" aria-hidden="true"></div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-photo" aria-hidden="true"></div><div class="hero-overlay" aria-hidden="true"></div>
+<div class="hero-inner">
+<div class="hero-copy"><p class="eyebrow">MILKIS <span>×</span> KELLY</p><h1 id="hero-title"><span>BLUE</span><span class="gold">&amp; GOLD.</span></h1><p class="hero-korean">부드러움과 라거의 만남.</p><p class="hero-description">밀키스의 크리미한 풍미와 켈리의 맥아 향.<br>서로 다른 두 음료의 조합을 살펴봅니다.</p><a href="#mix" class="button primary">나만의 비율 계산하기 <span aria-hidden="true">↗</span></a><p class="notice">성인 대상 · 비공식 믹스 콘셉트</p></div>
+<div class="hero-label"><span>01</span> BLUE / GOLD<br>INTERACTIVE MIX STUDY</div>
+</div><a href="#story" class="scroll-link"><i aria-hidden="true"></i> SCROLL TO EXPLORE</a>
+</section>
+<section id="story" class="story">
+<div class="story-inner wrap"><div class="section-title reveal"><p class="eyebrow">THE BLEND</p><h2>두 가지 색.<br><em>하나의 조합.</em></h2><p>상반되는 맛과 색상이 한 잔에서 만났을 때,<br class="desktop"> 어떤 변화가 생길까요?</p></div><div class="blend-ingredients reveal"><article><div class="swatch blue"></div><div><p class="ingredient-name">MILKIS ORIGINAL</p><h3>부드러운 우유 풍미</h3><p>달콤하고 크리미한 풍미, 탄산의 산뜻함.</p></div></article><article><div class="swatch amber"></div><div><p class="ingredient-name">KELLY ALL MALT BEER</p><h3>골든 라거</h3><p>맥아 풍미와 탄산감. 기본 알코올 도수 4.5%.</p></div></article></div></div>
+<div class="collision reveal"><img src="assets/collision.webp" alt="흰 음료와 황금빛 라거가 휘어져 섞이는 상상 연출 사진" width="1440" height="810" loading="lazy"><div class="collision-copy"><p>BLUE MEETS GOLD</p><span>CREAMY<br>MEETS MALT.</span></div></div>
+</section>
+<section id="mix" class="mix">
+<div class="wrap mix-intro reveal"><p class="eyebrow">MIX LAB</p><h2>비율에 따라<br>달라지는 조합.</h2><p>켈리와 밀키스의 비율을 조절해 예상 맛과 알코올 도수를 비교하세요.</p></div>
+<div class="mix-panel wrap reveal">
+<div class="glass-stage" aria-label="혼합 비율의 개념 시각화"><div class="glass-circles" aria-hidden="true"></div><div class="glass"><div class="liquid"><div class="foam"></div><div class="liquid-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="glass-shadow"></div><div class="stage-label"><span>CONCEPT VISUALIZATION</span><span id="glassLabel">75% KELLY / 25% MILKIS</span></div></div>
+<div class="mix-control">
+<p class="eyebrow">BLEND RATIO</p><h3>켈리 : 밀키스</h3>
+<div class="ratio-presets" aria-label="혼합 비율 선택"><button type="button" class="preset active" data-ratio="75" aria-pressed="true">3 : 1</button><button type="button" class="preset" data-ratio="66.6666667" aria-pressed="false">2 : 1</button><button type="button" class="preset" data-ratio="50" aria-pressed="false">1 : 1</button></div>
+<div class="ratio-values"><div><span class="tiny amber-dot"></span>켈리 <strong id="beerPercent">75%</strong></div><div><span class="tiny blue-dot"></span>밀키스 <strong id="milkPercent">25%</strong></div></div>
+<label class="sr-only" for="ratio">켈리 비율(퍼센트)</label><input type="range" id="ratio" min="0" max="100" step="any" value="75"><div class="range-labels"><span>켈리 0%</span><span>켈리 100%</span></div>
+<div class="estimate" aria-live="polite"><div><p>예상 알코올 도수</p><output id="abv" for="ratio">3.38<span>%</span></output></div><div class="estimate-note"><strong id="tasteName">라거 중심</strong><p id="tasteText">맥아 풍미가 상대적으로 선명하고 밀키스의 달콤함이 곁들여질 것으로 예상됩니다.</p></div></div>
+<p class="fine">켈리 4.5%, 밀키스 0% 및 부피 단순 합산을 가정한 계산입니다. 실제 도수와 맛·색상은 다를 수 있습니다. 음주 운전 가능 여부를 판단하는 용도로 사용할 수 없습니다.</p>
+<details><summary>계산 방식 및 성분 정보</summary><p>예상 도수(%) = 4.5 × 켈리 비율(%) ÷ 100.</p><p>밀키스에는 우유·대두 성분이 포함됩니다. 켈리는 보리 맥아를 사용하는 맥주입니다. 실제 제품의 표시사항을 확인하세요.</p><a href="https://www.yna.co.kr/amp/view/AKR20230330041200003" rel="noopener noreferrer" target="_blank">켈리 출시 정보 출처 ↗</a> · <a href="https://mall.lottechilsung.co.kr/product-detail?productNo=138220704" rel="noopener noreferrer" target="_blank">밀키스 제품 정보 ↗</a></details>
+</div></div>
+<div class="responsibility wrap"><p><strong>알코올 음료입니다.</strong> 성인만 이용하고, 과음을 피하세요. 술을 마신 뒤에는 운전하지 마세요. 단맛이 느껴지더라도 알코올이 없어지는 것은 아닙니다.</p><a href="https://hello-bit-code.github.io/milkis/" class="soft-link">밀키스 단독 제품 페이지 <span aria-hidden="true">↗</span></a></div>
+</section>
+</main>
+<footer><div class="wrap footer-in"><a class="wordmark" href="#main">BLUE<span>&amp;</span>GOLD<small>MIX CONCEPT</small></a><p>제품 혼합을 가정한 비공식 디자인 프로젝트이며, 롯데칠성음료 및 하이트진로의 공식 제휴·광고가 아닙니다.<br>이미지는 AI 연출 이미지, 맛은 실제 시음이 아닌 예상입니다. 모든 제품명과 상표는 해당 권리자에게 귀속됩니다.</p><a href="#main" class="top">TOP ↑</a></div></footer>
+</body></html>

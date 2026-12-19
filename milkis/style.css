@@ -15,3 +15,13 @@
 html:not(.motion-ready) .story-chapters,html:not(.motion-ready) .story-progress{display:none}html:not(.motion-ready) .story-stage{grid-template-rows:auto}html:not(.motion-ready) .story-media{min-height:340px}@media(max-width:700px){html:not(.motion-ready) .story-media{height:300px;min-height:300px}}
 
 .header-actions{display:flex;gap:12px;align-items:center}.motion-toggle{border:0;background:none;color:#315983;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;padding:8px 2px}.motion-toggle:hover{text-decoration:underline}.motion-toggle:disabled{cursor:default;opacity:.7}.motion-off *, .motion-off *:before,.motion-off *:after{animation:none!important;transition:none!important}.motion-off{scroll-behavior:auto}.motion-off .hero-type{opacity:.93}.motion-off .packshot{transform:none}.motion-off .reveal{opacity:1;transform:none}@media(max-width:700px){.header-actions{gap:9px}.motion-toggle{font-size:10px}.packshot{inset:0 5% 39%}.hero-type{top:29%}}
+
+/* Constrain the transparent packshot to the intended visual frame instead
+   of allowing the portrait image's intrinsic grid minimum to expand it. */
+.packshot{display:block;inset:6% 24% 9%}
+.pack-float{position:absolute;inset:0;display:block;width:auto;height:auto;min-width:0;min-height:0}
+.pack-float img{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;object-fit:contain}
+.media-final img{position:absolute;inset:6% 5%;width:90%;height:88%;object-fit:contain}
+.product-photo img{position:absolute;inset:5% 2%;width:96%;height:90%;object-fit:contain}
+@media(max-width:1000px){.packshot{inset:5% 18% 9%}}
+@media(max-width:700px){.packshot{inset:1% 5% 39%}}

@@ -11,3 +11,4 @@
 - 스크롤 진행에 연결된 3장면 sticky scrollytelling, 이미지 크로스페이드, 챕터 직접 이동 및 메뉴 진행 상태.
 - CSS/브라우저 기본 JS만 사용. 외부 애니메이션 CDN 의존성 없음. 동작 줄이기 설정 및 자바스크립트 비사용 시에도 콘텐츠를 표시합니다.
 - 추가 레퍼런스: [La Revoltosa](https://www.cssdesignawards.com/sites/la-revoltosa/50143/), [Epione Signature Series](https://www.cssdesignawards.com/sites/epione-signature-series/50784/), [Driscoll's Berries](https://www.cssdesignawards.com/sites/driscolls-berries/47770/), [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/). 스크롤 연출 원칙만 참고한 독립 구현입니다.
+- v2.1: 실제 브라우저에서 확인된 세로 제품 이미지의 그리드 높이 확장 문제를 수정하고, 투명 제품 이미지의 크기를 표시 프레임에 고정했습니다.

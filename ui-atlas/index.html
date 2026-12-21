@@ -201,7 +201,7 @@ body:has(#desk[open]){overflow:hidden}
 #mouseNote{display:block;color:#615a80;line-height:1.6;margin-bottom:14px}
 #mouseDock input[type=range]{width:48%;accent-color:#5942dc}
 #mouseDock input[type=color]{width:38px;height:30px;border:none}
-body.mouseOverride :is(*):not(input,textarea,select,[contenteditable=true],#desk,#desk *,#guide,#guide *,#mouseDock,#mouseDock *){cursor:var(--atlas-mouse)!important}
+body.mouseOverride :is(*):not(#mx,#mx *,#fingerLab,#fingerLab *,input,textarea,select,[contenteditable=true],#desk,#desk *,#guide,#guide *,#mouseDock,#mouseDock *){cursor:var(--atlas-mouse)!important}
 body.mouseOverride{cursor:var(--atlas-mouse)}
 #guideOpen{color:#5036c8;background:#efeaff;border-color:transparent;white-space:nowrap}
 #guide{width:min(94vw,770px);padding:0;max-height:89dvh;overflow:auto;overscroll-behavior:contain}
@@ -220,7 +220,7 @@ body.mouseOverride{cursor:var(--atlas-mouse)}
 #guideBody button{margin-left:44px}
 @media(max-width:1050px){header{flex-wrap:wrap;height:auto;padding:9px 0}header label.search{min-width:100%;order:8}}
 @media(max-width:580px){#guide .gTop,#guideBody{padding:15px}#guide .gTop{padding-bottom:0}#guideTabs button{padding:7px 9px;font-size:12px}#guideBody h3{font-size:18px}#openDesk{order:9;width:100%}aside{top:155px}}
-body.mouseOverride :is(#desk,#mouseDock,#guide){cursor:auto}
+body.mouseOverride :is(#desk,#mouseDock,#guide,#fingerLab,#mx){cursor:auto}
 #mouseDock #touchFull{width:100%;background:#452cd2;color:white;margin-bottom:10px;padding:12px}
 #quickTouch,.touchZoom,#fitPhone{display:none}
 @media(any-pointer:coarse),(max-width:800px){
@@ -251,12 +251,51 @@ body.mouseOverride :is(#desk,#mouseDock,#guide){cursor:auto}
 #desk #touchSample[aria-pressed=true]{background:#5133ce;color:white}
 #mouseDock{overscroll-behavior:contain}
 @media(pointer:coarse){#mouseDock{bottom:max(12px,env(safe-area-inset-bottom));max-height:calc(100dvh - 32px)}}
+#mx{width:min(94vw,830px);height:min(88dvh,840px);max-height:100dvh;max-width:100%;padding:0;overflow:hidden;background:#f7f8fe}
+#mx[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.mxHead,.mxFoot{background:#fff;padding:16px 20px;border-bottom:1px solid #e7e9f5}
+.mxFoot{border-top:1px solid #e7e9f5}
+.mxRow{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#mxTitle{font-size:21px;margin:0}
+#mx .mxRow button{min-height:40px;font-weight:650;padding:9px 13px}
+#mxShapes,#mxEffects{flex:1;margin:10px 0}
+#mx [aria-pressed=true],#mx #mxUse{background:#5643d6;color:white;border-color:transparent}
+#mxQuery{width:100%;background:#f6f7fc;border:1px solid #e5e5ef;padding:11px 14px;border-radius:12px;font-size:16px}
+#mxCats{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+#mxCats button{padding:7px 11px;font-size:13px}
+#mxGrid{padding:16px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;overflow:auto;gap:12px;overscroll-behavior:contain}
+#mxGrid button{min-width:0;padding:6px 6px 12px;border-radius:16px;background:white;color:#24213a;font-weight:650;border:2px solid #e9eaf2;font-size:14px}
+#mxGrid button[aria-pressed=true]{background:#edeaff;border-color:#6652ef;color:#4936ba}
+#mxGrid button[aria-pressed=true]:after{content:' ✓'}
+.mxArt{position:relative;display:grid;place-items:center;border-radius:10px;background:radial-gradient(#dcdff1 1px, transparent 1px) 0 0/12px 12px,#f5f6fd;overflow:hidden;height:94px;margin-bottom:9px}
+.mxArt svg{width:40px;height:40px}
+.mxArt.fx{background:radial-gradient(ellipse at center,#303d68,#11172b)}
+#mxPick{color:#4e4785;font-size:14px;text-align:center;margin-bottom:11px;font-weight:bold}
+#mxTry,#mxUse{flex:1}
+#mxBrowse{display:block;width:100%;margin:0 0 12px;background:#eceaff;color:#4234ac}
+#mxVoid{grid-column:1/-1;text-align:center}
+#labIcon{position:absolute;left:50%;top:40%;width:34px;height:34px;pointer-events:none;z-index:6;filter:drop-shadow(0 2px 3px #13142a66)}
+@media(max-width:600px),(max-height:520px){
+ #mx{width:100%;height:100dvh;border-radius:0;margin:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ .mxHead,.mxFoot{padding:10px 12px}
+ #mx .mxRow button{padding:7px 8px;font-size:13px}
+ #mxGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+ #mxGrid button{font-size:13px}
+ #mxCats button{padding:7px 9px;font-size:12px}
+ .mxArt{height:76px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #mx[open]{grid-template-columns:38% 62%;grid-template-rows:minmax(0,1fr) auto}
+ .mxHead{overflow:auto;grid-row:1/3}
+ #mxGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #mxPick{margin-bottom:4px}
+}
 </style>
 <header><svg viewBox="0 0 32 32" fill="#6551f5"><path d="M0 16Q16 16 16 0Q16 16 32 16Q16 16 16 32Q16 16 0 16"/><circle cx="26" cy="6" r="4"/></svg><button id=home>UI Atlas</button><label class=search><svg width=21 height=21 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="이름이나 동작 검색 · 버튼, 흔들림, blur" aria-label="효과 검색"><kbd>/</kbd></label><button id="guideOpen" aria-haspopup="dialog">사이트 사용법</button><button id=pause>Ⅱ 정지</button><button id=fav>저장함 0</button><button id=basket>내 구성 0</button><button id=openDesk>직접 골라 편집해보기</button></header>
 <div id=progress></div>
-<section id=hero><em id=total></em><h1>UI 효과 도감</h1><p>카드에서 직접 체험하고 이름을 눌러 크게 살펴보세요.</p><button id=layoutEntry>레이아웃 80종 골라서 만들기 →</button><button id=fastDesk>직접 골라 편집해보기</button><button id="quickTouch">터치 체험</button><button id="mouseOpen" aria-controls="mouseDock" aria-expanded="false">↖ 마우스 바꿔써보기</button><button id=lookD>사이트 주소로 살펴보기</button><div id=quick></div><div id=heroArt aria-hidden=true><i style="--angle:0deg"></i><i style="--angle:60deg"></i><i style="--angle:120deg"></i><b>✦</b></div></section>
+<section id=hero><em id=total></em><h1>UI 효과 도감</h1><p>카드에서 직접 체험하고 이름을 눌러 크게 살펴보세요.</p><button id=layoutEntry>레이아웃 80종 골라서 만들기 →</button><button id=fastDesk>직접 골라 편집해보기</button><button id="quickTouch">터치 체험</button><button id="mouseOpen" aria-controls="mx" aria-haspopup="dialog">↖ 마우스 레이아웃</button><button id=lookD>사이트 주소로 살펴보기</button><div id=quick></div><div id=heroArt aria-hidden=true><i style="--angle:0deg"></i><i style="--angle:60deg"></i><i style="--angle:120deg"></i><b>✦</b></div></section>
 <div class=shell><aside><h3>카테고리</h3><nav aria-label="카테고리"></nav></aside>
-<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 3.4　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a></footer>
+<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 3.5　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a></footer>
 <dialog aria-labelledby=title><div id=meta></div><div class=row><h2 id=title></h2><button id=closeBtn>닫기 ×</button></div><div id=zoom></div><p id=desc></p><div id=related></div><div class=row><button id=launch hidden>레이아웃 편집</button><button id=restart>↻ 다시 보기</button><button id=store></button><button id=copy>이름 복사</button><button id=prev aria-label=이전>←</button><button id=next aria-label=다음>→</button></div><div id=message role=status></div></dialog><dialog id=studio aria-label="레이아웃 편집">
 <div class=row><h2>레이아웃 편집</h2><button id=done>닫기 ×</button></div>
 <div class=work>
@@ -290,15 +329,25 @@ body.mouseOverride :is(#desk,#mouseDock,#guide){cursor:auto}
 
 <div id="mouseDock" role="region" aria-label="마우스 바꿔써보기" hidden>
 <div><strong>마우스 바꿔써보기</strong><button id="mouseClose" aria-label="마우스 설정 닫기">×</button></div>
-<label>커서 모양<select id="mouseShape"><option value="auto">사이트 기본</option><option value="default">화살표</option><option value="pointer">손가락</option><option value="crosshair">십자선</option><option value="grab">손바닥</option><option value="move">이동</option><option value="zoom-in">돋보기</option><option value="help">물음표</option></select></label>
+<button id="mxBrowse">마우스 레이아웃 · 목록에서 고르기</button><label>커서 모양<select id="mouseShape"><option value="auto">사이트 기본</option><option value="default">화살표</option><option value="pointer">손가락</option><option value="crosshair">십자선</option><option value="grab">손바닥</option><option value="move">이동</option><option value="zoom-in">돋보기</option><option value="help">물음표</option></select></label>
 <div><button id="mousePrev" aria-label="이전 마우스 효과">←</button><select id="mouseFX" aria-label="마우스 효과"><option value="-1">효과 없음</option></select><button id="mouseNext" aria-label="다음 마우스 효과">→</button></div>
 <label>효과 크기 <input type="range" id="mouseSize" min="50" max="200" step="10" value="100"><output id="mouseValue">100%</output></label>
 <label>효과 강조색<input type="color" id="mouseColor" value="#8751ff"></label>
 <span id="mouseNote" role="status"></span>
 <button id="touchFull" hidden>터치 체험</button><div><button id="mouseDefault">기본으로</button><button id="mouseSave">이 브라우저에 저장</button></div></div>
+<dialog id="mx" aria-labelledby="mxTitle">
+<div class="mxHead">
+<div class="mxRow"><h2 id="mxTitle">마우스 레이아웃</h2><button id="mxClose">닫기 ×</button></div>
+<div class="mxRow"><button id="mxShapes">커서 모양 20</button><button id="mxEffects">마우스 효과 60</button></div>
+<input id="mxQuery" type="search" placeholder="이름으로 검색 · 하트, 꼬리, 별" aria-label="마우스 목록 검색">
+<div id="mxCats" aria-label="마우스 분류"></div>
+</div>
+<div id="mxGrid"></div>
+<div class="mxFoot"><div id="mxPick" role="status"></div><div class="mxRow"><button id="mxNone">효과 끄기</button><button id="mxTry">터치 체험</button><button id="mxUse">바꿔써보기 →</button></div></div>
+</dialog>
 <dialog id="fingerLab" aria-label="터치 체험">
 <div class="labBar"><b id="labCount"></b><select id="labSelect" aria-label="체험 효과"></select><button id="touchExit">종료 ×</button></div>
-<div id="labPad"><div id="labPaint"></div><div id="labHint"></div></div>
+<div id="labPad"><div id="labPaint"></div><span id="labIcon" hidden></span><div id="labHint"></div></div>
 <div class="labBar"><button id="labPrev">← 이전</button><div id="labBag"></div><button id="labNext">다음 →</button></div></dialog><button id="exitPointer"  hidden>체험 종료 ×</button><dialog id="desk" aria-label="직접 골라 편집해보기">
 <div id="contextD" role="menu" aria-label="편집 작업" hidden></div><div class="dbar">
 <button id="leaveDesk">← 도감</button><b>직접 골라 편집해보기</b><small id="dsave" role="status"></small>
@@ -935,7 +984,7 @@ function cursorScene(host,i,b=null){
  function halo(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');rad(x,y,r,g)}
  const hue=j=>'hsl('+((j*37+i*16)%360)+' 96% 68%)'
  let state={visible:false,hit:null,paint(now){
- let open=document.querySelector('dialog[open]')
+ let open=document.querySelector('#fingerLab[open]')||document.querySelector('dialog[open]')
  if(open&&!open.contains(host.getRootNode().host||host))return false
  if(!host.clientWidth||!host.clientHeight)return false
  if(!origin)origin=now
@@ -943,7 +992,9 @@ function cursorScene(host,i,b=null){
  let factor=(W*Math.abs(Math.cos(a))+H*Math.abs(Math.sin(a)))/r.width
  const coords=pt=>{if(!pt)return null;let dx=(pt.x-r.left-r.width/2)*factor,dy=(pt.y-r.top-r.height/2)*factor
  let x=W/2+dx*Math.cos(a)+dy*Math.sin(a),y=H/2+dy*Math.cos(a)-dx*Math.sin(a)
- return x>=0&&x<=W&&y>=0&&y<=H?{x,y}:null}
+ if(x<0||x>W||y<0||y>H)return null
+ if(b?.icon&&pt.touch)y=Math.max(18,y-40)
+ return {x,y}}
  let real=ptrActive?coords(ptrEvent):null,hit=coords(state.hit);state.hit=null
  let t=(now-origin)*.001*v,dt=Math.min(.045,(now-last)*.001||.016)*v;last=now
  let loop=Math.floor(t/1.55)
@@ -958,6 +1009,10 @@ function cursorScene(host,i,b=null){
  if(!p)p=focus
  focus=p
  let x=p.x,y=p.y
+ if(b?.icon){
+ b.icon.style.left=Math.min(W-34,Math.max(0,x-17))+'px'
+ b.icon.style.top=Math.min(H-34,Math.max(0,y-17))+'px'
+ }
  if(first){mx=x-15;my=y+10;ox=x;oy=y;first=false}
  let w=Math.min(W,span),h=Math.min(H,span),left=Math.min(W-w,Math.max(0,Math.round(x-w/2))),top=Math.min(H-h,Math.max(0,Math.round(y-h/2)))
  let dpr=Math.min(devicePixelRatio||1,1.6)
@@ -1790,11 +1845,11 @@ D.addEventListener('keydown',e=>{
 },true)
 let globalPointer=null
 const mousePanel=by('mouseDock'),mouseList=by('mouseFX'),mouseLaunch=by('mouseOpen'),mouseFields=['mouseFX','mouseShape','mouseSize','mouseColor'].map(byId=>by(byId))
-const shapeMap=new Map(),shapePicker=by('mouseShape')
+const customArt=[],shapeMap=new Map(),shapePicker=by('mouseShape')
 function addShape(label,x,y,art){
  const id='atlas'+shapeMap.size
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" stroke-linejoin="round" stroke-linecap="round">'+art+'</svg>'
- shapeMap.set(id,'url("data:image/svg+xml,'+encodeURIComponent(svg)+'") '+x+' '+y+', auto')
+ customArt.push(svg);shapeMap.set(id,'url("data:image/svg+xml,'+encodeURIComponent(svg)+'") '+x+' '+y+', auto')
  shapePicker.append(new Option(label,id))
 }
 for(const [name,col] of [['라벤더','#7951fb'],['코랄','#ff456c'],['민트','#00c79c'],['하늘색','#2a95fb'],['레몬','#ffdb39'],['검정','#172138'],['흰색','#ffffff']]){
@@ -1820,7 +1875,7 @@ function paintMouse(){
  document.body.style.setProperty('--atlas-mouse',shapeMap.get(shape)||shape)
  by('mouseValue').textContent=size+'%'
  by('mouseNote').textContent=(n>=36&&n<48?'빈 곳을 클릭해 보세요. ':'마우스를 움직여 보세요. ')+'도감에만 적용되며 편집 샘플은 그대로 유지됩니다.'
- by('touchFull').hidden=n<0
+ by('touchFull').hidden=n<0&&shape==='auto'
  if(n>=0&&!paused)by('mouseNote').textContent='터치 체험을 누르면 화면이 고정됩니다. '+(n>=36&&n<48?'화면을 톡톡 누르세요.':'손가락으로 자유롭게 그려 보세요.')
  by('exitPointer').hidden=!mousePanel.hidden||n<0&&shape==='auto'
  by('exitPointer').textContent=(n>=0?items[mouseStart+n].ko:'커서 모양')+' · 마우스 바꾸기'
@@ -1833,10 +1888,10 @@ function paintMouse(){
 }
 function openMouse(x){
  if(isPointer(x))mouseList.value=String(x.id-mouseStart)
- mousePanel.hidden=false;mouseLaunch.setAttribute('aria-expanded','true');paintMouse();mouseList.focus({preventScroll:true})
+ mousePanel.hidden=false;paintMouse();mouseList.focus({preventScroll:true})
 }
 function hideMouse(){
- mousePanel.hidden=true;mouseLaunch.setAttribute('aria-expanded','false');paintMouse()
+ mousePanel.hidden=true;paintMouse()
 }
 function setMouse(values){
  mouseFields.forEach((f,j)=>{f.value=values[j];if(!f.value)f.value=mouseDefaults[j]})
@@ -1845,7 +1900,19 @@ function setMouse(values){
 const fingerLab=by('fingerLab'),labSelect=by('labSelect'),labPaint=by('labPaint')
 for(let group of mouseList.querySelectorAll('optgroup'))labSelect.append(group.cloneNode(true))
 enableTrace(by('labPad'))
-let resumePause=false
+let resumePause=false,labShape=-1
+const labIcon=by('labIcon')
+function setLabIcon(i){
+ labIcon.hidden=i<0;labIcon.innerHTML=i>=0?shapeArt(i):''
+ labIcon.style.left='50%';labIcon.style.top='40%'
+}
+for(let k of ['pointerdown','pointermove'])by('labPad').addEventListener(k,e=>{
+ if(labIcon.hidden||!labSelect.hidden)return
+ const r=by('labPad').getBoundingClientRect()
+ labIcon.style.left=Math.min(r.width-35,Math.max(0,e.clientX-r.left-15))+'px'
+ labIcon.style.top=Math.min(r.height-35,Math.max(0,e.clientY-r.top-(e.pointerType==='touch'?55:15)))+'px'
+})
+
 function showLab(n){
  n=(n+60)%60
  labSelect.value=String(n)
@@ -1855,24 +1922,35 @@ function showLab(n){
  by('labBag').replaceChildren(cartButton(item))
  syncBag()
  labPaint.replaceChildren()
- ptrActive=false;ptrEvent=null;cursorScene(labPaint,n,{lab:true,size:+by('mouseSize').value,speed:1,color:by('mouseColor').value})
+ ptrActive=false;ptrEvent=null;cursorScene(labPaint,n,{lab:true,icon:labIcon.hidden?null:labIcon,size:+by('mouseSize').value,speed:1,color:by('mouseColor').value})
 }
-function startLab(n){
+function startLab(n,icon=-1){
+ labShape=icon;setLabIcon(icon)
+ labSelect.hidden=n<0
+ if(n<0){
+ by('labCount').textContent=labelShape(icon)
+ by('labHint').textContent='손가락을 움직여 커서 모양을 확인하세요'
+ by('labBag').replaceChildren()
+ }
  resumePause=paused
  if(paused){paused=false;motion()}
- fingerLab.showModal();showLab(n)
+ fingerLab.showModal();if(n>=0)showLab(n)
 }
 fingerLab.addEventListener('close',()=>{
  labPaint.replaceChildren()
  if(resumePause){paused=true;motion()}
 })
-by('touchFull').onclick=()=>startLab(+mouseList.value)
+by('touchFull').onclick=()=>startLab(+mouseList.value,shapePicker.selectedIndex)
 by('quickTouch').onclick=()=>startLab(+mouseList.value<0?0:+mouseList.value)
 by('touchExit').onclick=()=>fingerLab.close()
 labSelect.onchange=()=>showLab(+labSelect.value)
-by('labPrev').onclick=()=>showLab(+labSelect.value-1)
-by('labNext').onclick=()=>showLab(+labSelect.value+1)
-mouseLaunch.onclick=()=>mousePanel.hidden?openMouse():hideMouse()
+function stepLab(d){
+ if(!labSelect.hidden){showLab(+labSelect.value+d);return}
+ labShape=(labShape+d+20)%20;setLabIcon(labShape);by('labCount').textContent=labelShape(labShape)
+}
+by('labPrev').onclick=()=>stepLab(-1)
+by('labNext').onclick=()=>stepLab(1)
+mouseLaunch.onclick=()=>openMx()
 by('exitPointer').onclick=()=>openMouse()
 by('mouseClose').onclick=hideMouse
 mouseFields.forEach(f=>f.oninput=paintMouse)
@@ -1899,6 +1977,72 @@ try{
 }catch{}
 document.addEventListener('close',runPointers,true)
 
+const mx=by('mx'),mxGrid=by('mxGrid'),mxQuery=by('mxQuery')
+const systemArt=[
+ '<path d="M4 3l21 14-10 1-5 10Z" fill="#7456eb"/><circle cx="24" cy="7" r="4" fill="#61c9bc" stroke="none"/>',
+ '<path d="M4 3l21 14-10 1-5 10Z"/>',
+ '<path d="M9 26L3 15Q4 11 10 17V5Q12 1 14 5V14Q15 9 19 13Q21 10 24 14Q30 12 28 21L25 29H11Z"/>',
+ '<path d="M16 2v28M2 16h28" fill="none"/>',
+ '<path d="M10 28L3 17Q3 14 8 17V7Q10 4 12 7V14V4Q14 1 16 4V14V5Q19 2 20 6V15V9Q24 6 25 11V21L22 29Z"/>',
+ '<path d="M16 2v28M2 16h28M12 6l4-4 4 4M12 26l4 4 4-4M6 12l-4 4 4 4M26 12l4 4-4 4" fill="none"/>',
+ '<circle cx="13" cy="13" r="10"/><path d="M20 20L29 29M8 13h10m-5-5v10"/>',
+ '<circle cx="16" cy="16" r="13"/><path d="M11 12a5 5 0 1 1 6 5l-1 2m0 4v1" fill="none"/>'
+].map(x=>'<svg viewBox="0 0 32 32" fill="white" stroke="#222043" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+x+'</svg>')
+const mxGroups=[['기본·도구','컬러 화살표','장식·심볼'],pointerGroups.map(g=>g[0].replace('마우스 ',''))]
+let mxType=0,mxCat=-1,mxShape=0,mxFx=-1
+function labelShape(i){return shapePicker.options[i].textContent}
+function shapeArt(i){return i<8?systemArt[i]:customArt[i-8]}
+function updateMx(){
+ by('mxPick').textContent=labelShape(mxShape)+'  +  '+(mxFx<0?'효과 없음':items[mouseStart+mxFx].ko)
+ by('mxNone').disabled=mxFx<0
+ for(let el of mxGrid.children)if(el.tagName==='BUTTON')el.setAttribute('aria-pressed',String(+el.value===(mxType?mxFx:mxShape)))
+}
+function renderMx(){
+ by('mxShapes').setAttribute('aria-pressed',String(!mxType))
+ by('mxEffects').setAttribute('aria-pressed',String(!!mxType))
+ const box=by('mxCats');box.replaceChildren()
+ ;['전체',...mxGroups[mxType]].forEach((name,k)=>{
+ let a=document.createElement('button');a.textContent=name;a.setAttribute('aria-pressed',String(k-1===mxCat))
+ a.onclick=()=>{mxCat=k-1;renderMx()};box.append(a)
+ })
+ mxGrid.replaceChildren()
+ const needle=fold(mxQuery.value)
+ for(let i=0;i<(mxType?60:20);i++){
+ const g=mxType?Math.floor(i/12):i<8?0:i<15?1:2
+ const x=items[mouseStart+i],name=mxType?x.ko:labelShape(i)
+ if(mxCat!==-1&&mxCat!==g||!fold(name+mxGroups[mxType][g]+(mxType?x.en:'')).includes(needle))continue
+ const btn=document.createElement('button'),art=document.createElement('span')
+ btn.value=i;art.className='mxArt'+(mxType?' fx':'');art.setAttribute('aria-hidden','true')
+ btn.append(art,name);mxGrid.append(btn)
+ if(mxType)cursorScene(art,i)
+ else art.innerHTML=shapeArt(i)
+ btn.onclick=()=>{if(mxType)mxFx=i;else mxShape=i;updateMx()}
+ }
+ if(!mxGrid.children.length)mxGrid.innerHTML='<p id="mxVoid">이 분류에 결과가 없습니다. 다른 분류나 이름을 선택해 주세요.</p>'
+ mxGrid.scrollTop=0;updateMx()
+}
+function switchMx(type){
+ mxType=type;mxQuery.value='';mxCat=-1;renderMx()
+}
+function openMx(){
+ mxShape=Math.max(0,shapePicker.selectedIndex);mxFx=+mouseList.value
+ mx.showModal();switchMx(0)
+}
+by('mxShapes').onclick=()=>switchMx(0)
+by('mxEffects').onclick=()=>switchMx(1)
+mxQuery.oninput=renderMx
+by('mxClose').onclick=()=>mx.close()
+by('mxNone').onclick=()=>{mxFx=-1;updateMx()}
+by('mxBrowse').onclick=openMx
+by('mxTry').onclick=()=>startLab(mxFx,mxShape)
+by('mxUse').onclick=()=>{
+ shapePicker.selectedIndex=mxShape;mouseList.value=String(mxFx)
+ mx.close();openMouse()
+}
+mx.addEventListener('close',()=>{mxGrid.replaceChildren();if(location.hash==='#mouse')history.replaceState(null,'',location.pathname+location.search)})
+window.addEventListener('hashchange',()=>{if(location.hash==='#mouse'&&!mx.open)openMx()})
+if(location.hash==='#mouse')openMx()
+
 const helpAtlas=[
  ['시작하기','첫 샘플 만들기','레이아웃 고르기','layoutEntry',[
  ['레이아웃을 담으세요','레이아웃에서 히어로 같은 구성을 골라 ＋ 담기를 누르세요.'],
@@ -1909,8 +2053,8 @@ const helpAtlas=[
  ['이름이나 동작으로 검색','검색창을 누르거나 / 키를 누르세요. 한글이나 영어로 따라오는, 회전, blur 등을 입력해 보세요.'],
  ['카드에서 체험','카드 안에서 마우스를 움직이거나 클릭하세요. 이름을 누르면 크게 볼 수 있습니다. 신규 필터와 모두 펼치기를 함께 사용하면 새 항목을 비교하기 쉽습니다.'],
  ['쇼핑하듯 담기','레이아웃은 ＋ 담기, 효과는 ＋ 효과 추가로 모읍니다. 직접 골라 편집해보기에서 둘 다 확인할 수 있습니다. 이미 배치한 요소는 장바구니에서 빼도 남습니다.']]],
- ['마우스','기본 화살표와 따라오는 효과 바꾸기','마우스 바꿔써보기','mouseOpen',[
- ['커서 모양 선택','라벤더 화살표나 핑크 하트를 선택하고 도감 위에서 움직여 보세요. 커서만 바꾸려면 효과 없음을 선택하세요.'],
+ ['마우스','기본 화살표와 따라오는 효과 바꾸기','마우스 레이아웃','mouseOpen',[
+ ['마우스 레이아웃','커서 모양과 마우스 효과 탭에서 분류를 고르거나 이름을 검색하세요. 모양과 효과를 하나씩 선택한 뒤 터치 체험으로 확인하고 바꿔써보기를 눌러 적용하세요. 커서만 필요하면 효과 끄기를 누르세요. 스마트폰에서 표시하는 기본·도구 모양은 예시이며 실제 모양은 운영체제에 따라 달라집니다.'],
  ['터치 체험','카드 안에서 손가락을 움직이면 효과가 따라옵니다. 페이지를 내리려면 카드 이름이나 여백에서 쓸어 올리세요. 마우스 효과를 선택한 뒤 터치 체험을 누르면 화면을 고정할 수 있습니다. 스마트폰에서는 상단 터치 체험이나 카드의 크게를 누르면 내 화면에 맞게 열립니다. 이전·다음으로 비교하고 종료로 돌아오세요. 샘플 보기에서도 마우스 효과가 있는 페이지에 같은 버튼이 표시됩니다.'],
  ['효과 조합','← →로 효과를 넘겨 보세요. 무지개 꼬리는 이동할 때, 물결 클릭은 누를 때 나타납니다. 크기와 강조색은 효과에 적용되며 일부 효과는 고유 색상을 씁니다.'],
  ['저장하거나 되돌리기','이 브라우저에 저장을 누르면 다시 방문해도 설정이 유지됩니다. 기본으로를 누르면 저장값도 지워집니다.'],
@@ -1944,7 +2088,7 @@ function guideTopic(i){
  by('guideGo').onclick=()=>{
  guideBox.close()
  if(D.open)return
- if(id==='q'){q.focus();q.select()}else if(id==='mouseOpen')openMouse();else by(id).click()
+ if(id==='q'){q.focus();q.select()}else if(id==='mouseOpen')openMx();else by(id).click()
  }
  guideBox.scrollTop=0
 }

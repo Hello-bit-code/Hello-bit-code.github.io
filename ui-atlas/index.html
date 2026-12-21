@@ -221,12 +221,42 @@ body.mouseOverride{cursor:var(--atlas-mouse)}
 @media(max-width:1050px){header{flex-wrap:wrap;height:auto;padding:9px 0}header label.search{min-width:100%;order:8}}
 @media(max-width:580px){#guide .gTop,#guideBody{padding:15px}#guide .gTop{padding-bottom:0}#guideTabs button{padding:7px 9px;font-size:12px}#guideBody h3{font-size:18px}#openDesk{order:9;width:100%}aside{top:155px}}
 body.mouseOverride :is(#desk,#mouseDock,#guide){cursor:auto}
+#mouseDock #touchFull{width:100%;background:#452cd2;color:white;margin-bottom:10px;padding:12px}
+#quickTouch,.touchZoom,#fitPhone{display:none}
+@media(any-pointer:coarse),(max-width:800px){
+ #quickTouch{display:inline-flex;margin:8px 4px 0 0;background:#ffdf81;color:#23203c;border:0;padding:9px 13px;font-size:14px}
+ .touchZoom{display:block;position:absolute;top:5px;right:5px;z-index:4;color:white;background:#393c5f;border:1px solid #ffffff3d;padding:8px 10px;font-size:12px}
+ #fitPhone{display:block;width:100%;background:#ebe8ff;color:#392894;min-height:38px}
+ #hero #fastDesk{display:none}
+ #mouseDock{width:calc(100vw - 24px);max-width:420px;right:12px}
+ #mouseDock select,#labSelect{font-size:16px}
+ #mouseDock button,#desk #touchSample{min-height:38px}
+ #desk .dbar{flex-wrap:wrap}
+ #desk .dbar small:empty{display:none}
+}
+#fingerLab{margin:0;inset:0;width:100%;height:100vh;height:100dvh;max-height:none;max-width:none;border-radius:0;background:#0d1126;color:white;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden;overscroll-behavior:contain;animation:none;touch-action:pinch-zoom}
+#fingerLab[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.labBar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px;min-width:0}
+.labBar button,#labSelect{border:1px solid #ffffff25;background:#252c48;color:white;min-height:44px;border-radius:14px;font-weight:bold;padding:8px 13px;font-size:14px}
+#labCount{color:#c2bbff;white-space:nowrap;font-size:13px}
+#labSelect{min-width:0;flex:1;text-align:center}
+#labBag button{background:#aa9aff;color:#171335}
+#labBag button.on{background:#93f5ce}
+#labPad{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#29355d,#11172c);isolation:isolate}
+#labPaint{position:absolute;inset:0;pointer-events:none}
+#labHint{position:absolute;bottom:12%;width:100%;text-align:center;font-size:15px;color:#e0e5ff;pointer-events:none;transition:opacity .15s}
+#labPad:active #labHint{opacity:0}
+@media(max-height:480px){.labBar{padding:4px 12px}}
+@media(max-width:360px){.labBar{padding:8px}.labBar button,#labSelect{padding:7px;font-size:13px}}
+#desk #touchSample[aria-pressed=true]{background:#5133ce;color:white}
+#mouseDock{overscroll-behavior:contain}
+@media(pointer:coarse){#mouseDock{bottom:max(12px,env(safe-area-inset-bottom));max-height:calc(100dvh - 32px)}}
 </style>
 <header><svg viewBox="0 0 32 32" fill="#6551f5"><path d="M0 16Q16 16 16 0Q16 16 32 16Q16 16 16 32Q16 16 0 16"/><circle cx="26" cy="6" r="4"/></svg><button id=home>UI Atlas</button><label class=search><svg width=21 height=21 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="이름이나 동작 검색 · 버튼, 흔들림, blur" aria-label="효과 검색"><kbd>/</kbd></label><button id="guideOpen" aria-haspopup="dialog">사이트 사용법</button><button id=pause>Ⅱ 정지</button><button id=fav>저장함 0</button><button id=basket>내 구성 0</button><button id=openDesk>직접 골라 편집해보기</button></header>
 <div id=progress></div>
-<section id=hero><em id=total></em><h1>UI 효과 도감</h1><p>카드에서 직접 체험하고 이름을 눌러 크게 살펴보세요.</p><button id=layoutEntry>레이아웃 80종 골라서 만들기 →</button><button id=fastDesk>직접 골라 편집해보기</button><button id="mouseOpen" aria-controls="mouseDock" aria-expanded="false">↖ 마우스 바꿔써보기</button><button id=lookD>사이트 주소로 살펴보기</button><div id=quick></div><div id=heroArt aria-hidden=true><i style="--angle:0deg"></i><i style="--angle:60deg"></i><i style="--angle:120deg"></i><b>✦</b></div></section>
+<section id=hero><em id=total></em><h1>UI 효과 도감</h1><p>카드에서 직접 체험하고 이름을 눌러 크게 살펴보세요.</p><button id=layoutEntry>레이아웃 80종 골라서 만들기 →</button><button id=fastDesk>직접 골라 편집해보기</button><button id="quickTouch">터치 체험</button><button id="mouseOpen" aria-controls="mouseDock" aria-expanded="false">↖ 마우스 바꿔써보기</button><button id=lookD>사이트 주소로 살펴보기</button><div id=quick></div><div id=heroArt aria-hidden=true><i style="--angle:0deg"></i><i style="--angle:60deg"></i><i style="--angle:120deg"></i><b>✦</b></div></section>
 <div class=shell><aside><h3>카테고리</h3><nav aria-label="카테고리"></nav></aside>
-<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 3.3　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a></footer>
+<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 3.4　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a></footer>
 <dialog aria-labelledby=title><div id=meta></div><div class=row><h2 id=title></h2><button id=closeBtn>닫기 ×</button></div><div id=zoom></div><p id=desc></p><div id=related></div><div class=row><button id=launch hidden>레이아웃 편집</button><button id=restart>↻ 다시 보기</button><button id=store></button><button id=copy>이름 복사</button><button id=prev aria-label=이전>←</button><button id=next aria-label=다음>→</button></div><div id=message role=status></div></dialog><dialog id=studio aria-label="레이아웃 편집">
 <div class=row><h2>레이아웃 편집</h2><button id=done>닫기 ×</button></div>
 <div class=work>
@@ -265,12 +295,15 @@ body.mouseOverride :is(#desk,#mouseDock,#guide){cursor:auto}
 <label>효과 크기 <input type="range" id="mouseSize" min="50" max="200" step="10" value="100"><output id="mouseValue">100%</output></label>
 <label>효과 강조색<input type="color" id="mouseColor" value="#8751ff"></label>
 <span id="mouseNote" role="status"></span>
-<div><button id="mouseDefault">기본으로</button><button id="mouseSave">이 브라우저에 저장</button></div></div>
-<button id="exitPointer"  hidden>체험 종료 ×</button><dialog id="desk" aria-label="직접 골라 편집해보기">
+<button id="touchFull" hidden>터치 체험</button><div><button id="mouseDefault">기본으로</button><button id="mouseSave">이 브라우저에 저장</button></div></div>
+<dialog id="fingerLab" aria-label="터치 체험">
+<div class="labBar"><b id="labCount"></b><select id="labSelect" aria-label="체험 효과"></select><button id="touchExit">종료 ×</button></div>
+<div id="labPad"><div id="labPaint"></div><div id="labHint"></div></div>
+<div class="labBar"><button id="labPrev">← 이전</button><div id="labBag"></div><button id="labNext">다음 →</button></div></dialog><button id="exitPointer"  hidden>체험 종료 ×</button><dialog id="desk" aria-label="직접 골라 편집해보기">
 <div id="contextD" role="menu" aria-label="편집 작업" hidden></div><div class="dbar">
 <button id="leaveDesk">← 도감</button><b>직접 골라 편집해보기</b><small id="dsave" role="status"></small>
 <button id="undoD" aria-label="실행 취소">↶</button><button id="redoD" aria-label="다시 실행">↷</button>
-<button id="guideDesk" aria-label="편집기 사용법">?</button><button id="menuD" aria-label="편집 메뉴" aria-haspopup="menu">⋯ 메뉴</button><button id="tryD">▷ 샘플 보기</button><button id="giveD">내보내기 ↗</button>
+<button id="guideDesk" aria-label="편집기 사용법">?</button><button id="menuD" aria-label="편집 메뉴" aria-haspopup="menu">⋯ 메뉴</button><button id="touchSample" hidden>터치 체험</button><button id="tryD">▷ 샘플 보기</button><button id="giveD">내보내기 ↗</button>
 </div>
 <div class="dgrid">
 <div class="dleft">
@@ -299,7 +332,7 @@ body.mouseOverride :is(#desk,#mouseDock,#guide){cursor:auto}
 <div class="drow"><b>페이지 설정</b><input type="color" id="paperColor" aria-label="페이지 배경색"></div>
 <label>페이지 이름<input id="pageName" maxlength="60"></label>
 <div class="drow"><label>폭 W<input id="pwD" type="number" min="320" max="3840"></label><label>높이 H<input id="phD" type="number" min="320" max="50000"></label></div>
-<div class="drow"><button id="pcD">PC 1200</button><button id="mobD">모바일 390</button></div>
+<div class="drow"><button id="pcD">PC 1200</button><button id="mobD">모바일 390</button></div><button id="fitPhone">내 화면 크기로 맞추기</button>
 <div id="editD"></div>
 </div>
 </div>
@@ -399,7 +432,7 @@ if(i===0||i===4){s.style.background='radial-gradient(circle at 28% 26%,#ffdaa8,t
 if(i===1)a.style.boxShadow='7px 7px 15px #31304833,-7px -7px 15px #ffffffaa'
 if(i===2||i===3||i===15)s.style.background=i===2?'radial-gradient(#5546ce 2px,transparent 2px) 0/16px 16px #ddd9ff':i===3?'conic-gradient(#fff 25%,#ffd4be 0 50%,white 0 75%,#ffd4be 0) 0/44px 44px':'repeating-conic-gradient(#7853ef 0 9deg,#d7d3fa 9deg 18deg)'
 if(i===5){a.style='width:62px;height:62px;border-radius:50%;border:4px solid #5947df';animate(a,{transform:['scale(.3)','scale(2.3)'],opacity:[1,0]})}
-if(i>=6&&i<=8){a.style.background='white';a.style.transition='transform .15s';s.onpointermove=v=>{let r=s.getBoundingClientRect(),x=v.clientX-r.left-r.width/2,y=v.clientY-r.top-r.height/2;if(i===6)s.style.background='radial-gradient(circle at '+(x+r.width/2)+'px '+(y+r.height/2)+'px,#ffcf87,transparent 55%),#5f51dc';else a.style.transform=i===7?'perspective(300px) rotateY('+x/3+'deg) rotateX('+-y/3+'deg)':'translate('+x/3+'px,'+y/3+'px)'};s.onpointerleave=()=>a.style.transform='none'}
+if(i>=6&&i<=8){enableTrace(s);a.style.background='white';a.style.transition='transform .15s';s.onpointermove=v=>{let r=s.getBoundingClientRect(),x=v.clientX-r.left-r.width/2,y=v.clientY-r.top-r.height/2;if(i===6)s.style.background='radial-gradient(circle at '+(x+r.width/2)+'px '+(y+r.height/2)+'px,#ffcf87,transparent 55%),#5f51dc';else a.style.transform=i===7?'perspective(300px) rotateY('+x/3+'deg) rotateX('+-y/3+'deg)':'translate('+x/3+'px,'+y/3+'px)'};s.onpointerleave=()=>a.style.transform='none'}
 if(i===9){a.style.background='linear-gradient(110deg,#a395ff 30%,white,#a395ff 70%) 0/250%';a.style.animation='shine 2s linear infinite'}
 if(i===10){a.style.whiteSpace='nowrap';animate(a,{transform:['translateX(50%)','translateX(-90%)']},4000)}
 if(i===11){a.style.background='white';animate(a,{transform:['none','translateY(-10px)','none'],boxShadow:['0 0 transparent','0 15px 22px #27305344','0 0 transparent']})}
@@ -832,6 +865,29 @@ const pointerGroups=[
 ]
 const isPointer=x=>x?.id>=mouseStart&&x.id<mouseStart+60
 const overlayItem=x=>x?.c===18||isPointer(x)
+function enableTrace(el){
+ // Declare gesture ownership before touchstart, while allowing pinch zoom.
+ el.style.touchAction='pinch-zoom'
+ el.style.userSelect='none'
+ el.style.webkitUserSelect='none'
+ el.style.webkitTouchCallout='none'
+}
+function touchPreview(button,surface){
+ let shield
+ function end(){
+ shield?.remove();shield=null
+ button.setAttribute('aria-pressed','false');button.textContent='터치 체험'
+ }
+ end()
+ button.onclick=()=>{
+ if(shield){end();return}
+ shield=document.createElement('div')
+ shield.style.cssText='position:absolute;inset:0;z-index:2147483646;box-shadow:inset 0 0 0 3px #7657fa;pointer-events:auto'
+ enableTrace(shield);surface.append(shield)
+ button.textContent='체험 종료';button.setAttribute('aria-pressed','true')
+ }
+ return end
+}
 const livePointers=new Map()
 let ptrFrame=0,ptrEvent=null,ptrActive=false
 function runPointers(){
@@ -855,9 +911,10 @@ function prunePointers(){
 }
 new MutationObserver(prunePointers).observe(document.body,{childList:true,subtree:true})
 for(let kind of ['pointermove','pointerdown','pointerout','pointercancel','pointerup'])document.addEventListener(kind,e=>{
- if(kind==='pointerout'&&e.relatedTarget)return
+ if(e.target.closest?.('.labBar')){ptrActive=false;ptrEvent=null;runPointers();return}
+ if(e.isPrimary===false||kind==='pointerout'&&(e.relatedTarget||e.pointerType==='touch'&&!ptrActive))return
  ptrActive=kind!=='pointerout'&&kind!=='pointercancel'&&!(kind==='pointerup'&&e.pointerType!=='mouse')
- ptrEvent={x:e.clientX,y:e.clientY,at:performance.now()}
+ ptrEvent=kind==='pointercancel'?null:{x:e.clientX,y:e.clientY,at:performance.now(),touch:e.pointerType==='touch'}
  if(kind==='pointerdown'&&e.button===0)for(let a of livePointers.values())if(a.visible)a.hit=ptrEvent
  runPointers()
 },{capture:true,passive:true})
@@ -891,9 +948,9 @@ function cursorScene(host,i,b=null){
  let t=(now-origin)*.001*v,dt=Math.min(.045,(now-last)*.001||.016)*v;last=now
  let loop=Math.floor(t/1.55)
  if(real||hit){auto=false;hovered=true}
- else if(hovered&&demo){auto=true;hovered=false}
+ else if(hovered&&demo&&(!ptrEvent?.touch||now-ptrEvent.at>1000)){auto=true;hovered=false}
  let p=real||hit
- if(!p&&demo&&auto){
+ if(!p&&(demo||b?.lab)&&auto){
  p={x:W*(.50+.26*Math.sin(t*1.7)),y:H*(.47+.19*Math.sin(t*2.9+.5))}
  if(i>=36&&i<48&&loop!==prevAuto){hit=p;prevAuto=loop}
  }
@@ -1002,8 +1059,9 @@ pointerGroups.forEach(([name,icon,names],groupIndex)=>{
  let i=groupIndex*12+j,click=i>=36&&i<48
  add(cats.length-1,n,e=>{
  let host=e.parentElement
+ if(!click)enableTrace(host)
  host.style.background='radial-gradient(ellipse at 55% 55%,#273356,#12172c)'
- let tip=document.createElement('span');tip.textContent=click?'클릭 · 탭':'마우스 이동 · 터치';tip.style='position:absolute;bottom:10px;font:12px system-ui;color:#c3cae5';host.append(tip)
+ let tip=document.createElement('span');tip.textContent=click?'클릭 · 탭':'안에서 드래그';tip.style='position:absolute;bottom:10px;font:12px system-ui;color:#c3cae5';host.append(tip)
  cursorScene(host,i)
  },click?'카드 안을 클릭하거나 탭하세요. 편집기에서 색상과 크기, 속도를 조절할 수 있습니다.':'마우스를 움직이거나 손가락으로 쓸어 보세요. 편집기에서는 페이지 전체에 겹쳐집니다.','#131831')
  })
@@ -1108,7 +1166,7 @@ function layoutBar(){
  box.replaceChildren();['전체 용도',...types].forEach((name,j)=>{let el=document.createElement('button');el.textContent=name;el.className=layerType===j-1?'on':'';el.onclick=()=>{layerType=j-1;render();go()};box.append(el)})
 }
 function buttonsFor(x,el){
- if(x.c!==2){let row=document.createElement('div');row.className='layrow';row.append(cartButton(x));if(isPointer(x)){let t=document.createElement('button');t.textContent='바꿔써보기';t.onclick=()=>openMouse(x);row.append(t);el.firstChild.style.cursor='crosshair'}el.append(row);return}
+ if(x.c!==2){let row=document.createElement('div');row.className='layrow';row.append(cartButton(x));if(isPointer(x)){let t=document.createElement('button');t.textContent='바꿔써보기';t.onclick=()=>openMouse(x);row.append(t);let big=document.createElement('button');big.className='touchZoom';big.textContent='⛶ 크게';big.setAttribute('aria-label',x.ko+' 터치 체험');big.onclick=()=>startLab(x.id-mouseStart);el.firstChild.append(big);el.firstChild.style.cursor='crosshair'}el.append(row);return}
  let row=document.createElement('div');row.className='layrow';row.innerHTML='<button data-add="'+x.layout+'">＋ 담기</button><button>편집·코드 ↗</button>'
  row.firstChild.onclick=()=>addBlock(x.layout,false);row.lastChild.onclick=()=>addBlock(x.layout,true);el.append(row)
 }
@@ -1273,9 +1331,12 @@ function markDesk(){
  Array.from(by('layersD').children).forEach((a,j)=>{a.dataset.layer=arr[j].uid;a.classList.toggle('actD',arr[j].uid===focusD)})
  propertyD()
 }
+const endPreview=touchPreview(by('touchSample'),board)
+D.addEventListener('close',endPreview)
 function refresh(save=true){
  closeMenuD()
  let p=page()
+ endPreview();by('touchSample').hidden=!viewD||!p.layers.some(b=>isPointer(items[b.id]))
  D.classList.toggle('watch',viewD);by('tryD').textContent=viewD?'← 편집 계속':'▷ 샘플 보기'
  by('pagesD').value=proj.pages.length;by('pageName').value=p.name;by('paperColor').value=p.bg;by('pwD').value=p.w;by('phD').value=p.h
  listD(by('tabsD'),proj.pages.map((a,j)=>[(j+1)+' · '+a.name,j]),j=>{pn=j;focusD='';mat.scrollTop=0;refresh(false)})
@@ -1349,6 +1410,7 @@ function resizePage(w,h){
 }
 by('pwD').onchange=by('phD').onchange=()=>resizePage(by('pwD').value,by('phD').value)
 by('pcD').onclick=()=>resizePage(1200,page().h);by('mobD').onclick=()=>resizePage(390,page().h)
+by('fitPhone').onclick=()=>{by('scaleD').value='0';resizePage(document.documentElement.clientWidth,innerHeight);mat.scrollTop=0}
 by('textD').onclick=()=>place(-2)
 by('autoD').onclick=()=>{
  let all=[...bagLayouts(),...fxBag];if(!all.length&&!Object.keys(proj.assets).length){output.textContent='먼저 항목을 담아 주세요.';return}
@@ -1536,7 +1598,12 @@ by('embedD').onclick=async()=>{if(!addressD())return;await readyD;if(proj.pages.
 function previewD(){
  let p=sampleData.pages,root=document.getElementById('sheet'),area=document.getElementById('area'),nav=document.getElementById('pages'),index=0
  function fit(){let s=Math.min(1,document.documentElement.clientWidth/p[index].w);root.style.transform='scale('+s+')';area.style.width=p[index].w*s+'px';area.style.height=p[index].h*s+'px'}
+ const touch=document.createElement('button')
+ touch.style.cssText='position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:10px;z-index:5;color:white;background:#4c32bf;padding:12px 18px'
+ document.body.append(touch)
+ const end=touchPreview(touch,root)
  function view(j){
+ end();touch.hidden=!p[j].layers.some(b=>isPointer(items[b.id]))
  index=j;root.replaceChildren();let page=p[j];root.style.width=page.w+'px';root.style.height=page.h+'px';root.style.background=page.bg
  for(let [k,b] of page.layers.entries()){let a=document.createElement('div');a.style='position:absolute;'+(isSky(b)?'pointer-events:none':'');root.append(a);renderD(a,b,sampleData.assets,true)}
  for(let [k,a] of Array.from(nav.children).entries())a.setAttribute('aria-pressed',k===j)
@@ -1753,6 +1820,8 @@ function paintMouse(){
  document.body.style.setProperty('--atlas-mouse',shapeMap.get(shape)||shape)
  by('mouseValue').textContent=size+'%'
  by('mouseNote').textContent=(n>=36&&n<48?'빈 곳을 클릭해 보세요. ':'마우스를 움직여 보세요. ')+'도감에만 적용되며 편집 샘플은 그대로 유지됩니다.'
+ by('touchFull').hidden=n<0
+ if(n>=0&&!paused)by('mouseNote').textContent='터치 체험을 누르면 화면이 고정됩니다. '+(n>=36&&n<48?'화면을 톡톡 누르세요.':'손가락으로 자유롭게 그려 보세요.')
  by('exitPointer').hidden=!mousePanel.hidden||n<0&&shape==='auto'
  by('exitPointer').textContent=(n>=0?items[mouseStart+n].ko:'커서 모양')+' · 마우스 바꾸기'
  if(n<0)return
@@ -1773,6 +1842,36 @@ function setMouse(values){
  mouseFields.forEach((f,j)=>{f.value=values[j];if(!f.value)f.value=mouseDefaults[j]})
  paintMouse()
 }
+const fingerLab=by('fingerLab'),labSelect=by('labSelect'),labPaint=by('labPaint')
+for(let group of mouseList.querySelectorAll('optgroup'))labSelect.append(group.cloneNode(true))
+enableTrace(by('labPad'))
+let resumePause=false
+function showLab(n){
+ n=(n+60)%60
+ labSelect.value=String(n)
+ let item=items[mouseStart+n]
+ by('labCount').textContent=(n+1)+' / 60'
+ by('labHint').textContent=n>=36&&n<48?'빈 곳을 톡톡 누르세요':'손가락으로 자유롭게 그려 보세요'
+ by('labBag').replaceChildren(cartButton(item))
+ syncBag()
+ labPaint.replaceChildren()
+ ptrActive=false;ptrEvent=null;cursorScene(labPaint,n,{lab:true,size:+by('mouseSize').value,speed:1,color:by('mouseColor').value})
+}
+function startLab(n){
+ resumePause=paused
+ if(paused){paused=false;motion()}
+ fingerLab.showModal();showLab(n)
+}
+fingerLab.addEventListener('close',()=>{
+ labPaint.replaceChildren()
+ if(resumePause){paused=true;motion()}
+})
+by('touchFull').onclick=()=>startLab(+mouseList.value)
+by('quickTouch').onclick=()=>startLab(+mouseList.value<0?0:+mouseList.value)
+by('touchExit').onclick=()=>fingerLab.close()
+labSelect.onchange=()=>showLab(+labSelect.value)
+by('labPrev').onclick=()=>showLab(+labSelect.value-1)
+by('labNext').onclick=()=>showLab(+labSelect.value+1)
 mouseLaunch.onclick=()=>mousePanel.hidden?openMouse():hideMouse()
 by('exitPointer').onclick=()=>openMouse()
 by('mouseClose').onclick=hideMouse
@@ -1812,6 +1911,7 @@ const helpAtlas=[
  ['쇼핑하듯 담기','레이아웃은 ＋ 담기, 효과는 ＋ 효과 추가로 모읍니다. 직접 골라 편집해보기에서 둘 다 확인할 수 있습니다. 이미 배치한 요소는 장바구니에서 빼도 남습니다.']]],
  ['마우스','기본 화살표와 따라오는 효과 바꾸기','마우스 바꿔써보기','mouseOpen',[
  ['커서 모양 선택','라벤더 화살표나 핑크 하트를 선택하고 도감 위에서 움직여 보세요. 커서만 바꾸려면 효과 없음을 선택하세요.'],
+ ['터치 체험','카드 안에서 손가락을 움직이면 효과가 따라옵니다. 페이지를 내리려면 카드 이름이나 여백에서 쓸어 올리세요. 마우스 효과를 선택한 뒤 터치 체험을 누르면 화면을 고정할 수 있습니다. 스마트폰에서는 상단 터치 체험이나 카드의 크게를 누르면 내 화면에 맞게 열립니다. 이전·다음으로 비교하고 종료로 돌아오세요. 샘플 보기에서도 마우스 효과가 있는 페이지에 같은 버튼이 표시됩니다.'],
  ['효과 조합','← →로 효과를 넘겨 보세요. 무지개 꼬리는 이동할 때, 물결 클릭은 누를 때 나타납니다. 크기와 강조색은 효과에 적용되며 일부 효과는 고유 색상을 씁니다.'],
  ['저장하거나 되돌리기','이 브라우저에 저장을 누르면 다시 방문해도 설정이 유지됩니다. 기본으로를 누르면 저장값도 지워집니다.'],
  ['샘플에 따로 추가','도감의 마우스 설정은 샘플에 포함되지 않습니다. 샘플에 넣을 효과는 카드에서 ＋ 효과 추가를 누르고 편집기에서 체크하세요.']]],
@@ -1822,7 +1922,7 @@ const helpAtlas=[
  ['순서와 잠금','⋯ 메뉴에서 앞뒤 순서와 위치 잠금을 바꾸세요. 효과를 선택하면 속성에서 담은 다른 효과로 교체할 수 있습니다.']]],
  ['페이지·사진','페이지 수와 사진 설정','편집기 열기','openDesk',[
  ['페이지 추가','페이지 수를 1~100 사이로 입력하고 적용을 누르세요. 한 장씩 추가할 때는 ＋ 페이지를 누르세요. 페이지 수를 줄이기 전에는 편집본을 저장하세요.'],
- ['크기와 순서','페이지 탭을 선택하고 PC 1200 또는 모바일 390을 누르세요. ⋯ 메뉴 → 현재 페이지 메뉴에서 복제하거나 순서를 바꿀 수 있습니다.'],
+ ['크기와 순서','페이지 탭을 선택하고 PC 1200 또는 모바일 390을 누르세요. 휴대폰에서는 내 화면 크기로 맞추기를 누르면 선택한 페이지의 폭과 높이가 현재 브라우저 크기로 변경됩니다. 실행 취소로 되돌릴 수 있습니다. ⋯ 메뉴 → 현재 페이지 메뉴에서 복제하거나 순서를 바꿀 수 있습니다.'],
  ['사진과 글자','사진 등록으로 이미지를 선택하고 내 이미지에서 배치하세요. ＋ 텍스트로 글을 넣고 요소를 선택해 내용을 변경하세요.']]],
  ['사이트 분석','공개 사이트에서 비슷한 효과 찾기','주소 입력하기','lookD',[
  ['공개 주소 입력','공개 HTTPS 주소를 입력하고 효과 단서 찾기를 누르세요. 로그인 주소나 개인 링크는 입력하지 마세요.'],

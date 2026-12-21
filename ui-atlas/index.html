@@ -166,12 +166,35 @@ body:has(#desk[open]){overflow:hidden}
 #urlD{width:min(96%,680px)}#siteD,#codeD{width:100%;margin:10px 0;padding:12px;border:1px solid #cecfda;border-radius:12px}#urlD p{font-size:13px;margin:10px 0}#matchesD{max-height:28dvh;overflow:auto}#matchesD label{display:block;padding:8px;background:#f5f5ff;margin:4px 0}#lookD{margin:8px 4px 0 0;font-size:13px;padding:8px 12px;background:#ded6ff;color:#322481;border:0}#findD{color:#4338c5}#heroArt{pointer-events:none}.dleft .pickD label{cursor:grab}
 #desk:not(.watch) .skyD:not(.selectedD){pointer-events:none}#desk:not(.watch) .skyD.selectedD{pointer-events:none}#desk .skyD.selectedD .gripD{pointer-events:auto}
 @media(max-width:1100px){#heroArt{opacity:.6}}
+#desk #contextD{position:fixed;z-index:50;width:min(254px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;background:#fff;color:#22213a;border:1px solid #e1e1ef;border-radius:15px;padding:6px;box-shadow:0 15px 48px #20184029,0 2px 8px #16112d0f;scrollbar-width:thin}
+#contextD strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 13px system-ui;letter-spacing:-.03em;padding:7px 9px;color:#5645ce}
+#contextD small{display:block;font:12px system-ui;margin:0 9px 6px;color:#666781}
+#desk #contextD button{width:100%;display:flex;justify-content:space-between;align-items:center;border:none;background:none;font-size:13px;padding:7px 10px;text-align:left}
+#desk #contextD button:not(:disabled):is(:hover,:focus-visible){background:#eeebff;color:#4836c3;outline:0}
+#desk #contextD button.dangerD{color:#b92142}
+#contextD span{font-size:11px;color:#76758c}
+#contextD hr{border:none;border-top:1px solid #ededf5;margin:4px 6px}
+#desk .pieceD.fixedD{cursor:default}
+#desk .pieceD.fixedD.selectedD:after{outline:var(--stroke) dashed #d49320;outline-offset:calc(-1 * var(--stroke));box-shadow:none}
+#desk #menuD{padding:6px 10px;color:#5144ce;background:#f2f0ff;border-color:transparent}
+#desk.watch #menuD{display:none}
+#desk #footD{font-variant-numeric:tabular-nums}
+#desk #boardD:focus{outline:none}
+#desk #boardD{user-select:none}
+#desk.watch #boardD{user-select:auto}
+#desk .pickD label{word-break:break-word}
+@media(max-width:800px){#desk #menuD{padding:6px 7px}#desk #contextD button{min-height:36px}#contextD span{display:none}#desk #footD.noteD{display:block}}
+
+#exitPointer{position:fixed;z-index:103;bottom:24px;left:50%;transform:translateX(-50%);background:#352a6d;color:#fff;box-shadow:0 4px 20px #18163930;padding:13px 20px;white-space:nowrap;border:1px solid #ffffff60}
+#desk:not(.watch) .skyD .gripD{display:none}
+#desk #menuD{white-space:nowrap}
+@media(max-width:540px){#desk .dbar{gap:3px}#desk .dbar button{padding:7px 5px;font-size:11px}}
 </style>
 <header><svg viewBox="0 0 32 32" fill="#6551f5"><path d="M0 16Q16 16 16 0Q16 16 32 16Q16 16 16 32Q16 16 0 16"/><circle cx="26" cy="6" r="4"/></svg><button id=home>UI Atlas</button><label class=search><svg width=21 height=21 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="이름이나 동작 검색 · 버튼, 흔들림, blur" aria-label="효과 검색"><kbd>/</kbd></label><button id=pause>Ⅱ 정지</button><button id=fav>저장함 0</button><button id=basket>내 구성 0</button><button id=openDesk>직접 골라 편집해보기</button></header>
 <div id=progress></div>
 <section id=hero><em id=total></em><h1>UI 효과 도감</h1><p>카드에서 직접 체험하고 이름을 눌러 크게 살펴보세요.</p><button id=layoutEntry>레이아웃 80종 골라서 만들기 →</button><button id=fastDesk>직접 골라 편집해보기</button><button id=lookD>사이트 주소로 살펴보기</button><div id=quick></div><div id=heroArt aria-hidden=true><i style="--angle:0deg"></i><i style="--angle:60deg"></i><i style="--angle:120deg"></i><b>✦</b></div></section>
 <div class=shell><aside><h3>카테고리</h3><nav aria-label="카테고리"></nav></aside>
-<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 3.0　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a></footer>
+<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 3.1　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a></footer>
 <dialog aria-labelledby=title><div id=meta></div><div class=row><h2 id=title></h2><button id=closeBtn>닫기 ×</button></div><div id=zoom></div><p id=desc></p><div id=related></div><div class=row><button id=launch hidden>레이아웃 편집</button><button id=restart>↻ 다시 보기</button><button id=store></button><button id=copy>이름 복사</button><button id=prev aria-label=이전>←</button><button id=next aria-label=다음>→</button></div><div id=message role=status></div></dialog><dialog id=studio aria-label="레이아웃 편집">
 <div class=row><h2>레이아웃 편집</h2><button id=done>닫기 ×</button></div>
 <div class=work>
@@ -203,11 +226,11 @@ body:has(#desk[open]){overflow:hidden}
 </div>
 </div></dialog>
 
-<dialog id="desk" aria-label="직접 골라 편집해보기">
-<div class="dbar">
+<button id="exitPointer" hidden>체험 종료 ×</button><dialog id="desk" aria-label="직접 골라 편집해보기">
+<div id="contextD" role="menu" aria-label="편집 작업" hidden></div><div class="dbar">
 <button id="leaveDesk">← 도감</button><b>직접 골라 편집해보기</b><small id="dsave" role="status"></small>
 <button id="undoD" aria-label="실행 취소">↶</button><button id="redoD" aria-label="다시 실행">↷</button>
-<button id="tryD">▷ 샘플 보기</button><button id="giveD">내보내기 ↗</button>
+<button id="menuD" aria-label="편집 메뉴" aria-haspopup="menu">⋯ 메뉴</button><button id="tryD">▷ 샘플 보기</button><button id="giveD">내보내기 ↗</button>
 </div>
 <div class="dgrid">
 <div class="dleft">
@@ -229,7 +252,7 @@ body:has(#desk[open]){overflow:hidden}
 <select id="scaleD" aria-label="화면 배율"><option value="0">폭 맞춤</option><option value=".33">33%</option><option value=".5">50%</option><option value=".75">75%</option><option value="1">100%</option><option value="1.5">150%</option></select>
 </div>
 <div id="tabsD"></div>
-<div id="matD"><div id="paperD"><div id="boardD"></div></div></div>
+<div id="matD"><div id="paperD"><div id="boardD" tabindex="-1"></div></div></div>
 <div id="footD">끌어서 이동 · 오른쪽 아래 점으로 크기 조절 · 방향키로 1px 이동</div>
 </div>
 <div class="dright">
@@ -719,7 +742,7 @@ const pathsD=['M15 60L70 105 185 15','M30 15L165 110M165 15L30 110','M10 60H190M
 group(24,'체크 그리기/Check draw|취소선 그리기/Cross draw|화살표 선/Arrow draw|심장선/Heart draw|별 그리기/Star draw|무한대 선/Infinity draw|사인파 선/Sine draw|심전도/ECG line|집 윤곽/House outline|상승 차트/Trend draw|나선형 선/Spiral draw|목록 선/List draw|원 그리기/Circle draw',(e,i)=>{e.innerHTML=svg('0 0 210 125','<path d="'+pathsD[i]+'" pathLength="1" stroke="#5843e3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1"/>');animate(e.querySelector('path'),{strokeDashoffset:[1,0,0,-1]},3200)},'선의 시작점부터 끝점까지 경로를 그립니다.')
 
 function layoutStyle(c){return baseCSS.replaceAll('&','.atlasBlock').replaceAll('ONBRAND','#fff').replaceAll('ACCENT',c).replaceAll('PAPER','#fff').replaceAll('INK','#191a24').replaceAll('RADIUS','16').replaceAll('ANIM','none')}
-const pix=v=>v+'px',isSky=b=>items[b.id]?.c===18
+const pix=v=>v+'px',isSky=b=>overlayItem(items[b.id])
 function positionD(node,b){Object.assign(node.style,{left:pix(b.x),top:pix(b.y),width:pix(b.w),height:pix(b.h),transform:'rotate('+b.angle+'deg)'})}
 function renderD(node,b,assets,watch){
  positionD(node,b)
@@ -741,6 +764,7 @@ function renderD(node,b,assets,watch){
  if(b.image&&assets[b.image])part.querySelectorAll('.art').forEach(el=>{let a=new Image();a.src=assets[b.image].data;a.alt=assets[b.image].name;a.className='art';el.replaceWith(a)})
  if(watch)body.style.overflow='auto'
  }
+ else if(isPointer(x))cursorScene(part,x.id-mouseStart,b)
  else if(isSky(b))weather(part,skyNames.findIndex(n=>n.startsWith(x.ko+'/')),b)
  else{show(x,part);if(b.clear)part.firstChild.style.background='transparent'
  if(x.c===7||x.c===22){let t=part.querySelector('.demo b');if(t&&b.text){let spans=[...t.querySelectorAll('span')];if(!spans.length)t.textContent=b.text;else{let arr=Array.from(b.text);for(let k=0;k<Math.max(spans.length,arr.length);k++){let a=spans[k];if(!a){let ref=spans[k%spans.length];a=ref.cloneNode(true);t.append(a);for(let an of ref.getAnimations()){let timing=an.effect.getTiming();a.animate(an.effect.getKeyframes(),{...timing,delay:k*130})}}a.textContent=arr[k]||''}}}}
@@ -753,19 +777,207 @@ function renderD(node,b,assets,watch){
  else{let src=dummy.querySelectorAll('.demo *');for(let a of src){let an=a.getAnimations()[0];if(an){part.style.transformOrigin=a.style.transformOrigin||'center';let frames=an.effect.getKeyframes().map(({computedOffset,...t})=>t);let copy=part.animate(frames,an.effect.getTiming());if(paused)copy.pause();break}}}
  dummy.remove()
  }
+ if(!watch)body.style.pointerEvents='none'
  if(!isSky(b)){for(let a of body.getAnimations({subtree:true})){a.playbackRate=b.speed;if(paused)a.pause()}}
  if(b.dx||b.dy){let a=wrap.animate({translate:['0px 0px',b.dx+'px '+b.dy+'px']},{duration:b.duration,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});if(paused)a.pause();body.style.overflow='visible'}
 }
 
-const order=[18,2,19,20,21,22,23,24,12,9,10,11,5,3,6,1,7,13,8,17,14,16,15,4]
+const mouseStart=items.length
+const pointerGroups=[
+['커서 따라오기','◎','지연 고리/Lag ring|이중 추적/Dual follower|사각 조준점/Target corners|회전 십자선/Rotating crosshair|탄성 점/Spring dot|궤도 위성/Orbit satellites|나침반/Compass needle|움직이는 눈동자/Watching eyes|나비 추적/Butterfly|거리 눈금/Ruler|탄성 꼬리/Elastic tether|디지털 좌표/XY readout'],
+['마우스 궤적','〰','무지개 꼬리/Rainbow trail|유령 커서/Ghost pointers|혜성 꼬리/Comet tail|붓글씨/Ink brush|전기 번개/Lightning|이중 나선/Double helix|네온 리본/Neon ribbon|구슬 사슬/Bead chain|점선 경로/Dotted line|발자국/Footsteps|색종이 띠/Streamer trail|유성 연필/Star pen'],
+['마우스 입자','✧','별가루/Stardust|비눗방울 꼬리/Bubble trail|작은 하트/Heart trail|꽃잎 흩날림/Petal trail|불씨 꼬리/Ember trail|눈송이 꼬리/Snow trail|잉크 방울/Ink splatter|음표 흔적/Music trail|반딧불 무리/Firefly swarm|픽셀 흩어짐/Pixel dust|후광 연기/Smoke trail|마법 룬/Rune trail'],
+['마우스 클릭','◉','물결 클릭/Click ripple|불꽃 폭죽/Click fireworks|하트 폭발/Heart burst|클릭 색종이/Click confetti|퍼지는 별/Star burst click|충격파/Shockwave|레이더 핑/Radar ping|꽃 피우기/Bloom click|픽셀 폭발/Pixel burst|성공 체크/Success click|풍선 말풍선/Pop bubble|회전 파편/Spinning shards'],
+['포인터 반응','⊹','밀려나는 점/Repel dots|끌려오는 점/Attract dots|별자리 연결/Constellation|렌즈 격자/Lens grid|자기장/Magnetic needles|파동 격자/Wave grid|손전등/Flashlight|빛의 프리즘/Prism glow|소용돌이 점/Vortex field|동심 파문/Pond waves|중력 고리/Gravity rings|시계 숫자/Clock face']
+]
+const isPointer=x=>x?.id>=mouseStart&&x.id<mouseStart+60
+const overlayItem=x=>x?.c===18||isPointer(x)
+const livePointers=new Map()
+let ptrFrame=0,ptrEvent=null,ptrActive=false
+function runPointers(){
+ if(!ptrFrame&&livePointers.size)ptrFrame=requestAnimationFrame(t=>{
+ ptrFrame=0
+ let more=false
+ for(let [can,fx] of livePointers){
+ if(!can.isConnected){pointerObserver.unobserve(can);livePointers.delete(can);continue}
+ if(fx.visible&&fx.paint(t))more=true
+ }
+ if(more&&!paused)runPointers()
+ })
+}
+const pointerObserver=new IntersectionObserver(entries=>{
+ for(let a of entries){let fx=livePointers.get(a.target);if(fx)fx.visible=a.isIntersecting}
+ runPointers()
+})
+function prunePointers(){
+ for(let [can] of livePointers)if(!can.isConnected){pointerObserver.unobserve(can);livePointers.delete(can)}
+}
+new MutationObserver(prunePointers).observe(document.body,{childList:true,subtree:true})
+for(let kind of ['pointermove','pointerdown','pointerout','pointercancel','pointerup'])document.addEventListener(kind,e=>{
+ if(kind==='pointerout'&&e.relatedTarget)return
+ ptrActive=kind!=='pointerout'&&kind!=='pointercancel'&&!(kind==='pointerup'&&e.pointerType!=='mouse')
+ ptrEvent={x:e.clientX,y:e.clientY,at:performance.now()}
+ if(kind==='pointerdown'&&e.button===0)for(let a of livePointers.values())if(a.visible)a.hit=ptrEvent
+ runPointers()
+},{capture:true,passive:true})
+function cursorScene(host,i,b=null){
+ const canvas=document.createElement('canvas'),c=canvas.getContext('2d'),demo=!b
+ canvas.setAttribute('aria-hidden','true')
+ canvas.style.cssText='position:absolute;left:0;top:0;pointer-events:none;z-index:3'
+ host.append(canvas)
+ const s=(b?.size||100)/100,v=b?.speed||1,accent=b?.color||['#77ffdc','#ffb880','#9ab2ff','#ff99ce'][i%4],tau=2*Math.PI
+ const span=demo?540:Math.min(1600,Math.max(520,s*540)),trail=[],particles=[],hits=[]
+ let last=0,origin=0,focus=null,mx=0,my=0,ox=0,oy=0,vx=0,vy=0,step=0,auto=true,prevAuto=-1,hovered=false,first=true
+ const rad=(x,y,r,f,stroke=0)=>{
+ c.beginPath();c.arc(x,y,Math.max(0,r),0,tau)
+ if(stroke){c.lineWidth=stroke;c.strokeStyle=f;c.stroke()}else{c.fillStyle=f;c.fill()}
+ }
+ const line=(x,y,a,b,color,w=1)=>{c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+ const glyph=(x,y,g,size,col,angle=0)=>{c.save();c.translate(x,y);c.rotate(angle);c.font='bold '+size+'px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(g,0,0);c.restore()}
+ function halo(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');rad(x,y,r,g)}
+ const hue=j=>'hsl('+((j*37+i*16)%360)+' 96% 68%)'
+ let state={visible:false,hit:null,paint(now){
+ let open=document.querySelector('dialog[open]')
+ if(open&&!open.contains(host.getRootNode().host||host))return false
+ if(!host.clientWidth||!host.clientHeight)return false
+ if(!origin)origin=now
+ const W=host.clientWidth,H=host.clientHeight,r=host.getBoundingClientRect(),a=(b?.angle||0)*Math.PI/180
+ let factor=(W*Math.abs(Math.cos(a))+H*Math.abs(Math.sin(a)))/r.width
+ const coords=pt=>{if(!pt)return null;let dx=(pt.x-r.left-r.width/2)*factor,dy=(pt.y-r.top-r.height/2)*factor
+ let x=W/2+dx*Math.cos(a)+dy*Math.sin(a),y=H/2+dy*Math.cos(a)-dx*Math.sin(a)
+ return x>=0&&x<=W&&y>=0&&y<=H?{x,y}:null}
+ let real=ptrActive?coords(ptrEvent):null,hit=coords(state.hit);state.hit=null
+ let t=(now-origin)*.001*v,dt=Math.min(.045,(now-last)*.001||.016)*v;last=now
+ let loop=Math.floor(t/1.55)
+ if(real||hit){auto=false;hovered=true}
+ else if(hovered&&demo){auto=true;hovered=false}
+ let p=real||hit
+ if(!p&&demo&&auto){
+ p={x:W*(.50+.26*Math.sin(t*1.7)),y:H*(.47+.19*Math.sin(t*2.9+.5))}
+ if(i>=36&&i<48&&loop!==prevAuto){hit=p;prevAuto=loop}
+ }
+ if(!p&&(!focus||!demo&&(!ptrEvent||now-ptrEvent.at>1800))){c.clearRect(0,0,canvas.width,canvas.height);first=true;trail.length=particles.length=hits.length=0;return false}
+ if(!p)p=focus
+ focus=p
+ let x=p.x,y=p.y
+ if(first){mx=x-15;my=y+10;ox=x;oy=y;first=false}
+ let w=Math.min(W,span),h=Math.min(H,span),left=Math.min(W-w,Math.max(0,Math.round(x-w/2))),top=Math.min(H-h,Math.max(0,Math.round(y-h/2)))
+ let dpr=Math.min(devicePixelRatio||1,1.6)
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px'}
+ canvas.style.transform='translate('+left+'px,'+top+'px)'
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);c.translate(-left,-top)
+ c.lineCap='round';c.lineJoin='round';c.globalAlpha=1
+ let dist=Math.hypot(x-ox,y-oy),ang=Math.atan2(y-oy,x-ox),m=1-Math.exp(-dt*10)
+ if(i===4){let d=Math.min(dt,.035);vx=(vx+(x-mx)*170*d)*Math.exp(-7*d);vy=(vy+(y-my)*170*d)*Math.exp(-7*d);mx+=vx*d;my+=vy*d}
+ else{mx+=(x-mx)*m;my+=(y-my)*m}
+ if(dist>1||!trail.length){step++;trail.unshift({x,y,t,ang,j:step,dist});if(trail.length>65)trail.pop()}
+ while(trail.length&&t-trail.at(-1).t>1.2)trail.pop()
+ if(hit)hits.unshift({x:hit.x,y:hit.y,t:t-(demo&&auto?.24:0)})
+ hits.splice(6)
+ const ring=(x,y,r,col=accent,w=2)=>rad(x,y,r*s,col,w*s)
+ if(i<12){
+ c.save();c.translate(mx,my);c.scale(s,s)
+ if(i===0||i===1){rad(0,0,19,accent,2);if(i===1)rad((x-mx)/s,(y-my)/s,10,'#ffbb93',2)}
+ if(i===2){let k=18+Math.sin(t*3)*3;for(let j=0;j<4;j++){line(-k,-k,10-k,-k,accent,3);line(-k,-k,-k,10-k,accent,3);c.rotate(tau/4)}}
+ if(i===3){c.rotate(t);rad(0,0,20,accent,1);for(let j=0;j<4;j++){line(0,10,0,29,accent,2);c.rotate(tau/4)}}
+ if(i===4){line(0,0,(x-mx)/s,(y-my)/s,accent,1);rad(0,0,10,accent)}
+ if(i===5)for(let j=0;j<6;j++)rad(Math.sin(t*3+j*1.047)*30,Math.cos(t*3+j*1.047)*19,5,hue(j))
+ if(i===6){rad(0,0,26,accent,1);glyph(0,0,'➤',34,accent,Math.atan2(y-my,x-mx))}
+ if(i===7){for(let r of [-14,14]){rad(r,0,13,'white');let a=Math.atan2(y-my,x-mx-r*s);rad(r+6*Math.cos(a),6*Math.sin(a),6,'#332255')}}
+ if(i===8){for(let j of [-1,1])glyph(j*10,0,'♥',22,accent,j*(1+Math.sin(t*14)*.5));line(0,-9,0,9,'white',3)}
+ if(i===9){line(-54,0,54,0,accent,2);for(let k=-5;k<=5;k++)line(k*10,0,k*10,k%5?-5:-13,accent,1)}
+ if(i===10){for(let j=0;j<10;j++){let k=j/10;rad((x-mx)*k/s,(y-my)*k/s+Math.sin(k*Math.PI)*12,7*(1-k)+1,accent)}}
+ if(i===11){c.fillStyle='#15152c';c.fillRect(7,10,110,24);glyph(62,21,Math.round(x)+' × '+Math.round(y),12,accent)}
+ c.restore();rad(x,y,3*s,accent)
+ }else if(i<24){
+ for(let j=trail.length-1;j>=0;j--){
+ let a=trail[j],z=trail[j+1]||a,f=Math.max(.02,1-(t-a.t)/1.2)*(1-j/66)
+ c.globalAlpha=f
+ if(i===12)line(a.x,a.y,z.x,z.y,hue(a.j*.4),9*s)
+ if(i===13&&j%5===0)glyph(a.x,a.y,'➤',19*s,accent,-2.3)
+ if(i===14){halo(a.x,a.y,14*s*f,accent);rad(a.x,a.y,3*f*s,'white')}
+ if(i===15)line(a.x,a.y,z.x,z.y,accent,Math.min(16,2+a.dist*.55)*s*f)
+ if(i===16){let k=(Math.random()-.5)*20*s;line(a.x,a.y,z.x+k,z.y-k,accent,2);line(z.x+k,z.y-k,z.x,z.y,'white',1)}
+ if(i===17)for(let k of [-1,1])rad(a.x,a.y+k*14*s*Math.sin(a.j*.32),3*s,k<0?accent:'#ff94ad')
+ if(i===18){c.shadowBlur=12;c.shadowColor=accent;line(a.x,a.y,z.x,z.y,accent,5*s);line(a.x,a.y,z.x,z.y,'white',1.5)}
+ if(i===19&&j%3===0)ring(a.x,a.y,9*f,accent,2)
+ if(i===20&&a.j%4===0)rad(a.x,a.y,3.3*s,accent)
+ if(i===21&&a.j%8===0)glyph(a.x,a.y,'🐾',20*s,accent,a.ang+1.57)
+ if(i===22)line(a.x,a.y-9*s,a.x+8*s,a.y+9*s,hue(Math.floor(a.j/7)),4*s)
+ if(i===23&&a.j%4===0)glyph(a.x,a.y,'✦',24*f*s,accent,a.j)
+ }
+ c.shadowBlur=0;c.globalAlpha=1;rad(x,y,3*s,accent)
+ }else if(i<36){
+ if(dist>1||!particles.length&&real)for(let j=0;j<2;j++)particles.push({x,y,t,r:Math.random(),q:Math.random()-.5,j:step})
+ while(particles.length>85||particles.length&&t-particles[0].t>1.3)particles.shift()
+ for(let a of particles){
+ let z=(t-a.t)/1.3,dx=a.x+a.q*100*s*z,dy=a.y+(i===27||i===29||i===33?1:-1)*(30+a.r*70)*s*z
+ c.globalAlpha=Math.max(0,1-z)
+ if(i===25)ring(dx,dy,2+z*10,accent,1.4)
+ else if(i===30)rad(dx,dy,(1+a.r*7)*s,accent)
+ else if(i===32)halo(dx+Math.sin(t*9+a.j)*12,dy,8*s,accent)
+ else if(i===33){c.fillStyle=hue(a.j);c.fillRect(dx,dy,7*s,7*s)}
+ else if(i===34){c.globalAlpha*=.23;halo(dx,dy,(15+z*36)*s,accent)}
+ else glyph(dx,dy,['✦','','♥','❀','◆','❄','','♪','','','','✧'][i-24],(8+12*a.r)*s,i===28?hue(a.r):accent,z*3+a.q)
+ }
+ }else if(i<48){
+ for(let a of hits){
+ let u=(t-a.t)/1.35;if(u>1)continue
+ let d=(1-(1-u)**3)*67*s
+ c.globalAlpha=1-u
+ if(i===36||i===42||i===41){ring(a.x,a.y,d/s,accent,i===41?14*(1-u):2);if(i===42){ring(a.x,a.y,d*.7/s);ring(a.x,a.y,d*.4/s)}}
+ else if(i===45){rad(a.x,a.y,d*.5,accent);glyph(a.x,a.y,'✓',d*.64,'#141836')}
+ else if(i===46){glyph(a.x,a.y-d,'+1',32*s,accent);ring(a.x,a.y,15)}
+ else for(let j=0;j<16;j++){let h=j*tau/16+(i===47?u*4:0),v=d*(j%2?.7:1),xx=a.x+v*Math.cos(h),yy=a.y+v*Math.sin(h)+(i===39?u*u*80:0)
+ if(i===37)line(xx,yy,xx+12*Math.cos(h),yy+12*Math.sin(h),hue(j),3*s)
+ else if(i===44){c.fillStyle=accent;c.fillRect(xx,yy,8*s,8*s)}
+ else glyph(xx,yy,({38:'♥',39:'▰',40:'✦',43:'❀',47:'▸'})[i],(i===43?26:17)*s,i===39?hue(j):accent,h+u*3)}
+ }
+ }else{
+ if(i===54)halo(x,y,94*s,accent)
+ else if(i===55)for(let j=0;j<3;j++){c.globalAlpha=.64;halo(x+32*s*Math.sin(t+j*2.1),y+32*s*Math.cos(t+j*2.1),58*s,hue(j*3))}
+ else if(i===57||i===58)for(let j=0;j<6;j++)ring(x+(i===58?Math.cos(t*2+j)*16:0),y,(t*26+j*14)%84,accent,1.5)
+ else if(i===59)for(let j=1;j<=12;j++)glyph(x+60*s*Math.sin(j*tau/12),y-60*s*Math.cos(j*tau/12),j,13*s,accent)
+ else for(let j=-5;j<=5;j++)for(let k=-5;k<=5;k++){
+ let gx=(Math.round(x/(18*s))+j)*18*s,gy=(Math.round(y/(18*s))+k)*18*s,ax=gx-x,ay=gy-y,r=Math.hypot(ax,ay),f=Math.max(0,1-r/(91*s)),h=Math.atan2(ay,ax)
+ if(!f)continue
+ c.globalAlpha=f
+ if(i===50&&r<54*s)line(x,y,gx,gy,accent,1)
+ if(i===52)line(gx,gy,gx+Math.cos(h)*12*s,gy+Math.sin(h)*12*s,accent,2)
+ else{let delta=i===48?35*s*f:i===49?-r*f:i===51?16*s*f:0
+ if(i===56)h+=f*3+t
+ rad(x+Math.cos(h)*(r+delta),y+Math.sin(h)*(r+delta)+(i===53?9*s*Math.sin(r/15-t*6):0),s*(i===51?2+f*6:2.3),accent)}
+ }
+ }
+ c.globalAlpha=1;ox=x;oy=y
+ return demo||!!real||now-ptrEvent?.at<1800
+ }}
+ livePointers.set(canvas,state);pointerObserver.observe(canvas);runPointers()
+}
+pointerGroups.forEach(([name,icon,names],groupIndex)=>{
+ cats.push(name)
+ names.split('|').forEach((n,j)=>{
+ let i=groupIndex*12+j,click=i>=36&&i<48
+ add(cats.length-1,n,e=>{
+ let host=e.parentElement
+ host.style.background='radial-gradient(ellipse at 55% 55%,#273356,#12172c)'
+ let tip=document.createElement('span');tip.textContent=click?'클릭 · 탭':'마우스 이동 · 터치';tip.style='position:absolute;bottom:10px;font:12px system-ui;color:#c3cae5';host.append(tip)
+ cursorScene(host,i)
+ },click?'카드 안을 클릭하거나 탭하세요. 편집기에서 색상과 크기, 속도를 조절할 수 있습니다.':'마우스를 움직이거나 손가락으로 쓸어 보세요. 편집기에서는 페이지 전체에 겹쳐집니다.','#131831')
+ })
+})
+
+const order=[25,26,27,28,29,18,2,19,20,21,22,23,24,12,9,10,11,5,3,6,1,7,13,8,17,14,16,15,4]
 const icons=['⊞','✦','▦','⇄','◩','▣','↕','T','◈','↗','☷','☰','◌','◫','◐','∿','▥','▧']
 const tags=['','애니메이션 움직임 모션 animation motion','페이지 배치 구조 레이아웃 layout','컴포넌트 차이 비교 ui','개선 전후 비교 원칙 디자인','모바일 앱 일상 UI','스크롤 내리기 scroll','텍스트 글자 글씨 타이포 typography text','스타일 질감 장식','버튼 호버 클릭 터치 마우스 hover button 상호작용','입력 폼 폼요소 input form','탐색 내비게이션 네비게이션 메뉴 navigation menu','로딩 대기 loading loader','화면 전환 장면 마스크 효과 transition clip path','이미지 사진 필터 보정 image photo filter','이징 속도 easing 곡선','차트 그래프 데이터 통계 chart graph','배경 패턴 무늬 background pattern']
 icons.push('❄','◇','▨','◑','A','☝','⌁')
 tags.push('날씨 파티클 화면 배경 떨어지는 흩날리는 입자 이펙트 particle','회전 모션 3d','패턴 배경','전환 장면','텍스트 글자','버튼 클릭 터치','svg 선 애니메이션')
+for(let [n,ic] of pointerGroups){icons.push(ic);tags.push('마우스 커서 포인터 mouse cursor pointer 터치 '+n+' '+({'커서 따라오기':'따라다니는 추적 따라오는 따라가기 follower','마우스 궤적':'꼬리 잔상 이동 트레일 trail 따라오는','마우스 입자':'파티클 잔상 꼬리 입자 따라오는','마우스 클릭':'탭 누르기 클릭 click','포인터 반응':'자석 인터랙션 주변 반응'}[n]))}
 const aliases=[
 ['흔들|스윙|진자|젤리|시소','흔들림 흔들기 진동 떨림 흔들리는 shake'],['흐림|블러|유리','블러 흐리게 뿌옇게 blur 투명 유리'],['회전|스핀|뒤집|플립|궤도','회전 돌리기 돌아가는 빙글 spin rotate'],['모달|바텀시트|팝오버|하단 시트|확인창|패널','팝업 창 띄우기 modal popup'],['토스트|스낵바|알림|배지','메시지 안내 알림 notification'],['물결|파동|웨이브','물결 파도 파장 wave ripple'],['바운스|두근|점프|맥박','통통 튀는 튕기기 반동 bounce'],['등장|나타나기|열기','나타나는 페이드인 fade in 등장'],['퇴장|사라','사라지는 페이드아웃 fade out'],['패럴랙스','패럴렉스 파랄랙스 시차 배경 parallax'],['고정','고정 핀 스티키 sticky'],['전환|토글|스위치','켜기 끄기 토글 toggle switch'],['입력 중|스피너|로딩|윤곽','불러오기 대기 로딩 skeleton spinner'],['글자|타이핑','글자 타자기 타이핑 typing'],['격자|그리드','grid 격자 배치'],['진행|단계','progress 진행률 단계'],['원형|고리|도넛','동그라미 원 circle'],['입체|원근|기울','3d 입체감 깊이'],['확대|줌|축소','커지는 작아지는 zoom 크기'],['그라데이션|오로라|빛','그라디언트 그라데이션 gradient 발광'],['밀어서|슬라이|회전 목록','스와이프 밀기 드래그 swipe slide'],['좋아요|별점|저장','하트 추천 즐겨찾기 좋아요'],['색상|색조','컬러 색깔 color'],['입력|검색','검색창 텍스트 필드 form'],['토글|체크|라디오|선택','선택 옵션 체크'],['버튼|자석|스포트|기울','마우스 포인터 커서 hover'],['메뉴|탭|탐색','메뉴 탭 이동'],['차트|그래프|수치|대시보드','시각화 데이터 수치']]
 const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/g,'')
-for(let x of items){x.key=fold([x.ko,x.en,x.c===2?newLayoutTags[catalog[x.layout].g]:"",cats[x.c],tags[x.c],x.d,x.id>=extraStart?'신규 추가 new':'',...aliases.filter(([re])=>new RegExp(re).test(x.ko)).map(a=>a[1])].join(' '))}
+for(let x of items){x.key=fold([x.ko,x.en,x.c===2?newLayoutTags[catalog[x.layout].g]:"",cats[x.c],tags[x.c],x.d,x.id>=mouseStart?'신규 추가 new':'',...aliases.filter(([re])=>new RegExp(re).test(x.ko)).map(a=>a[1])].join(' '))}
 let fresh=false,visible=[],expanded=false
 const by=id=>document.getElementById(id),jump=by('jump'),sort=by('sort'),freshBtn=by('new'),head=by('summary'),hero=by('hero'),gallery=by('gallery')
 const go=()=>gallery.scrollIntoView({block:'start'})
@@ -855,7 +1067,7 @@ function layoutBar(){
  box.replaceChildren();['전체 용도',...types].forEach((name,j)=>{let el=document.createElement('button');el.textContent=name;el.className=layerType===j-1?'on':'';el.onclick=()=>{layerType=j-1;render();go()};box.append(el)})
 }
 function buttonsFor(x,el){
- if(x.c!==2){let row=document.createElement('div');row.className='layrow';row.append(cartButton(x));el.append(row);return}
+ if(x.c!==2){let row=document.createElement('div');row.className='layrow';row.append(cartButton(x));if(isPointer(x)){let t=document.createElement('button');t.textContent='전체 체험';t.onclick=()=>testPointer(x);row.append(t);el.firstChild.style.cursor='crosshair'}el.append(row);return}
  let row=document.createElement('div');row.className='layrow';row.innerHTML='<button data-add="'+x.layout+'">＋ 담기</button><button>편집·코드 ↗</button>'
  row.firstChild.onclick=()=>addBlock(x.layout,false);row.lastChild.onclick=()=>addBlock(x.layout,true);el.append(row)
 }
@@ -886,13 +1098,13 @@ function card(x,box,j){
  show(x,el)
  el.insertAdjacentHTML('beforeend','<div class=cap><button class=name>'+x.ko+'<small>'+x.en+'</small></button><button id="save'+x.id+'" aria-label="'+x.ko+' 저장" class=icon>'+icon+'</button></div>')
  buttonsFor(x,el);mark(x);el.querySelector('.icon').onclick=()=>save(x);el.querySelector('.name').onclick=()=>openCard(x)
- let stage=el.firstChild;stage.onclick=v=>{if(!v.target.closest('button,label,input,select,textarea,details,.scroll,output,a')&&![6,9,10,11].includes(x.c)&&!['스포트라이트','입체 기울기','자석 버튼','밀어서 삭제'].includes(x.ko))openCard(x)}
+ let stage=el.firstChild;stage.onclick=v=>{if(!isPointer(x)&&!v.target.closest('button,label,input,select,textarea,details,.scroll,output,a')&&![6,9,10,11].includes(x.c)&&!['스포트라이트','입체 기울기','자석 버튼','밀어서 삭제'].includes(x.ko))openCard(x)}
 }
 function pick(i){layerType=-1;cat=i;expanded=false;render();go();let a=$('nav .on');if(a) $('nav').scrollLeft=a.offsetLeft-16}
 function render(){
  count();freshBtn.classList.toggle('on',fresh);freshBtn.setAttribute('aria-pressed',fresh)
  let nav=$('nav'),m=$('main'),query=q.value.trim(),words=query.split(/\s+/).map(fold).filter(Boolean)
- let base=items.filter(x=>(!only||saved.has(x.id))&&(!fresh||x.id>=extraStart)&&words.every(t=>x.key.includes(t)))
+ let base=items.filter(x=>(!only||saved.has(x.id))&&(!fresh||x.id>=mouseStart)&&words.every(t=>x.key.includes(t)))
  layoutBar();let results=base.filter(x=>(!cat||x.c===cat)&&(layerType<0||catalog[x.layout].g===layerType))
  let grouped=!cat&&!query&&!only&&!expanded&&sort.value==='base'
  let left=nav.scrollLeft;nav.replaceChildren();m.replaceChildren();jump.replaceChildren()
@@ -921,7 +1133,7 @@ function render(){
  else {let b=document.createElement('button');b.textContent='← 전체 분류';b.onclick=()=>pick(0);top.append(b)}
  let shown=arr
  if(grouped){
- let picks=({18:[0,6,11,8],9:[0,13,15,17],10:[0,2,5,9],1:[0,1,5,8],2:[1,13,10,6],5:[9,28,43,24],6:[0,5,6,2],12:[1,11,5,3],8:[0,6,13,14],14:[0,3,7,9],17:[3,5,6,7]})[i]||[0,1,2,3]
+ let picks=({25:[0,2,5,7],26:[0,5,1,2],27:[0,1,2,3],28:[0,1,3,9],29:[2,4,7,9],18:[0,6,11,8],9:[0,13,15,17],10:[0,2,5,9],1:[0,1,5,8],2:[1,13,10,6],5:[9,28,43,24],6:[0,5,6,2],12:[1,11,5,3],8:[0,6,13,14],14:[0,3,7,9],17:[3,5,6,7]})[i]||[0,1,2,3]
  shown=picks.map(j=>arr[j]).filter(Boolean).slice(0,matchMedia('(max-width:850px)').matches?4:3)}
  visible.push(...arr);shown.forEach((x,j)=>card(x,section.lastChild,j))
  }
@@ -937,12 +1149,12 @@ closeBtn.onclick=()=>dialog.close();dialog.onclose=()=>zoom.innerHTML='';restart
 by('home').onclick=()=>{reset();scrollTo(0,0)}
 by('backTop').onclick=()=>scrollTo({top:0,behavior:paused?'instant':'smooth'})
 by('total').textContent=items.length+' EFFECTS  /  '+order.length+' CATEGORIES'
-freshBtn.textContent='신규 '+(items.length-extraStart)
-for(let word of ['날씨','눈 내리기','벚꽃','버튼','레이아웃','글자']){let b=document.createElement('button');b.textContent='# '+word;b.onclick=()=>{only=fresh=false;q.value=word;q.oninput()};by('quick').append(b)}
+freshBtn.textContent='신규 '+(items.length-mouseStart)
+for(let word of ['마우스','따라오는','마우스 클릭','날씨','버튼','레이아웃','글자']){let b=document.createElement('button');b.textContent='# '+word;b.onclick=()=>{only=fresh=false;q.value=word;q.oninput()};by('quick').append(b)}
 document.addEventListener('keydown',e=>{if(D.open||urlBox.open||dialog.open||studio.open||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select'))return;if(e.key==='/'){e.preventDefault();q.focus();q.select()}})
 hero.onpointermove=e=>{if(paused)return;let r=hero.getBoundingClientRect();hero.style.setProperty('--mx',e.clientX-r.left+'px');hero.style.setProperty('--my',e.clientY-r.top+'px')}
 window.addEventListener('scroll',()=>{by('progress').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%';by('backTop').hidden=scrollY<480},{passive:true})
-function motion(){document.body.classList.toggle('paused',paused);pause.textContent=paused?'▷ 재생':'Ⅱ 정지';document.getAnimations().forEach(a=>{if(!a.effect?.target?.closest('.demo,#heroArt'))return;paused?a.pause():a.play()})}
+function motion(){runPointers();document.body.classList.toggle('paused',paused);pause.textContent=paused?'▷ 재생':'Ⅱ 정지';document.getAnimations().forEach(a=>{if(!a.effect?.target?.closest('.demo,#heroArt'))return;paused?a.pause():a.play()})}
 const D=by('desk'),issue=by('issueD'),board=by('boardD'),mat=by('matD'),output=by('dsave'),E=escapeText
 let fxBag=[]
 try{fxBag=JSON.parse(localStorage.fxBag||'[]').filter(i=>items[i]&&items[i].c!==2)}catch{}
@@ -1006,17 +1218,22 @@ by('scaleD').onchange=fitDesk
 function drawNode(b){
  let node=document.createElement('div');node.className='pieceD'+(isSky(b)?' skyD':'');node.dataset.uid=b.uid;node.style.cssText='position:absolute;box-sizing:border-box;'+(isSky(b)&&viewD?'pointer-events:none':'')
  board.append(node);renderD(node,b,proj.assets,viewD)
- if(!viewD)node.onpointerdown=e=>grab(e,b,node)
+ if(!viewD){
+ node.classList.toggle('fixedD',!!b.locked)
+ node.onpointerdown=e=>{if(e.button!==0)return;if(b.locked){selectLayerD(b.uid);return}grab(e,b,node)}
+ node.shadowRoot.querySelector('.rootD').style.pointerEvents='none'
+ }
  return node
 }
 function markDesk(){
- for(let a of board.children){if(!a.dataset.uid)continue;let picked=a.dataset.uid===focusD&&!viewD;a.classList.toggle('selectedD',picked);a.querySelector('.gripD')?.remove();if(picked)a.insertAdjacentHTML('beforeend','<i class="gripD"></i>')}
+ for(let a of board.children){if(!a.dataset.uid)continue;let picked=a.dataset.uid===focusD&&!viewD;a.classList.toggle('selectedD',picked);a.querySelector('.gripD')?.remove();if(picked&&!a.classList.contains('fixedD'))a.insertAdjacentHTML('beforeend','<i class="gripD"></i>')}
  let arr=[...page().layers].reverse()
- listD(by('layersD'),arr.map(b=>[layerName(b),b]),b=>{focusD=b.uid;markDesk();mat.scrollTop=Math.max(0,b.y*scale-35)})
- Array.from(by('layersD').children).forEach((a,j)=>a.classList.toggle('actD',arr[j].uid===focusD))
+ listD(by('layersD'),arr.map(b=>[(b.locked?'🔒 ':'')+layerName(b),b]),b=>{focusD=b.uid;markDesk();mat.scrollTop=Math.max(0,b.y*scale-35)})
+ Array.from(by('layersD').children).forEach((a,j)=>{a.dataset.layer=arr[j].uid;a.classList.toggle('actD',arr[j].uid===focusD)})
  propertyD()
 }
 function refresh(save=true){
+ closeMenuD()
  let p=page()
  D.classList.toggle('watch',viewD);by('tryD').textContent=viewD?'← 편집 계속':'▷ 샘플 보기'
  by('pagesD').value=proj.pages.length;by('pageName').value=p.name;by('paperColor').value=p.bg;by('pwD').value=p.w;by('phD').value=p.h
@@ -1028,7 +1245,7 @@ function refresh(save=true){
  basketD();markDesk();if(save)saveDesk()
 }
 function put(id,pic,point){
- let p=page(),x=pic?null:items[id],layout=x?.c===2,sky=x?.c===18,full=sky||id===-3
+ let p=page(),x=pic?null:items[id],layout=x?.c===2,sky=overlayItem(x),full=sky||id===-3
  let w=Math.min(p.w,full||layout?p.w:pic?Math.round(p.w*.6):id===-2?470:320)
  let h=full?p.h:layout?520:pic?Math.round(w*proj.assets[id].h/proj.assets[id].w):id===-2?100:220
  let bottom=Math.max(0,...p.layers.filter(b=>!isSky(b)&&b.id!==-3).map(b=>b.y+b.h))
@@ -1036,6 +1253,7 @@ function put(id,pic,point){
  let b={uid:rnd(),id:pic?-1:id,image:pic?id:'',x:0,y,w,h,angle:0,opacity:100,dx:0,dy:0,duration:1600,speed:1,fx:null,density:72,wind:0,size:100,strength:75,clear:false,fit:'cover',text:id===-2?'텍스트를 입력하세요':'',font:42,color:id===-2?'#222339':by('accent').value}
  if(layout){b.block=structuredClone(blocks.find(a=>a.i===x.layout)||blankBlock(x.layout));let temp=drawNode(b);b.h=Math.max(80,temp.shadowRoot.querySelector('.block').offsetHeight+2);temp.remove()}
  if(id===-3)b.url=siteAddress
+ if(isPointer(x))b.color='#9064ff'
  if(sky&&!p.layers.length&&p.bg==='#ffffff')p.bg='#19243f'
  b.x=Math.round((p.w-w)/2)
  if(point&&!full){b.x=clampD(point[0]-w/2,0,p.w-w);b.y=Math.max(0,Math.round(point[1]-h/2))}
@@ -1052,8 +1270,9 @@ board.ondrop=e=>{e.preventDefault();if(viewD)return;try{let a=JSON.parse(e.dataT
 function grab(e,b,node){
  if(e.button!==0)return
  e.preventDefault();let resize=e.target.classList.contains('gripD'),start={...b},moved=false
- focusD=b.uid;markDesk();node.setPointerCapture(e.pointerId)
+ selectLayerD(b.uid);node.setPointerCapture(e.pointerId)
  node.onpointermove=v=>{
+ if(!menuD.hidden)return
  let dx=(v.clientX-e.clientX)/scale,dy=(v.clientY-e.clientY)/scale
  if(!moved&&Math.hypot(dx,dy)<2)return
  if(!moved){historyD();moved=true}
@@ -1093,7 +1312,7 @@ by('autoD').onclick=()=>{
  for(let id of bagLayouts())put(id,false)
  for(let id of Object.keys(proj.assets))put(id,true)
  for(let id of fxBag)put(id,false)
- if(!bagLayouts().length&&fxBag.some(id=>items[id].c===18))page().bg='#18233f'
+ if(!bagLayouts().length&&fxBag.some(id=>overlayItem(items[id])))page().bg='#18233f'
  focusD='';viewD=true;refresh();mat.scrollTop=0
 }
 by('tryD').onclick=()=>{viewD=!viewD;refresh(false)}
@@ -1111,23 +1330,27 @@ by('fileD').onchange=async e=>{
 function propertyD(){
  let box=by('editD'),b=selectedD(),p=page()
  box.innerHTML='';by('undoD').disabled=!undos.length;by('redoD').disabled=!redos.length
- by('footD').textContent='끌어서 이동 · 모서리로 크기 조절 · 방향키로 1px 이동'
+ by('footD').textContent=tipD
  if(!b){box.innerHTML='<p>요소를 선택하면 위치·크기·효과를 조절할 수 있습니다. 배치한 요소는 장바구니에서 빼도 남습니다.</p>';return}
  let x=items[b.id],sky=isSky(b)
  box.innerHTML='<h3>'+E(layerName(b))+'</h3><div class=drow><button id=frontD>맨 앞</button><button id=rearD>맨 뒤</button><button id=cloneD>복제</button><button id=removeD>삭제</button></div>'
  function swap(fn){historyD();fn();refresh()}
+ box.insertAdjacentHTML('beforeend','<div class=drow><button id=lockD></button><button id=alignD>정중앙</button></div>')
+ by('lockD').textContent=b.locked?'잠금 해제':'위치 잠금';by('lockD').onclick=()=>actionD('lock')
+ by('alignD').onclick=()=>actionD('middle')
+ for(let id of ['frontD','rearD','alignD','removeD'])by(id).disabled=!!b.locked
  let rest=()=>p.layers.filter(a=>a!==b)
  by('frontD').onclick=()=>swap(()=>p.layers=[...rest(),b])
  by('rearD').onclick=()=>swap(()=>p.layers=[b,...rest()])
  by('removeD').onclick=()=>swap(()=>{p.layers=rest();focusD=''})
- by('cloneD').onclick=()=>swap(()=>{let c=structuredClone(b);c.uid=rnd();c.x=Math.min(p.w-c.w,c.x+24);c.y=Math.min(p.h-c.h,c.y+24);c.x0=c.x;c.y0=c.y;p.layers.push(c);focusD=c.uid})
+ by('cloneD').onclick=()=>actionD('dup')
  function row(){let el=document.createElement('div');el.className='drow';box.append(el);return el}
  function field(el,k,label,kind='text',min=0,max=50000,obj=b){
  let l=document.createElement('label');l.textContent=label
  let a=document.createElement(Array.isArray(kind)?'select':kind==='area'?'textarea':'input')
  if(Array.isArray(kind)){for(let [v,t] of kind)a.add(new Option(t,v))}
  else if(kind!=='area'){a.type=kind;if(kind==='number'){a.min=min;a.max=max;a.step=k==='speed'?.1:1}}
- a.id='prop'+k;if(kind==='checkbox')a.checked=obj[k];else a.value=obj[k]??''
+ a.id='prop'+k;if(b.locked&&['x','y','w','h','angle'].includes(k))a.disabled=true;if(kind==='checkbox')a.checked=obj[k];else a.value=obj[k]??''
  if(obj===b.block&&k==='details')a.placeholder=blockDefaults[b.block.i].replaceAll('|','\n')
  l.append(a);el.append(l)
  a.onchange=()=>{
@@ -1147,20 +1370,25 @@ function propertyD(){
  if(b.block){
  for(let [k,t] of [['title','제목'],['body','설명'],['details','항목 · 한 줄씩'],['label','버튼'],['link','링크']])if(k!=='details'||blockDefaults[b.block.i])field(box,k,t,['body','details'].includes(k)?'area':'text',0,0,b.block)
  field(box,'color','강조색','color')
- let fit=document.createElement('button');fit.textContent='본문 높이에 맞춤';fit.onclick=()=>swap(()=>{let h=board.querySelector('[data-uid="'+b.uid+'"]').shadowRoot.querySelector('.block').offsetHeight;b.h=Math.min(50000-b.y,h+2);p.h=Math.max(p.h,b.y+b.h)});box.append(fit)
+ let fit=document.createElement('button');fit.disabled=!!b.locked;fit.textContent='본문 높이에 맞춤';fit.onclick=()=>swap(()=>{let h=board.querySelector('[data-uid="'+b.uid+'"]').shadowRoot.querySelector('.block').offsetHeight;b.h=Math.min(50000-b.y,h+2);p.h=Math.max(p.h,b.y+b.h)});box.append(fit)
  }
  if(b.id===-1||b.block){field(box,'image','내 이미지', [...(b.block?[['','기본 이미지']]:[]),...Object.entries(proj.assets).map(([k,a])=>[k,a.name])]);if(b.id===-1)field(box,'fit','채우기',[['cover','꽉 채우기'],['contain','전체 보이기'],['fill','늘리기']])}
  if(b.id===-2||[7,9,22,23].includes(x?.c))field(box,'text','표시 문구','area')
  if(b.id===-2){field(box,'font','글자 크기','number',9,320);field(box,'color','문자 색','color')}
  if(x&&!sky&&x.c!==2)field(box,'clear','배경 숨기기','checkbox')
  if(x&&x.c!==2){
- let options=[...new Set([b.id,...fxBag])].filter(id=>(items[id]?.c===18)===sky)
+ let options=[...new Set([b.id,...fxBag])].filter(id=>overlayItem(items[id])===sky)
  let l=document.createElement('label');l.textContent='담은 효과로 교체';let a=document.createElement('select');for(let id of options)a.add(new Option(items[id].ko,id));a.value=b.id;a.onchange=()=>swap(()=>{b.id=+a.value;b.text=''});l.append(a);box.append(l)
  }
- if(sky){
+ if(isPointer(x)){
+ box.insertAdjacentHTML('beforeend','<h4>마우스 효과</h4><p>페이지 위에서 움직이거나 클릭해 보세요. 투명 레이어는 왼쪽 목록에서 선택합니다.</p>')
+ field(box,'color','기본 색상','color')
+ pairN(['size','크기 %',20,300],['speed','속도 배율',.2,3])
+ let full=document.createElement('button');full.disabled=!!b.locked;full.textContent='화면 전체 덮기';full.onclick=()=>swap(()=>Object.assign(b,{x:0,y:0,w:p.w,h:p.h}));box.append(full)
+ }else if(sky){
  box.insertAdjacentHTML('beforeend','<h4>화면 효과</h4>')
  pairN(['density','입자 수',1,350],['size','크기 %',10,400]);pairN(['wind','바람 %',-120,120],['speed','속도 배율',.1,5])
- let a=document.createElement('button');a.textContent='화면 전체 덮기';a.onclick=()=>swap(()=>Object.assign(b,{x:0,y:0,w:p.w,h:p.h}));box.append(a)
+ let a=document.createElement('button');a.disabled=!!b.locked;a.textContent='화면 전체 덮기';a.onclick=()=>swap(()=>Object.assign(b,{x:0,y:0,w:p.w,h:p.h}));box.append(a)
  }else{
  box.insertAdjacentHTML('beforeend','<h4>요소에 적용</h4>')
  let opts=[...new Set([...fxBag,b.fx])].filter(id=>[1,13,14,19,21].includes(items[id]?.c))
@@ -1173,7 +1401,7 @@ function propertyD(){
 D.onkeydown=e=>{
  if(viewD||e.target.matches('input,textarea,select'))return
  let b=selectedD(),v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
- if(!b||!v)return
+ if(!b||!v||b.locked)return
  e.preventDefault();if(!e.repeat)historyD();b.x=clampD(b.x+v[0]*(e.shiftKey?10:1),0,page().w-b.w);b.y=clampD(b.y+v[1]*(e.shiftKey?10:1),0,page().h-b.h)
  positionD(board.querySelector('[data-uid="'+b.uid+'"]'),b);propertyD();saveDesk()
 }
@@ -1223,7 +1451,7 @@ function projectCheck(v){
 by('loadD').onclick=()=>by('openD').click()
 by('openD').onchange=async e=>{let file=e.target.files[0];e.target.value='';if(!file)return
  try{let v=JSON.parse(await file.text());projectCheck(v);if(!confirm('현재 페이지와 장바구니를 편집본으로 교체할까요? 기존 작업은 먼저 편집본으로 저장해 주세요.'))return
- proj={version:3,pages:v.pages,assets:v.assets};blocks=v.blocks;fxBag=v.fxBag;pn=0;focusD='';viewD=false;undos=[];redos=[];issue.close();remember();syncBag();refresh()
+ copiedD=null;proj={version:3,pages:v.pages,assets:v.assets};blocks=v.blocks;fxBag=v.fxBag;pn=0;focusD='';viewD=false;undos=[];redos=[];issue.close();remember();syncBag();refresh()
  }catch{by('resultD').textContent='이 도감에서 저장한 편집본 JSON을 선택하세요.'}}
 
 let siteAddress=''
@@ -1258,7 +1486,7 @@ by('filesURL').onchange=async e=>{let files=[...e.target.files];e.target.value='
 function collectD(){for(let a of matchesD.querySelectorAll(':checked')){let x=items[+a.value];if(x.c===2){if(!bagLayouts().includes(x.id))addBlock(x.layout,false)}else if(!fxBag.includes(x.id))fxBag.push(x.id)}syncBag()}
 by('applyURL').onclick=()=>{collectD();urlBox.close();deskOpen()}
 by('embedD').onclick=async()=>{if(!addressD())return;await readyD;if(proj.pages.length>=100){found.textContent='페이지가 100개입니다.';return}
- collectD();urlBox.close();await deskOpen();historyD();pn=proj.pages.length;proj.pages.push({...freshPage(pn+1),name:'사이트 비교',h:850});put(-3,false);for(let id of fxBag)if(items[id].c===18)put(id,false);viewD=true;refresh();output.textContent='표시가 차단되면 사진 등록으로 스크린샷을 사용하세요.'}
+ collectD();urlBox.close();await deskOpen();historyD();pn=proj.pages.length;proj.pages.push({...freshPage(pn+1),name:'사이트 비교',h:850});put(-3,false);for(let id of fxBag)if(overlayItem(items[id]))put(id,false);viewD=true;refresh();output.textContent='표시가 차단되면 사진 등록으로 스크린샷을 사용하세요.'}
 
 function previewD(){
  let p=sampleData.pages,root=document.getElementById('sheet'),area=document.getElementById('area'),nav=document.getElementById('pages'),index=0
@@ -1279,6 +1507,191 @@ function offlineD(){
  return '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>UI Atlas 샘플</title><style>body{margin:0;background:#edeff5;font-family:system-ui}#area{margin:auto}#sheet{position:relative;overflow:hidden;transform-origin:0 0;isolation:isolate}nav{padding:10px;background:white;position:sticky;top:0;z-index:2;white-space:nowrap;overflow:auto}button{padding:10px 18px;margin-right:7px;border:0;border-radius:20px;cursor:pointer}button[aria-pressed=true]{background:#5645dd;color:white}</style><nav id="pages"></nav><div id="area"><div id="sheet"></div></div><script>'+js.replace(/<\/script/gi,'<\\/script')+'<\/script></html>'
 }
 by('webD').onclick=()=>downloadD('Atlas-sample.html',offlineD(),'text/html;charset=utf-8')
+
+const menuD=by('contextD'),launchD=by('menuD')
+let copiedD=null,touchTimerD=0,holdD=null,menuInfoD=null
+const tipD='우클릭 또는 길게 누르기 · 드래그 이동 · 모서리로 크기 조절 · Shift + 방향키 10px'
+function feedbackD(text){
+ const foot=by('footD');foot.textContent=text;foot.classList.add('noteD')
+ clearTimeout(feedbackD.timer);feedbackD.timer=setTimeout(()=>{foot.classList.remove('noteD');if(foot.textContent===text)foot.textContent=tipD},2800)
+}
+function closeMenuD(focus=false){
+ menuD.hidden=true;menuInfoD=null
+ if(focus&&D.open)board.focus({preventScroll:true})
+}
+function selectLayerD(uid){
+ focusD=uid;markDesk()
+ board.focus({preventScroll:true})
+}
+function pasteLayerD(source,point){
+ if(!source)return
+ let p=page(),c=structuredClone(source)
+ if(c.image&&!Object.hasOwn(proj.assets,c.image)){feedbackD('해당 사진을 다시 등록해 주세요.');return}
+ historyD();c.uid=rnd();c.locked=false
+ c.w=Math.min(c.w,p.w);c.h=Math.min(c.h,p.h)
+ c.x=c.x0=clampD(point?point[0]:c.x+24,0,p.w-c.w)
+ c.y=c.y0=clampD(point?point[1]:c.y+24,0,p.h-c.h)
+ let idx=isSky(c)?-1:p.layers.findIndex(isSky)
+ p.layers.splice(idx<0?p.layers.length:idx,0,c);focusD=c.uid;refresh()
+ if(!point){mat.scrollTop=Math.max(0,c.y*scale-60);mat.scrollLeft=Math.max(0,c.x*scale-60)}
+ feedbackD('배치 완료 · X '+c.x+'   Y '+c.y)
+}
+function actionD(cmd,point){
+ const b=selectedD(),p=page()
+ closeMenuD(true)
+ if(cmd==='undo'||cmd==='redo'){by(cmd+'D').click();return}
+ if(cmd==='paste'){pasteLayerD(copiedD,point);return}
+ if(cmd==='text'){place(-2,false,point?[point[0]+Math.min(470,p.w)/2,point[1]+50]:null);return}
+ if(cmd==='photo'){by('imgAdd').click();return}
+ if(cmd==='preview'){by('tryD').click();return}
+ if(!b)return
+ if(cmd==='copy'||cmd==='cut'){
+ copiedD=structuredClone(b)
+ if(cmd==='copy'){feedbackD('요소를 복사했습니다. 다른 페이지에도 붙여넣을 수 있습니다.');return}
+ }
+ if(cmd==='dup'){pasteLayerD(b);return}
+ if(cmd==='props'){
+ let a=by('editD').querySelector('textarea,input:not(:disabled),button')
+ a?.focus();return
+ }
+ if(cmd==='lock'){historyD();b.locked=!b.locked;refresh();feedbackD(b.locked?'위치와 크기를 잠갔습니다.':'잠금을 해제했습니다.');return}
+ if(b.locked){feedbackD('먼저 우클릭 메뉴에서 잠금을 해제하세요.');return}
+ if(cmd==='delete'||cmd==='cut'){by('removeD').click();feedbackD(cmd==='delete'?'요소 삭제 · 실행 취소로 복원 가능':'잘라내기 완료 · 원하는 위치에 붙여넣으세요.');return}
+ if(cmd==='front'||cmd==='rear'){by(cmd+'D').click();return}
+ historyD()
+ if(cmd==='horizontal'||cmd==='middle')b.x=Math.round((p.w-b.w)/2)
+ if(cmd==='vertical'||cmd==='middle')b.y=Math.round((p.h-b.h)/2)
+ if(cmd==='origin'){b.x=clampD(b.x0,0,p.w-b.w);b.y=clampD(b.y0,0,p.h-b.h)}
+ if(cmd==='higher'||cmd==='lower'){
+ let n=p.layers.indexOf(b),to=clampD(n+(cmd==='higher'?1:-1),0,p.layers.length-1)
+ p.layers.splice(n,1);p.layers.splice(to,0,b)
+ }
+ refresh()
+}
+function showMenuD(x,y,b,point,tabIndex=-1){
+ if(viewD||!D.open)return
+ closeMenuD()
+ if(tabIndex<0)selectLayerD(b?.uid||'')
+ menuD.replaceChildren()
+ const title=document.createElement('strong'),sub=document.createElement('small')
+ menuD.append(title,sub)
+ const p=page(),pages=proj.pages
+ menuInfoD={b,point,tabIndex}
+ function entry(name,fn,key='',disabled=false,danger=false){
+ let a=document.createElement('button');a.type='button';a.setAttribute('role','menuitem');a.textContent=name;a.disabled=disabled
+ if(key){let k=document.createElement('span');k.textContent=key;k.setAttribute('aria-hidden','true');a.append(k)}
+ if(danger)a.className='dangerD'
+ a.onclick=()=>{if(typeof fn==='string')actionD(fn,point);else{closeMenuD(true);fn()}}
+ menuD.append(a)
+ }
+ function line(){menuD.append(document.createElement('hr'))}
+ if(tabIndex>=0){
+ let target=pages[tabIndex];title.textContent=target.name;sub.textContent=target.w+' × '+target.h+' px · 요소 '+target.layers.length+'개'
+ entry('페이지 이름 변경',()=>{pn=tabIndex;focusD='';refresh(false);by('pageName').focus();by('pageName').select()})
+ entry('페이지 복제',()=>{
+ historyD();let copy=structuredClone(target);copy.name=target.name+' 복사본';copy.layers.forEach(a=>a.uid=rnd())
+ pn=tabIndex+1;pages.splice(pn,0,copy);focusD='';refresh()
+ },'',pages.length>=100)
+ function reorder(to){historyD();pages.splice(tabIndex,1);pages.splice(to,0,target);pn=to;focusD='';refresh()}
+ entry('왼쪽으로 이동',()=>reorder(tabIndex-1),'',tabIndex===0)
+ entry('오른쪽으로 이동',()=>reorder(tabIndex+1),'',tabIndex===pages.length-1)
+ }else if(b){
+ title.textContent=layerName(b);sub.textContent='X '+b.x+'　Y '+b.y+'　·　'+b.w+' × '+b.h+' px'
+ entry('속성 편집','props');entry(b.locked?'위치 잠금 해제':'위치 잠금','lock')
+ line();entry('복사','copy','Ctrl C');entry('잘라내기','cut','Ctrl X',b.locked);entry('복제','dup','Ctrl D')
+ entry(point?'여기에 붙여넣기':'붙여넣기','paste','Ctrl V',!copiedD)
+ if(!b.locked){
+ line();entry('가로 가운데 정렬','horizontal');entry('세로 가운데 정렬','vertical');entry('정중앙에 배치','middle');entry('처음 위치로','origin')
+ line();let n=p.layers.indexOf(b)
+ entry('한 단계 앞으로','higher','',n===p.layers.length-1);entry('한 단계 뒤로','lower','',n===0)
+ entry('맨 앞으로','front','',n===p.layers.length-1);entry('맨 뒤로','rear','',n===0)
+ line();entry('요소 삭제','delete','Delete',false,true)
+ }
+ }else{
+ title.textContent=p.name;sub.textContent=point?'X '+point[0]+'　Y '+point[1]+' px':'페이지 편집'
+ entry(point?'여기에 텍스트 추가':'텍스트 추가','text')
+ entry(point?'여기에 붙여넣기':'붙여넣기','paste','Ctrl V',!copiedD)
+ entry('사진 등록','photo');line()
+ entry('실행 취소','undo','Ctrl Z',!undos.length);entry('다시 실행','redo','Ctrl Shift Z',!redos.length)
+ entry('샘플 보기','preview')
+ }
+ menuD.hidden=false;menuD.scrollTop=0
+ menuD.style.left=clampD(x,8,innerWidth-menuD.offsetWidth-8)+'px'
+ menuD.style.top=clampD(y,8,innerHeight-menuD.offsetHeight-8)+'px'
+ menuD.querySelector('button:not(:disabled)')?.focus({preventScroll:true})
+}
+function locateD(target,x,y){
+ let el=target.closest('.pieceD'),li=target.closest('#layersD button'),pg=target.closest('#tabsD button')
+ if(pg)return [null,null,[...by('tabsD').children].indexOf(pg)]
+ if(li)return [page().layers.find(b=>b.uid===li.dataset.layer),null]
+ if(!mat.contains(target))return null
+ let r=board.getBoundingClientRect(),p=page()
+ return [p.layers.find(a=>a.uid===el?.dataset.uid),[clampD((x-r.left)/scale,0,p.w),clampD((y-r.top)/scale,0,p.h)]]
+}
+function dropHoldD(){clearTimeout(touchTimerD);holdD=null}
+D.addEventListener('contextmenu',e=>{
+ if(viewD||e.shiftKey||e.target.closest('input,textarea,select,[contenteditable=true]'))return
+ if(menuD.contains(e.target)){e.preventDefault();return}
+ let hit=locateD(e.target,e.clientX,e.clientY);if(!hit)return
+ e.preventDefault();dropHoldD();showMenuD(e.clientX,e.clientY,...hit)
+})
+D.addEventListener('pointerdown',e=>{
+ if(!menuD.hidden&&!menuD.contains(e.target))closeMenuD()
+ dropHoldD()
+ if(viewD||e.button!==0||menuD.contains(e.target))return
+ let hit=locateD(e.target,e.clientX,e.clientY)
+ if(!hit)return
+ if(!hit[0]&&hit[1])selectLayerD('')
+ if(e.pointerType!=='touch'||e.target.closest('.gripD'))return
+ holdD={x:e.clientX,y:e.clientY}
+ touchTimerD=setTimeout(()=>{
+ if(!holdD)return
+ let node=e.target.closest('.pieceD');if(node)node.onpointermove=null
+ showMenuD(holdD.x,holdD.y,...hit);dropHoldD()
+ },550)
+},true)
+D.addEventListener('pointermove',e=>{if(holdD&&Math.hypot(e.clientX-holdD.x,e.clientY-holdD.y)>5)dropHoldD()},true)
+for(let name of ['pointerup','pointercancel'])D.addEventListener(name,dropHoldD,true)
+D.addEventListener('click',e=>{if(!menuD.hidden&&!menuD.contains(e.target)){e.preventDefault();e.stopPropagation()}},true)
+D.addEventListener('cancel',e=>{if(!menuD.hidden){e.preventDefault();closeMenuD(true)}})
+D.addEventListener('close',()=>{closeMenuD();dropHoldD()})
+window.addEventListener('resize',()=>closeMenuD())
+mat.addEventListener('scroll',()=>{if(!menuD.hidden)closeMenuD()})
+launchD.onclick=()=>{let r=launchD.getBoundingClientRect();showMenuD(r.left,r.bottom+4,selectedD(),null)}
+D.addEventListener('keydown',e=>{
+ if(viewD||e.isComposing||e.target.matches('input,textarea,select,[contenteditable=true]'))return
+ let k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey
+ if(!menuD.hidden){
+ if(k==='escape'||k==='tab'){e.preventDefault();e.stopImmediatePropagation();closeMenuD(true);return}
+ if(['arrowdown','arrowup','home','end'].includes(k)){
+ let all=[...menuD.querySelectorAll('button:not(:disabled)')],j=all.indexOf(document.activeElement)
+ e.preventDefault();e.stopImmediatePropagation()
+ all[k==='home'?0:k==='end'?all.length-1:(j+(k==='arrowup'?-1:1)+all.length)%all.length].focus();return
+ }
+ if(!mod){e.stopImmediatePropagation();return}
+ }
+ if(k==='contextmenu'||(k==='f10'&&e.shiftKey)){e.preventDefault();launchD.click();return}
+ if(k==='escape'&&selectedD()){e.preventDefault();selectLayerD('');return}
+ const cmd=mod?({c:'copy',v:'paste',d:'dup',x:'cut',z:e.shiftKey?'redo':'undo',y:'redo'})[k]:k==='delete'?'delete':null
+ if(!cmd||e.altKey||(!selectedD()&&!['paste','undo','redo'].includes(cmd))||(cmd==='paste'&&!copiedD))return
+ e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)actionD(cmd,null)
+},true)
+let globalPointer=null
+function stopPointer(){
+ if(!globalPointer)return
+ globalPointer.remove();globalPointer=null;by('exitPointer').hidden=true
+}
+function testPointer(x){
+ stopPointer()
+ globalPointer=document.createElement('div')
+ globalPointer.style='position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden'
+ document.body.append(globalPointer)
+ cursorScene(globalPointer,x.id-mouseStart,{size:100,speed:1,color:'#8751ff'})
+ by('exitPointer').hidden=false;by('exitPointer').textContent=x.ko+' · 체험 종료 ×'
+}
+by('exitPointer').onclick=stopPointer
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&globalPointer&&!document.querySelector('dialog[open]'))stopPointer()})
+document.addEventListener('close',runPointers,true)
 
 pause.onclick=()=>{paused=!paused;motion()};render();motion()
 </script></html>

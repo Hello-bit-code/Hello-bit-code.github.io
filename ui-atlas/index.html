@@ -201,14 +201,32 @@ body:has(#desk[open]){overflow:hidden}
 #mouseNote{display:block;color:#615a80;line-height:1.6;margin-bottom:14px}
 #mouseDock input[type=range]{width:48%;accent-color:#5942dc}
 #mouseDock input[type=color]{width:38px;height:30px;border:none}
-body.mouseOverride :is(*):not(input,textarea,select,[contenteditable=true],#desk,#desk *,#mouseDock,#mouseDock *){cursor:var(--atlas-mouse)!important}
+body.mouseOverride :is(*):not(input,textarea,select,[contenteditable=true],#desk,#desk *,#guide,#guide *,#mouseDock,#mouseDock *){cursor:var(--atlas-mouse)!important}
 body.mouseOverride{cursor:var(--atlas-mouse)}
+#guideOpen{color:#5036c8;background:#efeaff;border-color:transparent;white-space:nowrap}
+#guide{width:min(94vw,770px);padding:0;max-height:89dvh;overflow:auto;overscroll-behavior:contain}
+#guide .gTop{background:white;position:sticky;top:0;padding:20px 24px 0;border-bottom:1px solid #eceaf6}
+#guide .gTop div{display:flex;align-items:center;justify-content:space-between}
+#guide h2{margin:0;font-size:22px}
+#guideTabs{display:flex;gap:5px;flex-wrap:wrap;padding:14px 0}
+#guideTabs button{font-size:13px;padding:8px 11px;border:none;background:#f3f3fa;color:#504e65}
+#guideTabs [aria-selected=true],#guideGo{background:#5744df;color:#fff}
+#guideBody{padding:22px 25px 26px;word-break:keep-all;text-align:left}
+#guideBody h3{font-size:21px;margin:0 0 18px;letter-spacing:-.6px}
+#guideBody ol{padding:0;margin:0 0 18px;list-style:none;counter-reset:guide}
+#guideBody li{display:grid;grid-template-columns:32px 1fr;column-gap:12px;line-height:1.6;margin-bottom:15px}
+#guideBody li:before{counter-increment:guide;content:counter(guide);grid-row:1/3;border-radius:10px;color:#563dd8;font-weight:700;background:#f0edff;text-align:center;line-height:32px;height:32px}
+#guideBody p{font-size:14px;line-height:1.7;color:#54576c;margin:3px 0}
+#guideBody button{margin-left:44px}
+@media(max-width:1050px){header{flex-wrap:wrap;height:auto;padding:9px 0}header label.search{min-width:100%;order:8}}
+@media(max-width:580px){#guide .gTop,#guideBody{padding:15px}#guide .gTop{padding-bottom:0}#guideTabs button{padding:7px 9px;font-size:12px}#guideBody h3{font-size:18px}#openDesk{order:9;width:100%}aside{top:155px}}
+body.mouseOverride :is(#desk,#mouseDock,#guide){cursor:auto}
 </style>
-<header><svg viewBox="0 0 32 32" fill="#6551f5"><path d="M0 16Q16 16 16 0Q16 16 32 16Q16 16 16 32Q16 16 0 16"/><circle cx="26" cy="6" r="4"/></svg><button id=home>UI Atlas</button><label class=search><svg width=21 height=21 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="이름이나 동작 검색 · 버튼, 흔들림, blur" aria-label="효과 검색"><kbd>/</kbd></label><button id=pause>Ⅱ 정지</button><button id=fav>저장함 0</button><button id=basket>내 구성 0</button><button id=openDesk>직접 골라 편집해보기</button></header>
+<header><svg viewBox="0 0 32 32" fill="#6551f5"><path d="M0 16Q16 16 16 0Q16 16 32 16Q16 16 16 32Q16 16 0 16"/><circle cx="26" cy="6" r="4"/></svg><button id=home>UI Atlas</button><label class=search><svg width=21 height=21 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="이름이나 동작 검색 · 버튼, 흔들림, blur" aria-label="효과 검색"><kbd>/</kbd></label><button id="guideOpen" aria-haspopup="dialog">사이트 사용법</button><button id=pause>Ⅱ 정지</button><button id=fav>저장함 0</button><button id=basket>내 구성 0</button><button id=openDesk>직접 골라 편집해보기</button></header>
 <div id=progress></div>
 <section id=hero><em id=total></em><h1>UI 효과 도감</h1><p>카드에서 직접 체험하고 이름을 눌러 크게 살펴보세요.</p><button id=layoutEntry>레이아웃 80종 골라서 만들기 →</button><button id=fastDesk>직접 골라 편집해보기</button><button id="mouseOpen" aria-controls="mouseDock" aria-expanded="false">↖ 마우스 바꿔써보기</button><button id=lookD>사이트 주소로 살펴보기</button><div id=quick></div><div id=heroArt aria-hidden=true><i style="--angle:0deg"></i><i style="--angle:60deg"></i><i style="--angle:120deg"></i><b>✦</b></div></section>
 <div class=shell><aside><h3>카테고리</h3><nav aria-label="카테고리"></nav></aside>
-<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 3.2　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a></footer>
+<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 3.3　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a></footer>
 <dialog aria-labelledby=title><div id=meta></div><div class=row><h2 id=title></h2><button id=closeBtn>닫기 ×</button></div><div id=zoom></div><p id=desc></p><div id=related></div><div class=row><button id=launch hidden>레이아웃 편집</button><button id=restart>↻ 다시 보기</button><button id=store></button><button id=copy>이름 복사</button><button id=prev aria-label=이전>←</button><button id=next aria-label=다음>→</button></div><div id=message role=status></div></dialog><dialog id=studio aria-label="레이아웃 편집">
 <div class=row><h2>레이아웃 편집</h2><button id=done>닫기 ×</button></div>
 <div class=work>
@@ -244,15 +262,15 @@ body.mouseOverride{cursor:var(--atlas-mouse)}
 <div><strong>마우스 바꿔써보기</strong><button id="mouseClose" aria-label="마우스 설정 닫기">×</button></div>
 <label>커서 모양<select id="mouseShape"><option value="auto">사이트 기본</option><option value="default">화살표</option><option value="pointer">손가락</option><option value="crosshair">십자선</option><option value="grab">손바닥</option><option value="move">이동</option><option value="zoom-in">돋보기</option><option value="help">물음표</option></select></label>
 <div><button id="mousePrev" aria-label="이전 마우스 효과">←</button><select id="mouseFX" aria-label="마우스 효과"><option value="-1">효과 없음</option></select><button id="mouseNext" aria-label="다음 마우스 효과">→</button></div>
-<label>크기 <input type="range" id="mouseSize" min="50" max="200" step="10" value="100"><output id="mouseValue">100%</output></label>
-<label>강조색<input type="color" id="mouseColor" value="#8751ff"></label>
+<label>효과 크기 <input type="range" id="mouseSize" min="50" max="200" step="10" value="100"><output id="mouseValue">100%</output></label>
+<label>효과 강조색<input type="color" id="mouseColor" value="#8751ff"></label>
 <span id="mouseNote" role="status"></span>
 <div><button id="mouseDefault">기본으로</button><button id="mouseSave">이 브라우저에 저장</button></div></div>
 <button id="exitPointer"  hidden>체험 종료 ×</button><dialog id="desk" aria-label="직접 골라 편집해보기">
 <div id="contextD" role="menu" aria-label="편집 작업" hidden></div><div class="dbar">
 <button id="leaveDesk">← 도감</button><b>직접 골라 편집해보기</b><small id="dsave" role="status"></small>
 <button id="undoD" aria-label="실행 취소">↶</button><button id="redoD" aria-label="다시 실행">↷</button>
-<button id="menuD" aria-label="편집 메뉴" aria-haspopup="menu">⋯ 메뉴</button><button id="tryD">▷ 샘플 보기</button><button id="giveD">내보내기 ↗</button>
+<button id="guideDesk" aria-label="편집기 사용법">?</button><button id="menuD" aria-label="편집 메뉴" aria-haspopup="menu">⋯ 메뉴</button><button id="tryD">▷ 샘플 보기</button><button id="giveD">내보내기 ↗</button>
 </div>
 <div class="dgrid">
 <div class="dleft">
@@ -304,7 +322,7 @@ body.mouseOverride{cursor:var(--atlas-mouse)}
 <textarea id="codeD" placeholder="HTML 또는 CSS 붙여넣기" aria-label="참고 코드"></textarea>
 <p id="findD" role=status></p><div id="matchesD"></div>
 <div class=drow><button id="applyURL" class=primary>선택한 효과 추가 후 편집</button></div>
-<p>검출한 속성과 비슷한 도감 예시를 추천합니다. 외부 페이지의 내부 코드는 수정하지 않으며, 편집기의 페이지 위에 다른 효과를 배치합니다.</p></dialog>
+<p>검출한 속성과 비슷한 도감 예시를 추천합니다. 외부 페이지의 내부 코드는 수정하지 않으며, 편집기의 페이지 위에 다른 효과를 배치합니다.</p></dialog><dialog id="guide" aria-labelledby="guideName"><div class="gTop"><div><h2 id="guideName">사이트 사용법</h2><button id="guideClose">닫기 ×</button></div><div role="tablist" id="guideTabs" aria-label="사용법 주제"></div></div><div id="guideBody" role="tabpanel" tabindex="0"><h3 id="guideTitle"></h3><ol id="guideSteps"></ol><button id="guideGo"></button></div></dialog>
 <script>
 const atlasSource=document.currentScript.textContent,demoStyle=document.querySelector("style").textContent;
 
@@ -1705,6 +1723,23 @@ D.addEventListener('keydown',e=>{
 },true)
 let globalPointer=null
 const mousePanel=by('mouseDock'),mouseList=by('mouseFX'),mouseLaunch=by('mouseOpen'),mouseFields=['mouseFX','mouseShape','mouseSize','mouseColor'].map(byId=>by(byId))
+const shapeMap=new Map(),shapePicker=by('mouseShape')
+function addShape(label,x,y,art){
+ const id='atlas'+shapeMap.size
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" stroke-linejoin="round" stroke-linecap="round">'+art+'</svg>'
+ shapeMap.set(id,'url("data:image/svg+xml,'+encodeURIComponent(svg)+'") '+x+' '+y+', auto')
+ shapePicker.append(new Option(label,id))
+}
+for(const [name,col] of [['라벤더','#7951fb'],['코랄','#ff456c'],['민트','#00c79c'],['하늘색','#2a95fb'],['레몬','#ffdb39'],['검정','#172138'],['흰색','#ffffff']]){
+ const path='M2 2L26 16 16 18 12 28Z'
+ addShape(name+' 화살표',2,2,'<path d="'+path+'" fill="'+col+'" stroke="#211a47" stroke-width="3"/><path d="'+path+'" fill="'+col+'" stroke="white" stroke-width="1.2"/>')
+}
+addShape('핑크 하트',16,16,'<path d="M16 28C-12 12 8 -3 16 9 24 -3 44 12 16 28Z" fill="#ff5087" stroke="#56163b" stroke-width="2"/><path d="M7 12Q8 9 11 9" stroke="white" stroke-width="2" fill="none"/>')
+addShape('별',16,16,'<path d="M16 2 20 11 30 12 22 19 25 29 16 24 7 29 10 19 2 12 12 11Z" fill="#ffda31" stroke="#482a38" stroke-width="2"/>')
+addShape('반짝임',16,16,'<path d="M16 2Q17 15 30 16Q17 17 16 30Q15 17 2 16Q15 15 16 2" fill="#7bf9ff" stroke="#282269" stroke-width="2"/>')
+addShape('도넛',16,16,'<circle cx="16" cy="16" r="11" fill="none" stroke="#412383" stroke-width="6"/><circle cx="16" cy="16" r="11" fill="none" stroke="#ff89d5" stroke-width="4"/>')
+addShape('정밀 조준',16,16,'<circle cx="16" cy="16" r="10" stroke="#422580" stroke-width="2" fill="none"/><path d="M16 1V10M16 22V31M1 16H10M22 16H31M15 16H17" stroke="#ff345c" stroke-width="2"/>')
+
 const mouseDefaults=['-1','auto','100','#8751ff']
 pointerGroups.forEach(([name],j)=>{
  const g=document.createElement('optgroup');g.label=name
@@ -1715,7 +1750,7 @@ function paintMouse(){
  globalPointer?.remove();globalPointer=null
  const [fx,shape,size,color]=mouseFields.map(f=>f.value),n=Number(fx)
  document.body.classList.toggle('mouseOverride',shape!=='auto')
- document.body.style.setProperty('--atlas-mouse',shape)
+ document.body.style.setProperty('--atlas-mouse',shapeMap.get(shape)||shape)
  by('mouseValue').textContent=size+'%'
  by('mouseNote').textContent=(n>=36&&n<48?'빈 곳을 클릭해 보세요. ':'마우스를 움직여 보세요. ')+'도감에만 적용되며 편집 샘플은 그대로 유지됩니다.'
  by('exitPointer').hidden=!mousePanel.hidden||n<0&&shape==='auto'
@@ -1764,6 +1799,68 @@ try{
  if(Array.isArray(preference)&&preference.length===4&&preference.every(v=>typeof v==='string'))setMouse(preference)
 }catch{}
 document.addEventListener('close',runPointers,true)
+
+const helpAtlas=[
+ ['시작하기','첫 샘플 만들기','레이아웃 고르기','layoutEntry',[
+ ['레이아웃을 담으세요','레이아웃에서 히어로 같은 구성을 골라 ＋ 담기를 누르세요.'],
+ ['효과를 추가하세요','검색창에 눈송이 또는 별가루를 입력하고 카드에서 ＋ 효과 추가를 누르세요.'],
+ ['샘플을 확인하세요','직접 골라 편집해보기 → 담은 항목으로 샘플 만들기를 누르세요. 현재 페이지에 요소가 있으면 새 페이지에 만듭니다.'],
+ ['원하는 위치로 옮기세요','편집 계속을 누르고 요소를 드래그하세요. 샘플 보기에서 다시 확인할 수 있습니다.']]],
+ ['검색·담기','필요한 효과만 빠르게 찾기','검색창으로 이동','q',[
+ ['이름이나 동작으로 검색','검색창을 누르거나 / 키를 누르세요. 한글이나 영어로 따라오는, 회전, blur 등을 입력해 보세요.'],
+ ['카드에서 체험','카드 안에서 마우스를 움직이거나 클릭하세요. 이름을 누르면 크게 볼 수 있습니다. 신규 필터와 모두 펼치기를 함께 사용하면 새 항목을 비교하기 쉽습니다.'],
+ ['쇼핑하듯 담기','레이아웃은 ＋ 담기, 효과는 ＋ 효과 추가로 모읍니다. 직접 골라 편집해보기에서 둘 다 확인할 수 있습니다. 이미 배치한 요소는 장바구니에서 빼도 남습니다.']]],
+ ['마우스','기본 화살표와 따라오는 효과 바꾸기','마우스 바꿔써보기','mouseOpen',[
+ ['커서 모양 선택','라벤더 화살표나 핑크 하트를 선택하고 도감 위에서 움직여 보세요. 커서만 바꾸려면 효과 없음을 선택하세요.'],
+ ['효과 조합','← →로 효과를 넘겨 보세요. 무지개 꼬리는 이동할 때, 물결 클릭은 누를 때 나타납니다. 크기와 강조색은 효과에 적용되며 일부 효과는 고유 색상을 씁니다.'],
+ ['저장하거나 되돌리기','이 브라우저에 저장을 누르면 다시 방문해도 설정이 유지됩니다. 기본으로를 누르면 저장값도 지워집니다.'],
+ ['샘플에 따로 추가','도감의 마우스 설정은 샘플에 포함되지 않습니다. 샘플에 넣을 효과는 카드에서 ＋ 효과 추가를 누르고 편집기에서 체크하세요.']]],
+ ['편집·우클릭','페이지에 요소를 배치하는 방법','편집기 열기','openDesk',[
+ ['배치와 크기 조절','왼쪽 목록에서 체크하거나 원하는 위치로 끌어 놓으세요. ＋는 같은 항목을 하나 더 만듭니다. 모서리를 끌어 크기를 바꾸세요.'],
+ ['브라우저 메뉴와 편집 메뉴','일반 우클릭은 브라우저 메뉴를 엽니다. 편집은 요소 선택 후 ⋯ 메뉴를 누르세요. Alt + 왼쪽 클릭 또는 길게 누르기로도 해당 위치의 편집 메뉴를 열 수 있습니다.'],
+ ['정밀 이동과 복제','방향키는 1px, Shift + 방향키는 10px 이동합니다. Ctrl + C, V, D는 각각 복사, 붙여넣기, 복제입니다. Ctrl + Z로 실행을 취소하세요.'],
+ ['순서와 잠금','⋯ 메뉴에서 앞뒤 순서와 위치 잠금을 바꾸세요. 효과를 선택하면 속성에서 담은 다른 효과로 교체할 수 있습니다.']]],
+ ['페이지·사진','페이지 수와 사진 설정','편집기 열기','openDesk',[
+ ['페이지 추가','페이지 수를 1~100 사이로 입력하고 적용을 누르세요. 한 장씩 추가할 때는 ＋ 페이지를 누르세요. 페이지 수를 줄이기 전에는 편집본을 저장하세요.'],
+ ['크기와 순서','페이지 탭을 선택하고 PC 1200 또는 모바일 390을 누르세요. ⋯ 메뉴 → 현재 페이지 메뉴에서 복제하거나 순서를 바꿀 수 있습니다.'],
+ ['사진과 글자','사진 등록으로 이미지를 선택하고 내 이미지에서 배치하세요. ＋ 텍스트로 글을 넣고 요소를 선택해 내용을 변경하세요.']]],
+ ['사이트 분석','공개 사이트에서 비슷한 효과 찾기','주소 입력하기','lookD',[
+ ['공개 주소 입력','공개 HTTPS 주소를 입력하고 효과 단서 찾기를 누르세요. 로그인 주소나 개인 링크는 입력하지 마세요.'],
+ ['추천 효과 선택','HTML과 같은 출처의 CSS에서 찾은 단서로 도감 항목을 추천합니다. 원하는 항목을 체크하고 선택한 효과 추가 후 편집을 누르세요.'],
+ ['분석이 제한되는 경우','외부 읽기를 차단하거나 스크립트로 효과를 만드는 사이트는 분석이 제한됩니다. 직접 HTML·CSS를 불러오거나 사진 등록으로 화면 캡처를 넣어 보세요. 원본 사이트는 변경되지 않습니다.']]],
+ ['저장·AI','작업을 다시 열거나 AI에 전달하기','편집기 열기','openDesk',[
+ ['다시 편집할 파일','편집기 → 내보내기 → 편집본 저장을 누르세요. 편집본 열기로 복원할 수 있습니다. 등록한 모든 사진이 포함되므로 공유 전 확인하세요.'],
+ ['AI에 전달할 내용','AI 요청문 복사 또는 요청문 TXT를 사용하세요. 좌표 JSON에는 왼쪽 위를 기준으로 한 X·Y, 크기와 이동값이 담깁니다. 이미지 원본은 따로 전달하세요.'],
+ ['실행할 샘플','샘플 HTML을 내려받아 브라우저로 여세요. 모든 페이지와 배치한 이미지가 포함됩니다.']]]
+]
+const guideBox=by('guide'),guideTabs=by('guideTabs')
+function guideTopic(i){
+ const [,title,action,id,rows]=helpAtlas[i]
+ Array.from(guideTabs.children).forEach((a,k)=>{a.setAttribute('aria-selected',String(i===k));a.tabIndex=i===k?0:-1})
+ by('guideBody').setAttribute('aria-labelledby','guideTopic'+i)
+ by('guideTitle').textContent=title
+ by('guideSteps').innerHTML=rows.map(([name,info])=>'<li><b>'+name+'</b><p>'+info+'</p></li>').join('')
+ by('guideGo').textContent=D.open?'편집 계속 →':action+' →'
+ by('guideGo').onclick=()=>{
+ guideBox.close()
+ if(D.open)return
+ if(id==='q'){q.focus();q.select()}else if(id==='mouseOpen')openMouse();else by(id).click()
+ }
+ guideBox.scrollTop=0
+}
+helpAtlas.forEach(([name],i)=>{
+ const b=document.createElement('button');b.id='guideTopic'+i;b.textContent=name;b.setAttribute('role','tab');b.setAttribute('aria-controls','guideBody')
+ b.onclick=()=>guideTopic(i)
+ b.onkeydown=e=>{let j=({ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:helpAtlas.length-1})[e.key];if(j==null)return;e.preventDefault();let a=guideTabs.children[(j+helpAtlas.length)%helpAtlas.length];a.click();a.focus()}
+ guideTabs.append(b)
+})
+function openGuide(i){guideTopic(i);guideBox.showModal();guideTabs.children[i].focus()}
+by('guideOpen').onclick=()=>openGuide(0)
+by('guideDesk').onclick=()=>openGuide(3)
+by('guideClose').onclick=()=>guideBox.close()
+guideBox.addEventListener('close',()=>{if(location.hash==='#guide')history.replaceState(null,'',location.pathname+location.search)})
+window.addEventListener('hashchange',()=>{if(location.hash==='#guide'&&!guideBox.open)openGuide(0)})
+if(location.hash==='#guide')openGuide(0)
 
 pause.onclick=()=>{paused=!paused;motion()};render();motion()
 </script></html>

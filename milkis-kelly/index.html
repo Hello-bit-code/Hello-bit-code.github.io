@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071a2c"><meta name="description" content="밀키스와 켈리의 비공식 믹스 콘셉트. 비율에 따른 예상 맛과 도수를 확인하세요.">
 <title>Blue &amp; Gold — Milkis × Kelly Mix</title>
-<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2.0"><script src="app.js?v=2.0" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -14,17 +14,21 @@
 <div class="hero-photo" aria-hidden="true"></div><div class="hero-overlay" aria-hidden="true"></div>
 <div class="hero-inner">
 <div class="hero-copy"><p class="eyebrow">MILKIS <span>×</span> KELLY</p><h1 id="hero-title"><span>BLUE</span><span class="gold">&amp; GOLD.</span></h1><p class="hero-korean">부드러움과 라거의 만남.</p><p class="hero-description">밀키스의 크리미한 풍미와 켈리의 맥아 향.<br>서로 다른 두 음료의 조합을 살펴봅니다.</p><a href="#mix" class="button primary">나만의 비율 계산하기 <span aria-hidden="true">↗</span></a><p class="notice">성인 대상 · 비공식 믹스 콘셉트</p></div>
-<div class="hero-label"><span>01</span> BLUE / GOLD<br>INTERACTIVE MIX STUDY</div>
+
 </div><a href="#story" class="scroll-link"><i aria-hidden="true"></i> SCROLL TO EXPLORE</a>
 </section>
 <section id="story" class="story">
-<div class="story-inner wrap"><div class="section-title reveal"><p class="eyebrow">THE BLEND</p><h2>두 가지 색.<br><em>하나의 조합.</em></h2><p>상반되는 맛과 색상이 한 잔에서 만났을 때,<br class="desktop"> 어떤 변화가 생길까요?</p></div><div class="blend-ingredients reveal"><article><div class="swatch blue"></div><div><p class="ingredient-name">MILKIS ORIGINAL</p><h3>부드러운 우유 풍미</h3><p>달콤하고 크리미한 풍미, 탄산의 산뜻함.</p></div></article><article><div class="swatch amber"></div><div><p class="ingredient-name">KELLY ALL MALT BEER</p><h3>골든 라거</h3><p>맥아 풍미와 탄산감. 기본 알코올 도수 4.5%.</p></div></article></div></div>
+<div class="wrap story-inner"><div class="section-title reveal"><p class="eyebrow">THE BLEND</p><h2>두 가지 색.<br><em>하나의 조합.</em></h2></div><p class="story-lead reveal">부드러운 우유 풍미와 골든 라거.<br class="desktop"> 상반되는 두 음료가 한 잔에서 만납니다.</p></div>
+<div class="wrap blend-bento">
 <div class="collision reveal"><img src="assets/collision.webp" alt="흰 음료와 황금빛 라거가 휘어져 섞이는 상상 연출 사진" width="1440" height="810" loading="lazy"><div class="collision-copy"><p>BLUE MEETS GOLD</p><span>CREAMY<br>MEETS MALT.</span></div></div>
+<article class="ingredient-card milkis-card reveal"><div class="swatch blue" aria-hidden="true"></div><div><p class="ingredient-name">MILKIS ORIGINAL</p><h3>부드러운 우유 풍미</h3><p>달콤하고 크리미한 풍미, 탄산의 산뜻함.</p></div><strong class="ingredient-value">0<small>%</small></strong><span class="ingredient-unit">알코올 도수</span></article>
+<article class="ingredient-card kelly-card reveal"><div class="swatch amber" aria-hidden="true"></div><div><p class="ingredient-name">KELLY ALL MALT BEER</p><h3>골든 라거</h3><p>맥아 풍미와 탄산감.</p></div><strong class="ingredient-value">4.5<small>%</small></strong><span class="ingredient-unit">알코올 도수</span></article>
+</div>
 </section>
 <section id="mix" class="mix">
 <div class="wrap mix-intro reveal"><p class="eyebrow">MIX LAB</p><h2>비율에 따라<br>달라지는 조합.</h2><p>켈리와 밀키스의 비율을 조절해 예상 맛과 알코올 도수를 비교하세요.</p></div>
 <div class="mix-panel wrap reveal">
-<div class="glass-stage" aria-label="혼합 비율의 개념 시각화"><div class="glass-circles" aria-hidden="true"></div><div class="glass"><div class="liquid"><div class="foam"></div><div class="liquid-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="glass-shadow"></div><div class="stage-label"><span>CONCEPT VISUALIZATION</span><span id="glassLabel">75% KELLY / 25% MILKIS</span></div></div>
+<div class="glass-stage" aria-label="혼합 비율의 개념 시각화"><div class="glass-circles" aria-hidden="true"></div><div class="ratio-ring" aria-hidden="true"></div><div class="glass"><div class="liquid"><div class="foam"></div><div class="liquid-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="glass-shadow"></div><div class="stage-label"><span>CONCEPT VISUALIZATION</span><span id="glassLabel">75% KELLY / 25% MILKIS</span></div></div>
 <div class="mix-control">
 <p class="eyebrow">BLEND RATIO</p><h3>켈리 : 밀키스</h3>
 <div class="ratio-presets" aria-label="혼합 비율 선택"><button type="button" class="preset active" data-ratio="75" aria-pressed="true">3 : 1</button><button type="button" class="preset" data-ratio="66.6666667" aria-pressed="false">2 : 1</button><button type="button" class="preset" data-ratio="50" aria-pressed="false">1 : 1</button></div>

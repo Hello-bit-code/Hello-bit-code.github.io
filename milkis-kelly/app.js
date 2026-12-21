@@ -11,6 +11,9 @@
   const glassLabel=document.querySelector('#glassLabel');
   const toggle=document.querySelector('.motion');
   const hero=document.querySelector('.hero');
+  const stage=document.querySelector('.glass-stage');
+  const glass=document.querySelector('.glass');
+  let lastRatio=null;
   const nav=[...document.querySelectorAll('header nav a')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const pointer=matchMedia('(pointer:fine) and (hover:hover)');
@@ -28,6 +31,8 @@
     milk.textContent=fmt(100-pct);
     glassLabel.textContent=fmt(pct)+' KELLY / '+fmt(100-pct)+' MILKIS';
     abv.innerHTML=round(4.5*ratio).toFixed(2)+'<span>%</span>';
+    if(lastRatio!==null && lastRatio!==pct && !manualOff && !reduced.matches){abv.classList.remove('changed');void abv.offsetWidth;abv.classList.add('changed');}
+    lastRatio=pct;
     slider.setAttribute('aria-valuetext','켈리 '+fmt(pct)+', 밀키스 '+fmt(100-pct));
     root.style.setProperty('--beer',pct+'%');
     root.style.setProperty('--mix-color',color([232,231,218],[203,140,54],ratio));
@@ -54,9 +59,13 @@
     nav.forEach(link=>{link.classList.toggle('current',link.hash===active);if(link.hash===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
   };
   const tick=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(onScroll)}};
+  const resetStage=()=>{stage.style.removeProperty('--spot-x');stage.style.removeProperty('--spot-y');glass.style.removeProperty('--tilt-x');glass.style.removeProperty('--tilt-y');};
+  stage.addEventListener('pointermove',e=>{if(manualOff||reduced.matches||!pointer.matches)return;const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;stage.style.setProperty('--spot-x',x*100+'%');stage.style.setProperty('--spot-y',y*100+'%');glass.style.setProperty('--tilt-y',(x-.5)*13+'deg');glass.style.setProperty('--tilt-x',(.5-y)*10+'deg');},{passive:true});
+  stage.addEventListener('pointerleave',resetStage);
   const configure=()=>{
     if(observer)observer.disconnect();
     const off=manualOff||reduced.matches;
+    if(off){resetStage();hero.style.setProperty('--photo-x','0px');hero.style.setProperty('--photo-y','0px');}
     root.classList.toggle('motion-off',off);
     root.classList.toggle('js',!off&&'IntersectionObserver'in window);
     toggle.textContent=off?'모션 켜기':'모션 끄기';

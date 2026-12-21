@@ -5,3 +5,7 @@
 - 이미지 AI 생성, 색상·잔 표현은 개념 시각화입니다. 성인 대상 및 책임 음주 안내 포함.
 - 정보 출처: https://www.yna.co.kr/amp/view/AKR20230330041200003 , https://mall.lottechilsung.co.kr/product-detail?productNo=138220704
 - 디자인 참고: https://www.cssdesignawards.com/sites/slight-twist/47899/ , https://www.cssdesignawards.com/sites/mun-rooftop-cocktail-bar/47854/ , https://www.cssdesignawards.com/sites/la-revoltosa/50143/
+
+## v2.0 — UI Atlas refinement (2026-12-21)
+- Reference: https://hello-bit-code.github.io/ui-atlas/ — Bento grid, Mask reveal, Parallax, Spotlight, Tilt, Shimmer, Gradient border, Radial progress.
+- Existing imagery, ratio calculations, nutrition/allergy notes, responsible alcohol copy, and motion controls preserved. No extra dependency.

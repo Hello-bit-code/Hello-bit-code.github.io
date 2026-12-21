@@ -253,7 +253,7 @@ body:has(#desk[open]){overflow:hidden}
 </div>
 <div id="tabsD"></div>
 <div id="matD"><div id="paperD"><div id="boardD" tabindex="-1"></div></div></div>
-<div id="footD">끌어서 이동 · 오른쪽 아래 점으로 크기 조절 · 방향키로 1px 이동</div>
+<div id="footD">우클릭 또는 길게 누르기 · 방향키로 이동</div>
 </div>
 <div class="dright">
 <div class="drow"><b>페이지 설정</b><input type="color" id="paperColor" aria-label="페이지 배경색"></div>
@@ -809,6 +809,7 @@ const pointerObserver=new IntersectionObserver(entries=>{
  for(let a of entries){let fx=livePointers.get(a.target);if(fx)fx.visible=a.isIntersecting}
  runPointers()
 })
+window.addEventListener('blur',()=>{ptrActive=false;ptrEvent=null;runPointers()})
 function prunePointers(){
  for(let [can] of livePointers)if(!can.isConnected){pointerObserver.unobserve(can);livePointers.delete(can)}
 }
@@ -1244,17 +1245,21 @@ function refresh(save=true){
  for(let b of p.layers)drawNode(b)
  basketD();markDesk();if(save)saveDesk()
 }
+function textContrastD(bg){
+ let [red,green,blue]=bg.slice(1).match(/../g).map(h=>parseInt(h,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4)
+ return red*.2126+green*.7152+blue*.0722<.18?'#ffffff':'#161827'
+}
 function put(id,pic,point){
  let p=page(),x=pic?null:items[id],layout=x?.c===2,sky=overlayItem(x),full=sky||id===-3
  let w=Math.min(p.w,full||layout?p.w:pic?Math.round(p.w*.6):id===-2?470:320)
  let h=full?p.h:layout?520:pic?Math.round(w*proj.assets[id].h/proj.assets[id].w):id===-2?100:220
  let bottom=Math.max(0,...p.layers.filter(b=>!isSky(b)&&b.id!==-3).map(b=>b.y+b.h))
  let y=full?0:bottom+(bottom?12:0)
- let b={uid:rnd(),id:pic?-1:id,image:pic?id:'',x:0,y,w,h,angle:0,opacity:100,dx:0,dy:0,duration:1600,speed:1,fx:null,density:72,wind:0,size:100,strength:75,clear:false,fit:'cover',text:id===-2?'텍스트를 입력하세요':'',font:42,color:id===-2?'#222339':by('accent').value}
+ let b={uid:rnd(),id:pic?-1:id,image:pic?id:'',x:0,y,w,h,angle:0,opacity:100,dx:0,dy:0,duration:1600,speed:1,fx:null,density:72,wind:0,size:100,strength:75,clear:false,fit:'cover',text:id===-2?'텍스트를 입력하세요':'',font:42,color:id===-2?textContrastD(p.bg):by('accent').value}
  if(layout){b.block=structuredClone(blocks.find(a=>a.i===x.layout)||blankBlock(x.layout));let temp=drawNode(b);b.h=Math.max(80,temp.shadowRoot.querySelector('.block').offsetHeight+2);temp.remove()}
  if(id===-3)b.url=siteAddress
  if(isPointer(x))b.color='#9064ff'
- if(sky&&!p.layers.length&&p.bg==='#ffffff')p.bg='#19243f'
+ if(x?.c===18&&!p.layers.length&&p.bg==='#ffffff')p.bg='#19243f'
  b.x=Math.round((p.w-w)/2)
  if(point&&!full){b.x=clampD(point[0]-w/2,0,p.w-w);b.y=Math.max(0,Math.round(point[1]-h/2))}
  b.h=Math.min(50000,b.h);b.y=Math.min(50000-b.h,b.y)
@@ -1274,8 +1279,8 @@ function grab(e,b,node){
  node.onpointermove=v=>{
  if(!menuD.hidden)return
  let dx=(v.clientX-e.clientX)/scale,dy=(v.clientY-e.clientY)/scale
- if(!moved&&Math.hypot(dx,dy)<2)return
- if(!moved){historyD();moved=true}
+ if(!moved&&Math.hypot(dx,dy)*scale<(e.pointerType==='touch'?5:1))return
+ if(!moved){dropHoldD();historyD();moved=true}
  let n=by('snapD').checked?8:1,snap=v=>Math.round(v/n)*n
  if(resize){b.w=clampD(snap(start.w+dx),32,page().w-b.x);b.h=clampD(snap(start.h+dy),32,page().h-b.y)}
  else{b.x=clampD(snap(start.x+dx),0,page().w-b.w);b.y=clampD(snap(start.y+dy),0,page().h-b.h)}
@@ -1312,7 +1317,7 @@ by('autoD').onclick=()=>{
  for(let id of bagLayouts())put(id,false)
  for(let id of Object.keys(proj.assets))put(id,true)
  for(let id of fxBag)put(id,false)
- if(!bagLayouts().length&&fxBag.some(id=>overlayItem(items[id])))page().bg='#18233f'
+ if(!bagLayouts().length&&fxBag.some(id=>items[id].c===18))page().bg='#18233f'
  focusD='';viewD=true;refresh();mat.scrollTop=0
 }
 by('tryD').onclick=()=>{viewD=!viewD;refresh(false)}

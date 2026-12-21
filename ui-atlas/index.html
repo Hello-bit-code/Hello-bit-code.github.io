@@ -350,12 +350,59 @@ header>button{white-space:nowrap;flex-shrink:0}
 #samples36 .sr36 h2{font-size:20px}
 #sampleHint36{color:#52449f;font-size:13px;font-weight:600}
 #desk .dright button,#issueD button{word-break:keep-all}
+.shell{grid-template-columns:240px minmax(0,1fr);gap:24px}
+.shell>aside{display:flex;flex-direction:column;padding:0 8px 8px 0;overflow:hidden}
+#sampleNav37{width:100%;background:#efebff;color:#432eb6;border:1px solid #e2dcff;text-align:left;padding:13px 12px;border-radius:12px;font-weight:800;white-space:nowrap;display:flex;align-items:center;justify-content:space-between;margin:0 0 15px}
+#sampleNav37 small{font-size:12px;margin:0;color:#705bc1}
+#sampleNav37:hover{background:#ded6ff}
+#treeHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 7px}
+#treeHead h3{margin:0}#treeToggle{display:none}
+#treePath{display:none}
+#tree37{display:flex;flex-direction:column;align-items:stretch;gap:5px;overflow-y:auto;margin:0;min-height:0;padding:0 4px 8px 0;scrollbar-width:thin;overscroll-behavior:contain}
+#tree37 .treeGroup{width:100%;display:flex;flex-direction:column;gap:3px;padding:4px 0;border-bottom:1px solid #ececf5}
+#tree37 .treeRow{width:100%;display:flex;align-items:center;gap:2px}
+#tree37 .treePick{width:100%;min-width:0;margin:0;display:flex;text-align:left;justify-content:space-between;align-items:center;gap:4px;white-space:normal;word-break:keep-all;padding:10px 9px;border:1px solid transparent;border-radius:9px;background:none;font-size:13px;color:#31304a}
+#tree37 .treePick .treeText{font:inherit;margin-left:0;min-width:0}#tree37 .treePick small{font:11px Arial;margin:0;color:#847c9c}
+#tree37 .treeRow .treePick{flex:1;width:auto}#tree37 .treePick.on{background:#eae6ff;color:#4c35bd;font-weight:800;border-color:#e1dbff}
+#tree37 .treePick:hover{background:#f3f0ff}
+#tree37 .treeL1{font-weight:800;font-size:14px}
+#tree37 .treeL2{font-weight:650;padding-left:10px}
+#tree37 .treeL3{padding-left:19px;font-weight:500;color:#575473}
+#tree37 .treeChild{margin-left:7px;border-left:1px solid #e7e4f0;padding-left:3px}
+#tree37 .treeChevron{display:grid;place-items:center;width:24px;height:30px;padding:0;flex:none;background:transparent;border:0;color:#7e7598;font-size:17px}
+#tree37 .treeChevron:hover{background:#eeebfc}
+#siteSettings37{width:100%;margin:7px 0 0;padding:9px 10px;text-align:left;background:transparent;font-size:12px;color:#68637e;border:1px solid #e5e3ef;border-radius:10px}
+#settings37{width:min(92vw,450px)}
+#settings37 label{display:flex;align-items:center;gap:10px;padding:12px 0;font-size:15px}
+#settings37 p{font-size:13px;color:#5b5872;line-height:1.6}
+#siteCompareDel37{width:100%;text-align:left;color:#ac2d50;background:#fff1f5;margin-top:8px}
+#siteRemove37{width:100%;text-align:left;color:#a63250;background:#fff1f5}
+#siteMenu37{position:fixed;z-index:2147483647;inset:auto;max-width:calc(100vw - 16px);width:226px;max-height:calc(100dvh - 16px);overflow:auto;margin:0;background:#fff;border:1px solid #e4e1f2;box-shadow:0 12px 36px #1f184733;border-radius:13px;padding:6px;box-sizing:border-box;color:#24213b}
+#siteMenu37[hidden]{display:none}
+#siteMenu37 strong{display:block;margin:8px 10px 5px;font-size:13px;color:#5b537a}
+#siteMenu37 button{display:block;width:100%;background:white;border:0;text-align:left;font:13px system-ui;border-radius:7px;padding:10px;color:#2c2945}
+#siteMenu37 button:hover,#siteMenu37 button:focus-visible{background:#ece8ff;color:#4131ad}
+#siteMenu37 hr{margin:4px 7px;border:0;border-top:1px solid #e9e6f3}
+body.mouseOverride #siteMenu37,body.mouseOverride #siteMenu37 *{cursor:auto!important}
+@media(max-width:1050px){
+ .shell>aside{max-height:none;padding:8px;overflow:visible;top:var(--fixedHead37,110px)}
+ #treeHead h3{display:none}#treeHead{margin:0}
+ #sampleNav37{padding:9px 12px;min-height:38px;margin:0 0 5px}
+ #treeToggle{display:inline-block;flex:none;font-size:12px;padding:7px 10px}
+ #treePath{display:block;min-width:0;font-size:12px;color:#514581;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ #tree37{display:none;max-height:min(40vh,300px);margin-top:6px;background:white;border-radius:10px;padding:5px}
+ #tree37.mobileTree{display:flex}
+ #tree37 .treePick{padding:9px}
+ #tree37 .treeL3{padding-left:18px}
+ #siteSettings37{display:none}
+ :root{scroll-padding-top:calc(var(--fixedHead37,110px) + 100px)}
+}
 </style>
-<header><svg viewBox="0 0 32 32" fill="#6551f5"><path d="M0 16Q16 16 16 0Q16 16 32 16Q16 16 16 32Q16 16 0 16"/><circle cx="26" cy="6" r="4"/></svg><button id=home>UI Atlas</button><label class=search><svg width=21 height=21 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="이름이나 동작 검색 · 버튼, 흔들림, blur" aria-label="효과 검색"><kbd>/</kbd></label><button id="guideOpen" aria-haspopup="dialog">사이트 사용법</button><button id=pause>Ⅱ 정지</button><button id=fav>저장함 0</button><button id=basket>내 구성 0</button><button id=openDesk>직접 골라 편집해보기</button></header>
+<header><svg viewBox="0 0 32 32" fill="#6551f5"><path d="M0 16Q16 16 16 0Q16 16 32 16Q16 16 16 32Q16 16 0 16"/><circle cx="26" cy="6" r="4"/></svg><button id=home>UI Atlas</button><label class=search><svg width=21 height=21 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="이름이나 동작 검색 · 버튼, 흔들림, blur" aria-label="효과 검색"><kbd>/</kbd></label><button id="settingsOpen37" aria-label="사이트 설정" title="사이트 설정">⚙</button><button id="guideOpen" aria-haspopup="dialog">사이트 사용법</button><button id=pause>Ⅱ 정지</button><button id=fav>저장함 0</button><button id=basket>내 구성 0</button><button id=openDesk>직접 골라 편집해보기</button></header>
 <div id=progress></div>
 <section id=hero><em id=total></em><h1>UI 효과 도감</h1><p>카드에서 직접 체험하고 이름을 눌러 크게 살펴보세요.</p><button id="examples36">샘플 확인해보기</button><button id=layoutEntry>레이아웃 80종 골라서 만들기 →</button><button id=fastDesk>직접 골라 편집해보기</button><button id="quickTouch">터치 체험</button><button id="mouseOpen" aria-controls="mx" aria-haspopup="dialog">↖ 마우스 레이아웃</button><button id="ai36">장바구니로 AI 요청문 만들기</button><button id=lookD>사이트 주소로 살펴보기</button><div id=quick></div><div id=heroArt aria-hidden=true><i style="--angle:0deg"></i><i style="--angle:60deg"></i><i style="--angle:120deg"></i><b>✦</b></div></section>
-<div class=shell><aside><h3>카테고리</h3><nav aria-label="카테고리"></nav></aside>
-<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 3.6　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a></footer>
+<div class=shell><aside><button id="sampleNav37">▧ 샘플 확인해보기 <small>6종</small></button><div id="treeHead"><h3>카테고리</h3><span id="treePath"></span><button id="treeToggle" aria-controls="tree37" aria-expanded="false">분류 선택 +</button></div><nav id="tree37" aria-label="계층형 카테고리"></nav><button id="siteSettings37">⚙ 사이트 설정</button></aside>
+<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 3.7　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a></footer>
 <dialog aria-labelledby=title><div id=meta></div><div class=row><h2 id=title></h2><button id=closeBtn>닫기 ×</button></div><div id=zoom></div><p id=desc></p><div id=related></div><div class=row><button id=launch hidden>레이아웃 편집</button><button id=restart>↻ 다시 보기</button><button id=store></button><button id=copy>이름 복사</button><button id=prev aria-label=이전>←</button><button id=next aria-label=다음>→</button></div><div id=message role=status></div></dialog><dialog id=studio aria-label="레이아웃 편집">
 <div class=row><h2>레이아웃 편집</h2><button id=done>닫기 ×</button></div>
 <div class=work>
@@ -435,13 +482,13 @@ header>button{white-space:nowrap;flex-shrink:0}
 </div>
 <div id="tabsD"></div>
 <div id="matD"><div id="paperD"><div id="boardD" tabindex="-1"></div></div></div>
-<div id="footD">Alt + 왼쪽 클릭 또는 길게 누르기 · 방향키로 이동</div>
+<div id="footD">우클릭 또는 길게 누르기 · 방향키로 이동</div>
 </div>
 <div class="dright">
 <div class="drow"><b>페이지 설정</b><input type="color" id="paperColor" aria-label="페이지 배경색"></div>
 <label>페이지 이름<input id="pageName" maxlength="60"></label>
 <div class="drow"><label>폭 W<input id="pwD" type="number" min="320" max="3840"></label><label>높이 H<input id="phD" type="number" min="320" max="50000"></label></div>
-<div class="drow"><button id="pcD">PC 1200</button><button id="mobD">모바일 390</button></div><button id="fitPhone">내 화면 크기로 맞추기</button>
+<div class="drow"><button id="pcD">PC 1200</button><button id="mobD">모바일 390</button></div><button id="fitPhone">내 화면 크기로 맞추기</button><button id="siteRemove37" hidden>외부 사이트 요소 제거</button><button id="siteCompareDel37" hidden>사이트 비교 페이지 삭제</button>
 <div id="editD"></div><div id="applied36"></div>
 </div>
 </div>
@@ -487,7 +534,7 @@ header>button{white-space:nowrap;flex-shrink:0}
 <textarea id="codeD" placeholder="HTML 또는 CSS 붙여넣기" aria-label="참고 코드"></textarea>
 <p id="findD" role=status></p><div id="matchesD"></div>
 <div class=drow><button id="applyURL" class=primary>선택한 효과 추가 후 편집</button></div>
-<p>검출한 속성과 비슷한 도감 예시를 추천합니다. 외부 페이지의 내부 코드는 수정하지 않으며, 편집기의 페이지 위에 다른 효과를 배치합니다.</p></dialog><dialog id="guide" aria-labelledby="guideName"><div class="gTop"><div><h2 id="guideName">사이트 사용법</h2><button id="guideClose">닫기 ×</button></div><div role="tablist" id="guideTabs" aria-label="사용법 주제"></div></div><div id="guideBody" role="tabpanel" tabindex="0"><h3 id="guideTitle"></h3><ol id="guideSteps"></ol><button id="guideGo"></button></div></dialog>
+<p>검출한 속성과 비슷한 도감 예시를 추천합니다. 외부 페이지의 내부 코드는 수정하지 않으며, 편집기의 페이지 위에 다른 효과를 배치합니다.</p></dialog><dialog id="guide" aria-labelledby="guideName"><div class="gTop"><div><h2 id="guideName">사이트 사용법</h2><button id="guideClose">닫기 ×</button></div><div role="tablist" id="guideTabs" aria-label="사용법 주제"></div></div><div id="guideBody" role="tabpanel" tabindex="0"><h3 id="guideTitle"></h3><ol id="guideSteps"></ol><button id="guideGo"></button></div></dialog><dialog id="settings37" aria-label="사이트 설정"><div class="row"><h2>사이트 설정</h2><button id="closeSettings37">닫기 ×</button></div><label><input type="checkbox" id="compareShow37">사이트 비교·주소 분석 메뉴 표시</label><p>끄면 도감의 사이트 주소 기능이 숨겨집니다. 저장된 비교 페이지는 유지됩니다. 편집기에서 비교 페이지나 외부 사이트 요소만 삭제할 수 있습니다.</p><p>일반 우클릭은 UI Atlas 전용 메뉴를 엽니다. Shift + 우클릭 및 입력창에서는 브라우저 기본 메뉴를 사용할 수 있습니다.</p></dialog><div id="siteMenu37" role="menu" popover="manual" hidden></div>
 <script>
 const atlasSource=document.currentScript.textContent,demoStyle=document.querySelector("style").textContent;
 
@@ -1391,29 +1438,111 @@ function openCard(x){
  dialog.scrollTop=0
 }
 function card(x,box,j){
- let el=document.createElement('article');box.append(el);el.style.setProperty('--delay',Math.min(j,5)*42+'ms')
+ let el=document.createElement('article');el.dataset.atlasId=x.id;box.append(el);el.style.setProperty('--delay',Math.min(j,5)*42+'ms')
  show(x,el)
  el.insertAdjacentHTML('beforeend','<div class=cap><button class=name>'+x.ko+'<small>'+x.en+'</small></button><button id="save'+x.id+'" aria-label="'+x.ko+' 저장" class=icon>'+icon+'</button></div>')
  buttonsFor(x,el);mark(x);el.querySelector('.icon').onclick=()=>save(x);el.querySelector('.name').onclick=()=>openCard(x)
  let stage=el.firstChild;stage.onclick=v=>{if(!isPointer(x)&&!v.target.closest('button,label,input,select,textarea,details,.scroll,output,a')&&![6,9,10,11].includes(x.c)&&!['스포트라이트','입체 기울기','자석 버튼','밀어서 삭제'].includes(x.ko))openCard(x)}
 }
-function pick(i){layerType=-1;cat=i;expanded=false;render();go();let a=$('nav .on');if(a) $('nav').scrollLeft=a.offsetLeft-16}
+function pick(i){let [a,b]=path37(i);chooseTree(a,b,i)}
+const hierarchy=[
+ ['마우스용', '↖', [
+ ['커서 효과',[25,26]],['입자와 클릭',[27,28]],['포인터 상호작용',[29,9,23]]
+ ]],
+ ['페이지용','▤',[
+ ['페이지 구성',[2]],['스크롤·장면 전환',[6,13,21]],['페이지 배경',[18,17,20]]
+ ]],
+ ['콘텐츠용','T',[
+ ['글자 연출',[7,22]],['이미지·그래픽',[14,16,24]],['표면과 질감',[8]]
+ ]],
+ ['기능·컴포넌트용','▦',[
+ ['입력·탐색',[10,11]],['상태·반응',[12,5]],['비교·디자인 원칙',[3,4]]
+ ]],
+ ['애니메이션용','✧',[
+ ['움직임',[1,19]],['타이밍',[15]]
+ ]]
+]
+for(let x of items){const h=hierarchy.find(g=>g[2].some(m=>m[1].includes(x.c)));if(h)x.key+=fold(h[0]+h[2].find(m=>m[1].includes(x.c))[0])}
+let major37=-1,mid37=-1,mobileTree=false,openMaj=new Set(),openMid=new Set()
+function path37(c){
+ for(let i=0;i<hierarchy.length;i++){let j=hierarchy[i][2].findIndex(m=>m[1].includes(c));if(j>=0)return [i,j]}
+ return [-1,-1]
+}
+function catIDs37(){
+ if(cat)return [cat]
+ if(major37<0)return order
+ const mids=hierarchy[major37][2]
+ return mid37<0?mids.flatMap(m=>m[1]):mids[mid37][1]
+}
+function caption37(){
+ if(cat)return [...(major37>=0?[hierarchy[major37][0],hierarchy[major37][2][mid37][0]]:[]),cats[cat]].join(' / ')
+ if(major37>=0)return [hierarchy[major37][0],...(mid37>=0?[hierarchy[major37][2][mid37][0]]:[])].join(' / ')
+ return '전체'
+}
+function chooseTree(i,j=-1,c=0){
+ if(c||i<0)mobileTree=false
+ major37=i;mid37=j;cat=c;layerType=-1;expanded=false
+ if(i>=0)openMaj.add(i)
+ if(j>=0)openMid.add(i+':'+j)
+ render();go()
+}
+function clearTree(){major37=mid37=-1;cat=0;layerType=-1}
+function tree37(nav,base){
+ const count=ids=>base.filter(x=>ids.includes(x.c)).length
+ let old=nav.scrollTop
+ nav.replaceChildren();jump.replaceChildren()
+ function choose(c,label,fn,n,active,level=0){
+ let b=document.createElement('button')
+ b.type='button';b.className='treePick treeL'+level+(active?' on':'')
+ b.setAttribute('aria-pressed',String(active))
+ let t=document.createElement('span');t.className='treeText';t.textContent=label;b.append(t)
+ if(n!=null){let s=document.createElement('small');s.textContent=n;b.append(s)}
+ b.onclick=fn;c.append(b);return b
+ }
+ function toggle(row,expanded,fn){
+ let b=document.createElement('button');b.className='treeChevron';b.textContent=expanded?'−':'+'
+ b.setAttribute('aria-label',expanded?'하위 분류 접기':'하위 분류 펼치기')
+ b.setAttribute('aria-expanded',String(expanded));b.onclick=fn;row.append(b)
+ }
+ choose(nav,'전체 효과',()=>chooseTree(-1),base.length,major37<0,0)
+ jump.add(new Option('전체 ('+base.length+')','0'))
+ hierarchy.forEach(([label,icon,mids],i)=>{
+ const part=document.createElement('section');part.className='treeGroup'
+ const row=document.createElement('div');row.className='treeRow';part.append(row)
+ choose(row,icon+'  '+label,()=>chooseTree(i),count(mids.flatMap(m=>m[1])),major37===i&&mid37<0,1)
+ toggle(row,openMaj.has(i),()=>{if(openMaj.has(i))openMaj.delete(i);else openMaj.add(i);tree37(nav,base)})
+ jump.add(new Option(label+' ('+count(mids.flatMap(m=>m[1]))+')','m'+i))
+ mids.forEach(([name,ids],j)=>{
+ if(openMaj.has(i)){
+ const child=document.createElement('div');child.className='treeChild'
+ const sub=document.createElement('div');sub.className='treeRow';child.append(sub)
+ choose(sub,name,()=>chooseTree(i,j),count(ids),major37===i&&mid37===j&&!cat,2)
+ toggle(sub,openMid.has(i+':'+j),()=>{let k=i+':'+j;if(openMid.has(k))openMid.delete(k);else openMid.add(k);tree37(nav,base)})
+ if(openMid.has(i+':'+j))for(let id of ids)choose(child,cats[id],()=>chooseTree(i,j,id),count([id]),cat===id,3)
+ part.append(child)
+ }
+ jump.add(new Option('　'+name+' ('+count(ids)+')','g'+i+':'+j))
+ for(let id of ids)jump.add(new Option('　　'+cats[id]+' ('+count([id])+')',String(id)))
+ })
+ nav.append(part)
+ })
+ jump.value=cat?String(cat):major37<0?'0':mid37<0?'m'+major37:'g'+major37+':'+mid37
+ by('treePath').textContent=caption37()
+ by('treeToggle').textContent=mobileTree?'분류 닫기 −':'분류 선택 +'
+ by('treeToggle').setAttribute('aria-expanded',String(mobileTree))
+ nav.classList.toggle('mobileTree',mobileTree)
+ nav.scrollTop=old
+}
+ 
 function render(){
  count();freshBtn.classList.toggle('on',fresh);freshBtn.setAttribute('aria-pressed',fresh)
  let nav=$('nav'),m=$('main'),query=q.value.trim(),words=query.split(/\s+/).map(fold).filter(Boolean)
  let base=items.filter(x=>(!only||saved.has(x.id))&&(!fresh||x.id>=mouseStart)&&words.every(t=>x.key.includes(t)))
- layoutBar();let results=base.filter(x=>(!cat||x.c===cat)&&(layerType<0||catalog[x.layout].g===layerType))
+ const allowed=catIDs37()
+ layoutBar();let results=base.filter(x=>allowed.includes(x.c)&&(layerType<0||catalog[x.layout].g===layerType))
  let grouped=!cat&&!query&&!only&&!expanded&&sort.value==='base'
- let left=nav.scrollLeft;nav.replaceChildren();m.replaceChildren();jump.replaceChildren()
- let sampleLink=document.createElement('button');sampleLink.innerHTML='<i>▧</i>샘플 확인해보기<span>6</span>';sampleLink.onclick=openSamples;nav.append(sampleLink)
- for(let i of [0,...order]){
- let size=i?base.filter(x=>x.c===i).length:base.length
- let b=document.createElement('button');b.innerHTML='<i>'+icons[i]+'</i>'+cats[i]+'<span>'+size+'</span>';b.className=cat===i?'on':'';b.setAttribute('aria-pressed',cat===i);b.onclick=()=>{if(!size){q.value="";fresh=only=false}pick(i)};nav.append(b)
- if([0,12,15].includes(i))nav.append(document.createElement('hr'))
- jump.add(new Option(cats[i]+' ('+size+')',i))
- }
- jump.add(new Option('샘플 확인해보기','sample'),0);jump.value=cat;nav.scrollLeft=left
- head.textContent=(query?'“'+query+'” · ':'')+(only?'저장함 · ':'')+(fresh?'신규 · ':'')+cats[cat]+' '+results.length+'개'
+ m.replaceChildren();tree37(nav,base)
+ head.textContent=(query?'“'+query+'” · ':'')+(only?'저장함 · ':'')+(fresh?'신규 · ':'')+caption37()+' '+results.length+'개'
  by('expand').hidden=!!(cat||query||only||sort.value!=='base');by('expand').textContent=expanded?'요약 보기':'모두 펼치기'
  by('reset').hidden=!(cat||query||only||fresh||expanded||sort.value!=='base')
  if(!results.length){
@@ -1438,11 +1567,11 @@ function render(){
  remember()
 }
 function reset(){only=fresh=expanded=false;q.value='';sort.value='base';pick(0)}
-jump.onchange=()=>{if(jump.value==='sample'){jump.value=cat;openSamples()}else pick(+jump.value)};sort.onchange=()=>{render();go()}
+jump.onchange=()=>{let v=jump.value;if(v.startsWith('m'))chooseTree(+v.slice(1));else if(v.startsWith('g'))chooseTree(...v.slice(1).split(':').map(Number));else pick(+v)};sort.onchange=()=>{render();go()}
 by('reset').onclick=reset;by('expand').onclick=()=>{expanded=!expanded;render();go()}
 freshBtn.onclick=()=>{fresh=!fresh;only=false;pick(0)}
 fav.onclick=()=>{only=!only;fresh=false;q.value='';pick(0)}
-q.oninput=()=>{cat=0;expanded=false;render();go()}
+q.oninput=()=>{clearTree();expanded=false;render();go()}
 closeBtn.onclick=()=>dialog.close();dialog.onclose=()=>zoom.innerHTML='';restart.onclick=()=>openCard(current)
 by('home').onclick=()=>{reset();scrollTo(0,0)}
 by('backTop').onclick=()=>scrollTo({top:0,behavior:paused?'instant':'smooth'})
@@ -1535,6 +1664,8 @@ D.addEventListener('close',endPreview)
 function refresh(save=true){
  closeMenuD()
  let p=page()
+ by('siteRemove37').hidden=!p.layers.some(b=>b.id===-3)
+ by('siteCompareDel37').hidden=p.name!=='사이트 비교'&&!p.layers.some(b=>b.id===-3)
  endPreview();by('touchSample').hidden=!viewD||!p.layers.some(b=>isPointer(items[b.id]))
  D.classList.toggle('watch',viewD);by('tryD').textContent=viewD?'← 편집 계속':'▷ 샘플 보기'
  by('pagesD').value=proj.pages.length;by('pageName').value=p.name;by('paperColor').value=p.bg;by('pwD').value=p.w;by('phD').value=p.h
@@ -2027,7 +2158,7 @@ by('pdf36').onclick=()=>{
 
 const menuD=by('contextD'),launchD=by('menuD')
 let copiedD=null,touchTimerD=0,holdD=null,menuInfoD=null
-const tipD='Alt + 왼쪽 클릭 또는 길게 누르기 · 드래그 이동 · 모서리로 크기 조절 · Shift + 방향키 10px'
+const tipD='우클릭 또는 길게 누르기 · 드래그 이동 · 모서리로 크기 조절 · Shift + 방향키 10px'
 function feedbackD(text){
  const foot=by('footD');foot.textContent=text;foot.classList.add('noteD')
  clearTimeout(feedbackD.timer);feedbackD.timer=setTimeout(()=>{foot.classList.remove('noteD');if(foot.textContent===text)foot.textContent=tipD},2800)
@@ -2113,8 +2244,10 @@ function showMenuD(x,y,b,point,tabIndex=-1){
  function reorder(to){historyD();pages.splice(tabIndex,1);pages.splice(to,0,target);pn=to;focusD='';refresh()}
  entry('왼쪽으로 이동',()=>reorder(tabIndex-1),'',tabIndex===0)
  entry('오른쪽으로 이동',()=>reorder(tabIndex+1),'',tabIndex===pages.length-1)
+ line();entry('페이지 삭제',()=>deletePage37(tabIndex),'',false,true)
  }else if(b){
  title.textContent=layerName(b);sub.textContent='X '+b.x+'　Y '+b.y+'　·　'+b.w+' × '+b.h+' px'
+ if(b.id===-3){entry('외부 사이트 제거',removeReference37);line()}
  entry('속성 편집','props');entry(b.locked?'위치 잠금 해제':'위치 잠금','lock')
  line();entry('복사','copy','Ctrl C');entry('잘라내기','cut','Ctrl X',b.locked);entry('복제','dup','Ctrl D')
  entry(point?'여기에 붙여넣기':'붙여넣기','paste','Ctrl V',!copiedD)
@@ -2187,7 +2320,7 @@ D.addEventListener('keydown',e=>{
  }
  if(!mod){e.stopImmediatePropagation();return}
  }
- if(k==='f10'&&e.altKey){e.preventDefault();launchD.click();return}
+ if(k==='contextmenu'||k==='f10'&&(e.altKey||e.shiftKey)){e.preventDefault();launchD.click();return}
  if(k==='escape'&&selectedD()){e.preventDefault();selectLayerD('');return}
  const cmd=mod?({c:'copy',v:'paste',d:'dup',x:'cut',z:e.shiftKey?'redo':'undo',y:'redo'})[k]:k==='delete'?'delete':null
  if(!cmd||e.altKey||(!selectedD()&&!['paste','undo','redo'].includes(cmd))||(cmd==='paste'&&!copiedD))return
@@ -2416,7 +2549,7 @@ const helpAtlas=[
  ['샘플에 따로 추가','도감의 마우스 설정은 샘플에 포함되지 않습니다. 샘플에 넣을 효과는 카드에서 ＋ 효과 추가를 누르고 편집기에서 체크하세요.']]],
  ['편집·우클릭','페이지에 요소를 배치하는 방법','편집기 열기','openDesk',[
  ['배치와 크기 조절','왼쪽 목록에서 체크하거나 원하는 위치로 끌어 놓으세요. ＋는 같은 항목을 하나 더 만듭니다. 모서리를 끌어 크기를 바꾸세요.'],
- ['브라우저 메뉴와 편집 메뉴','일반 우클릭은 브라우저 메뉴를 엽니다. 편집은 요소 선택 후 ⋯ 메뉴를 누르세요. Alt + 왼쪽 클릭 또는 길게 누르기로도 해당 위치의 편집 메뉴를 열 수 있습니다.'],
+ ['브라우저 메뉴와 편집 메뉴','일반 우클릭은 브라우저 메뉴를 엽니다. 편집은 요소 선택 후 ⋯ 메뉴를 누르세요. 우클릭 또는 길게 누르기로도 해당 위치의 편집 메뉴를 열 수 있습니다.'],
  ['정밀 이동과 복제','방향키는 1px, Shift + 방향키는 10px 이동합니다. Ctrl + C, V, D는 각각 복사, 붙여넣기, 복제입니다. Ctrl + Z로 실행을 취소하세요.'],
  ['순서와 잠금','⋯ 메뉴에서 앞뒤 순서와 위치 잠금을 바꾸세요. 효과를 선택하면 속성에서 담은 다른 효과로 교체할 수 있습니다.']]],
  ['페이지·사진','페이지 수와 사진 설정','편집기 열기','openDesk',[
@@ -2424,6 +2557,7 @@ const helpAtlas=[
  ['크기와 순서','페이지 탭을 선택하고 PC 1200 또는 모바일 390을 누르세요. 휴대폰에서는 내 화면 크기로 맞추기를 누르면 선택한 페이지의 폭과 높이가 현재 브라우저 크기로 변경됩니다. 실행 취소로 되돌릴 수 있습니다. ⋯ 메뉴 → 현재 페이지 메뉴에서 복제하거나 순서를 바꿀 수 있습니다.'],
  ['사진과 글자','사진 등록으로 이미지를 선택하고 내 이미지에서 배치하세요. ＋ 텍스트로 글을 넣고 요소를 선택해 내용을 변경하세요.']]],
  ['사이트 분석','공개 사이트에서 비슷한 효과 찾기','주소 입력하기','lookD',[
+ ['비교 기능 숨기기·삭제','사이트 설정에서 주소 분석과 비교 기능을 숨길 수 있습니다. 편집기에서 비교 페이지를 우클릭해 삭제하거나 외부 사이트 요소만 제거할 수 있습니다. 실행 취소로 복구할 수 있습니다.'],
  ['공개 주소 입력','공개 HTTPS 주소를 입력하고 효과 단서 찾기를 누르세요. 로그인 주소나 개인 링크는 입력하지 마세요.'],
  ['추천 효과 선택','HTML과 같은 출처의 CSS에서 찾은 단서로 도감 항목을 추천합니다. 원하는 항목을 체크하고 선택한 효과 추가 후 편집을 누르세요.'],
  ['분석이 제한되는 경우','외부 읽기를 차단하거나 스크립트로 효과를 만드는 사이트는 분석이 제한됩니다. 직접 HTML·CSS를 불러오거나 사진 등록으로 화면 캡처를 넣어 보세요. 원본 사이트는 변경되지 않습니다.']]],
@@ -2443,7 +2577,7 @@ function guideTopic(i){
  by('guideGo').onclick=()=>{
  guideBox.close()
  if(D.open)return
- if(id==='q'){q.focus();q.select()}else if(id==='mouseOpen')openMx();else by(id).click()
+ if(id==='q'){q.focus();q.select()}else if(id==='mouseOpen')openMx();else if(id==='lookD'&&!comparison37)showSettings37();else by(id).click()
  }
  guideBox.scrollTop=0
 }
@@ -2564,7 +2698,11 @@ function render36(){
 function choose36(i){sampleKind=i;samplePage=recipe(i);render36()}
 purposes.forEach((label,i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>choose36(i);by('tabs36').append(b)})
 function openSamples(){samples.showModal();choose36(sampleKind)}
-by('examples36').onclick=by('exampleDesk').onclick=openSamples
+by('examples36').onclick=by('sampleNav37').onclick=by('exampleDesk').onclick=openSamples
+by('treeToggle').onclick=()=>{mobileTree=!mobileTree;let nav=by('tree37');nav.classList.toggle('mobileTree',mobileTree);by('treeToggle').textContent=mobileTree?'분류 닫기 −':'분류 선택 +';by('treeToggle').setAttribute('aria-expanded',String(mobileTree))}
+function headHeight37(){document.documentElement.style.setProperty('--fixedHead37',Math.ceil(document.querySelector('header').getBoundingClientRect().height)+'px')}
+new ResizeObserver(headHeight37).observe(document.querySelector('header'))
+
 by('close36').onclick=()=>samples.close()
 samples.addEventListener('close',()=>{stage36.replaceChildren();if(location.hash==='#samples')history.replaceState(null,'',location.pathname+location.search)})
 by('all36').onclick=()=>{by('all36').textContent='✓ 효과를 모두 담았습니다';fxBag=[...new Set([...fxBag,...applied(samplePage).map(a=>a.id)])];syncBag()}
@@ -2581,6 +2719,127 @@ by('make36').onclick=async()=>{
  refresh();mat.scrollTop=0;by('goal36').value=purposes[sampleKind]
 }
 window.addEventListener('hashchange',()=>{if(location.hash==='#samples'&&!samples.open)openSamples()})
+const settings37=by('settings37'),siteMenu37=by('siteMenu37')
+let comparison37=true
+try{comparison37=localStorage.getItem('atlas-compare-visible')!=='0'}catch{}
+function applySettings37(){
+ by('compareShow37').checked=comparison37
+ by('lookD').hidden=!comparison37
+ by('embedD').hidden=!comparison37
+}
+function showSettings37(){applySettings37();settings37.showModal()}
+by('siteSettings37').onclick=by('settingsOpen37').onclick=showSettings37
+by('closeSettings37').onclick=()=>settings37.close()
+by('compareShow37').onchange=e=>{
+ comparison37=e.target.checked
+ try{localStorage.setItem('atlas-compare-visible',comparison37?'1':'0')}catch{}
+ applySettings37()
+}
+applySettings37()
+function deletePage37(index){
+ const p=proj.pages[index]
+ if(!p)return
+ if(!confirm('"'+p.name+'" 페이지와 그 페이지에 배치한 요소를 삭제할까요? 실행 취소로 복구할 수 있습니다.'))return
+ historyD()
+ proj.pages.splice(index,1)
+ if(!proj.pages.length)proj.pages.push(freshPage(1))
+ pn=Math.min(index<pn?pn-1:pn,proj.pages.length-1)
+ focusD='';viewD=false;refresh();feedbackD('페이지를 삭제했습니다. 실행 취소로 복구할 수 있습니다.')
+}
+function removeReference37(){
+ if(!page().layers.some(b=>b.id===-3))return
+ historyD();page().layers=page().layers.filter(b=>b.id!==-3);viewD=false;focusD='';refresh();feedbackD('외부 사이트를 제거했습니다.')
+}
+function closeSiteMenu37(){
+ if(siteMenu37.hidePopover)siteMenu37.hidePopover()
+ siteMenu37.hidden=true
+}
+function contextHost37(target){
+ return target.closest('dialog[open]')||document.body
+}
+function openSiteMenu37(x,y,target){
+ closeSiteMenu37()
+ let host=contextHost37(target)
+ host.append(siteMenu37);siteMenu37.replaceChildren()
+ let heading=document.createElement('strong');siteMenu37.append(heading);heading.textContent='UI Atlas 메뉴'
+ function entry(label,fn){
+ const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');b.textContent=label
+ b.onclick=()=>{closeSiteMenu37();fn()};siteMenu37.append(b)
+ }
+ const cardEl=target.closest('article[data-atlas-id]')
+ let item=cardEl?items[+cardEl.dataset.atlasId]:host===dialog?current:null
+ if(item){
+ heading.textContent=item.ko
+ entry('자세히 보기',()=>openCard(item))
+ entry(item.c===2?(bagLayouts().includes(item.id)?'레이아웃 담기 취소':'레이아웃 담기'):(fxBag.includes(item.id)?'효과 담기 취소':'효과 추가'),()=>{if(item.c===2)addBlock(item.layout,false);else cartButton(item).click()})
+ entry(saved.has(item.id)?'저장함에서 빼기':'저장함에 넣기',()=>save(item))
+ entry('효과 이름 복사',async()=>{try{await navigator.clipboard.writeText(item.ko+' / '+item.en)}catch{prompt('효과 이름',item.ko+' / '+item.en)}})
+ if(isPointer(item))entry('터치 체험',()=>startLab(item.id-mouseStart))
+ }else if(host===samples){
+ heading.textContent=samplePage?.name||'샘플 메뉴'
+ entry('이 샘플 편집해보기',()=>by('make36').click())
+ entry('효과 모두 담기',()=>by('all36').click())
+ }else if(host===D){
+ heading.textContent=viewD?'샘플 미리보기':'편집 메뉴'
+ entry(viewD?'편집 계속':'샘플 보기',()=>by('tryD').click())
+ if(page().layers.some(b=>b.id===-3))entry('외부 사이트 제거',removeReference37)
+ if(page().name==='사이트 비교'||page().layers.some(b=>b.id===-3))entry('사이트 비교 페이지 삭제',()=>deletePage37(pn))
+ entry('사이트 내보내기',()=>by('giveD').click())
+ if(!viewD)entry('현재 페이지 편집 메뉴',()=>showMenuD(x,y,selectedD(),null))
+ }else if(host===document.body){
+ entry('샘플 확인해보기',openSamples)
+ entry('마우스 레이아웃',openMx)
+ entry('직접 골라 편집해보기',deskOpen)
+ entry('전체 효과 보기',reset)
+ entry('맨 위로',()=>scrollTo(0,0))
+ if(comparison37)entry('사이트 주소로 살펴보기',()=>urlBox.showModal())
+ entry('사이트 설정',showSettings37)
+ }else{
+ heading.textContent='화면 메뉴'
+ if(host===urlBox)entry('사이트 비교 기능 숨기기',()=>{comparison37=false;try{localStorage.setItem('atlas-compare-visible','0')}catch{}applySettings37();urlBox.close()})
+ }
+ if(host!==document.body)entry('현재 창 닫기',()=>host.close())
+ siteMenu37.hidden=false
+ if(siteMenu37.showPopover)siteMenu37.showPopover()
+ siteMenu37.style.left=Math.max(8,Math.min(x,innerWidth-siteMenu37.offsetWidth-8))+'px'
+ siteMenu37.style.top=Math.max(8,Math.min(y,innerHeight-siteMenu37.offsetHeight-8))+'px'
+ siteMenu37.querySelector('button')?.focus({preventScroll:true})
+}
+function editorOrSite37(target,x,y){
+ if(!viewD&&target.closest('#desk')&&!target.closest('dialog:not(#desk)')){
+ const hit=locateD(target,x,y)
+ if(hit){closeSiteMenu37();dropHoldD();showMenuD(x,y,...hit);return}
+ }
+ if(!menuD.hidden)closeMenuD()
+ openSiteMenu37(x,y,target)
+}
+document.addEventListener('contextmenu',e=>{
+ if(e.shiftKey||e.target.closest('input,textarea,select,[contenteditable=true]'))return
+ e.preventDefault()
+ if(e.target.closest('#siteMenu37,#contextD'))return
+ editorOrSite37(e.target,e.clientX,e.clientY)
+},true)
+document.addEventListener('pointerdown',e=>{if(!siteMenu37.hidden&&!siteMenu37.contains(e.target))closeSiteMenu37()},true)
+document.addEventListener('close',closeSiteMenu37,true)
+document.addEventListener('keydown',e=>{
+ if(!siteMenu37.hidden){
+ if(e.key==='Escape'||e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();closeSiteMenu37();return}
+ if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+ e.preventDefault();let all=[...siteMenu37.querySelectorAll('button')],j=all.indexOf(document.activeElement)
+ all[e.key==='Home'?0:e.key==='End'?all.length-1:(j+(e.key==='ArrowUp'?-1:1)+all.length)%all.length]?.focus()
+ }
+ return
+ }
+ if((e.key==='ContextMenu'||e.key==='F10'&&e.shiftKey)&&!e.target.closest('input,textarea,select,[contenteditable=true]')){
+ e.preventDefault();e.stopImmediatePropagation()
+ const t=document.activeElement||document.body,r=t.getBoundingClientRect()
+ editorOrSite37(t,r.left+10,r.top+Math.min(r.height,30))
+ }
+},true)
+window.addEventListener('resize',closeSiteMenu37)
+window.addEventListener('scroll',e=>{if(e.target!==siteMenu37&&!siteMenu37.contains(e.target instanceof Node?e.target:null))closeSiteMenu37()},true)
+
+by('siteRemove37').onclick=removeReference37;by('siteCompareDel37').onclick=()=>deletePage37(pn)
 if(location.hash==='#samples')openSamples()
 
 pause.onclick=()=>{paused=!paused;motion()};render();motion()

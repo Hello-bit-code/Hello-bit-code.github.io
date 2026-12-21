@@ -397,12 +397,17 @@ body.mouseOverride #siteMenu37,body.mouseOverride #siteMenu37 *{cursor:auto!impo
  #siteSettings37{display:none}
  :root{scroll-padding-top:calc(var(--fixedHead37,110px) + 100px)}
 }
+
+.range40::-webkit-slider-runnable-track{height:8px;border-radius:20px;background:linear-gradient(to right,#5b49da 0 var(--value40),#d1cde2 var(--value40) 100%)}
+.range40::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;border:2px solid #fff;background:white;box-shadow:0 2px 8px #27234455}
+.range40::-moz-range-track{height:8px;border-radius:20px;background:linear-gradient(to right,#5b49da 0 var(--value40),#d1cde2 var(--value40) 100%)}
+.range40::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:2px solid white;background:white;box-shadow:0 2px 8px #27234455}
 </style>
 <header><svg viewBox="0 0 32 32" fill="#6551f5"><path d="M0 16Q16 16 16 0Q16 16 32 16Q16 16 16 32Q16 16 0 16"/><circle cx="26" cy="6" r="4"/></svg><button id=home>UI Atlas</button><label class=search><svg width=21 height=21 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="이름이나 동작 검색 · 버튼, 흔들림, blur" aria-label="효과 검색"><kbd>/</kbd></label><button id="settingsOpen37" aria-label="사이트 설정" title="사이트 설정">⚙</button><button id="guideOpen" aria-haspopup="dialog">사이트 사용법</button><button id=pause>Ⅱ 정지</button><button id=fav>저장함 0</button><button id=basket>내 구성 0</button><button id=openDesk>직접 골라 편집해보기</button></header>
 <div id=progress></div>
 <section id=hero><em id=total></em><h1>UI 효과 도감</h1><p>카드에서 직접 체험하고 이름을 눌러 크게 살펴보세요.</p><button id="examples36">샘플 확인해보기</button><button id=layoutEntry>레이아웃 80종 골라서 만들기 →</button><button id=fastDesk>직접 골라 편집해보기</button><button id="quickTouch">터치 체험</button><button id="mouseOpen" aria-controls="mx" aria-haspopup="dialog">↖ 마우스 레이아웃</button><button id="ai36">장바구니로 AI 요청문 만들기</button><button id=lookD>사이트 주소로 살펴보기</button><div id=quick></div><div id=heroArt aria-hidden=true><i style="--angle:0deg"></i><i style="--angle:60deg"></i><i style="--angle:120deg"></i><b>✦</b></div></section>
 <div class=shell><aside><button id="sampleNav37">▧ 샘플 확인해보기 <small>6종</small></button><div id="treeHead"><h3>카테고리</h3><span id="treePath"></span><button id="treeToggle" aria-controls="tree37" aria-expanded="false">분류 선택 +</button></div><nav id="tree37" aria-label="계층형 카테고리"></nav><button id="siteSettings37">⚙ 사이트 설정</button></aside>
-<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><div id=textCompare38 hidden style="padding:12px;margin:8px 0 16px;border:1px solid var(--line,#ddd);border-radius:12px"><label for=phraseInput38>12종 동일 문구 · 2.4초 기준</label><div class=row style="flex-wrap:wrap;margin-top:8px"><input id=phraseInput38 maxlength=24 value="글자 효과" style="min-width:0;flex:1" aria-label="비교할 글자"><button id=replay38>적용 · 다시 보기</button></div></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 3.8.1　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a></footer>
+<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><div id=textCompare38 hidden style="padding:12px;margin:8px 0 16px;border:1px solid var(--line,#ddd);border-radius:12px"><label for=phraseInput38>12종 동일 문구 · 2.4초 기준</label><div class=row style="flex-wrap:wrap;margin-top:8px"><input id=phraseInput38 maxlength=24 value="글자 효과" style="min-width:0;flex:1" aria-label="비교할 글자"><button id=replay38>적용 · 다시 보기</button></div></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 3.9　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a></footer>
 <dialog aria-labelledby=title><div id=meta></div><div class=row><h2 id=title></h2><button id=closeBtn>닫기 ×</button></div><div id=zoom></div><p id=desc></p><div id=related></div><div class=row><button id=launch hidden>레이아웃 편집</button><button id=restart>↻ 다시 보기</button><button id=store></button><button id=copy>이름 복사</button><button id=prev aria-label=이전>←</button><button id=next aria-label=다음>→</button></div><div id=message role=status></div></dialog><dialog id=studio aria-label="레이아웃 편집">
 <div class=row><h2>레이아웃 편집</h2><button id=done>닫기 ×</button></div>
 <div class=work>
@@ -1393,17 +1398,91 @@ textSpecs38.forEach(([ko,en,d],i)=>{
  Object.assign(x,{c:30,en,f:fn,d:d+' · 기본 재생 2.4초',b:'#eff0f8',type38:i})
 })
 
-const order=[30,25,26,27,28,29,18,2,19,20,21,22,23,24,12,9,10,11,5,3,6,1,7,13,8,17,14,16,15,4]
+const basicSpecs40=[
+ ['스위치','토글 스위치','Toggle Switch','즉시 설정을 켜고 끄는 스위치입니다.','toggle switch 스위치 on off',5],
+ [null,'롱 프레스','Long Press','버튼을 0.8초간 누르면 완료됩니다. 중간에 떼거나 벗어나면 취소됩니다.','longpress 길게누르기 홀드 꾹 누르기 press hold'],
+ ['자석 버튼','마그네틱 버튼','Magnetic Button','포인터의 방향으로 버튼이 끌려옵니다. 마우스와 터치로 체험할 수 있습니다.','자석 버튼 magnetic hover',8],
+ ['분할 선택','세그먼트 컨트롤','Segmented Control','한 그룹에서 보기 기준 하나를 선택합니다.','세그먼트 세그먼티드 segmented 분할 선택',5],
+ ['로딩 윤곽','스켈레톤 UI','Skeleton UI','실제 콘텐츠가 나타나기 전 윤곽과 빛의 흐름을 표시합니다.','스켈레톤 로딩 윤곽 placeholder skeleton',5],
+ ['진행 막대','프로그레스 바','Progress Bar','진행률을 숫자와 막대로 표시합니다. 시작과 초기화가 가능합니다.','진행 막대 진행률 로딩 progress bar',5],
+ ['펼침 메뉴','드롭다운 메뉴','Dropdown Menu','메뉴를 펼쳐 선택지를 선택합니다.','펼침 메뉴 드롭 다운 dropdown select',11],
+ ['검색창','서치바','Search Bar','입력한 검색어와 일치하는 자료를 실시간으로 찾습니다.','검색창 검색바 서치 search bar search input',5],
+ [null,'값 표시 슬라이더','Value Slider','손잡이를 이동하면 숫자 말풍선과 진행 색상이 값에 따라 이동합니다.','슬라이더 slider range 수치 조절 값 말풍선']
+]
+function basicDemo40(e,i){
+ const root=document.createElement('div');root.className='basic40';root.style.cssText='width:100%;max-width:260px;display:grid;justify-items:center;gap:11px;color:#28243e;font:600 15px/1.25 system-ui,sans-serif';e.append(root)
+ const q=s=>root.querySelector(s)
+ if(i===0){
+  root.innerHTML='<label style="display:flex;align-items:center;gap:12px"><input type="checkbox" role="switch" class="switch" aria-label="알림 설정" checked><b>알림 켜짐</b></label>'
+  q('input').onchange=()=>q('b').textContent=q('input').checked?'알림 켜짐':'알림 꺼짐'
+ }else if(i===1){
+  root.innerHTML='<button type="button" data-hold40 style="position:relative;isolation:isolate;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;width:155px;min-height:48px;background:#e0dbfa;color:#40329a;border:0;font-weight:800"><span class=holdFill40 style="position:absolute;inset:0;background:#bdb2ff;transform:scaleX(0);transform-origin:left;z-index:-1"></span>길게 누르세요</button><output aria-live="polite">0.8초 유지</output>'
+  let b=q('button'),fill=q('.holdFill40'),o=q('output'),timer=0,a=null,active=false,done=false,id=null
+  function finish(){if(!active)return;active=false;done=true;o.textContent='✓ 완료';fill.style.transform='scaleX(1)';a?.cancel()}
+  function start(ev){if(active||done&&ev?.repeat)return;done=false;active=true;o.textContent='누르는 중…';fill.style.transform='scaleX(0)';a?.cancel();a=fill.animate({transform:['scaleX(0)','scaleX(1)']},{duration:800,fill:'forwards',easing:'linear'});timer=setTimeout(()=>{if(b.isConnected)finish();else cancel()},800)}
+  function cancel(){clearTimeout(timer);active=false;a?.cancel();b.removeAttribute('data-holding40');if(!done){fill.style.transform='scaleX(0)';o.textContent='0.8초 유지'}}
+  b.onpointerdown=ev=>{if(ev.button!==0)return;id=ev.pointerId;b.setPointerCapture(id);if(ev.pointerType==='touch')b.setAttribute('data-holding40','');start(ev)}
+  b.onpointermove=ev=>{if(ev.pointerId!==id||!active)return;let r=b.getBoundingClientRect();if(ev.clientX<r.left-8||ev.clientX>r.right+8||ev.clientY<r.top-8||ev.clientY>r.bottom+8)cancel()}
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{cancel();id=null};b.onblur=cancel
+  b.onkeydown=ev=>{if([' ','Enter'].includes(ev.key)){ev.preventDefault();if(!ev.repeat)start(ev)}}
+  b.onkeyup=ev=>{if([' ','Enter'].includes(ev.key)){ev.preventDefault();cancel()}}
+ }else if(i===2){
+  root.innerHTML='<div class="magField40" style="width:210px;height:105px;display:grid;place-items:center;border:1px dashed #b9aedf;border-radius:15px;touch-action:none;user-select:none"><button type=button class=primary style="transition:transform .15s;will-change:transform">가까이 와 보세요</button></div><output>마우스 / 터치 이동</output>'
+  let field=q('.magField40'),b=q('button'),o=q('output'),touch=null
+  function move(ev){let r=field.getBoundingClientRect(),x=(ev.clientX-r.left-r.width/2)*.42,y=(ev.clientY-r.top-r.height/2)*.42;b.style.transform='translate('+Math.max(-31,Math.min(31,x))+'px,'+Math.max(-22,Math.min(22,y))+'px)'}
+  function reset(){b.style.transform='none';touch=null}
+  field.onpointermove=move;field.onpointerleave=reset;field.onpointerdown=ev=>{if(ev.pointerType!=='mouse'){touch=ev.pointerId;field.setPointerCapture(touch)}move(ev)}
+  field.onpointerup=field.onpointercancel=field.onlostpointercapture=reset;b.onclick=()=>o.textContent='✓ 클릭 완료'
+ }else if(i===3){
+  root.innerHTML='<div role=group aria-label="기간" style="display:flex;background:#dedaf1;border-radius:12px;padding:4px;gap:3px"><button type=button aria-pressed=true>일</button><button type=button aria-pressed=false>주</button><button type=button aria-pressed=false>월</button></div><output>일간 보기</output>'
+  let bs=[...root.querySelectorAll('button')],o=q('output')
+  function select(j){bs.forEach((b,k)=>{b.setAttribute('aria-pressed',j===k);b.style.cssText='padding:9px 18px;border:0;box-shadow:'+(j===k?'0 2px 7px #35305822':'none')+';background:'+(j===k?'white':'transparent')+';color:#28243e'});o.textContent=['일간','주간','월간'][j]+' 보기'}
+  bs.forEach((b,j)=>{b.onclick=()=>select(j)});select(0)
+ }else if(i===4){
+  root.innerHTML='<div class=loadCard40 style="display:flex;align-items:center;gap:11px;background:white;border-radius:12px;padding:12px;width:205px;min-height:68px"></div><button type=button>콘텐츠 불러오기</button>'
+  let card=q('.loadCard40'),b=q('button'),timer
+  function skeleton40(){card.innerHTML='<i style="width:38px;height:38px;border-radius:50%"></i><div style="flex:1;display:grid;gap:7px"><i style="height:11px;width:95%;border-radius:6px"></i><i style="height:9px;width:68%;border-radius:6px"></i></div>';card.querySelectorAll('i').forEach(x=>{x.style.background='linear-gradient(110deg,#e2dff0 25%,#f7f5ff 48%,#e2dff0 72%)';x.style.backgroundSize='220% 100%';animate(x,{backgroundPosition:['100% 0','-100% 0']},1300).effect.updateTiming({easing:'linear'})})}
+  skeleton40();b.onclick=()=>{clearTimeout(timer);skeleton40();b.textContent='로딩 중…';timer=setTimeout(()=>{if(!root.isConnected)return;card.innerHTML='<div style="border-radius:50%;background:#5846ea;color:white;width:38px;line-height:38px;text-align:center">✓</div><div>콘텐츠 준비 완료<small style="display:block;color:#817a9b">데이터를 불러왔습니다</small></div>';b.textContent='다시 불러오기'},1100)}
+ }else if(i===5){
+  root.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;width:205px"><span>진행률</span><b>0%</b></div><progress value=0 max=100 aria-label="진행률" style="width:205px;height:12px;accent-color:#5846ea"></progress><div style="display:flex;gap:6px"><button type=button class=primary>시작</button><button type=button>초기화</button></div>'
+  let p=q('progress'),b=q('button'),o=q('b'),timer=0
+  function update(n){p.value=n;o.textContent=n+'%'}
+  b.onclick=()=>{clearInterval(timer);update(0);b.textContent='진행 중';timer=setInterval(()=>{if(!root.isConnected){clearInterval(timer);return}update(Math.min(100,p.value+5));if(p.value===100){clearInterval(timer);b.textContent='다시 시작'}},100)}
+  root.querySelectorAll('button')[1].onclick=()=>{clearInterval(timer);update(0);b.textContent='시작'}
+ }else if(i===6){
+  root.innerHTML='<label style="display:grid;gap:8px;text-align:left">정렬 기준<select aria-label="정렬 기준" style="width:180px;padding:12px;border:1px solid #cfc9e6;border-radius:10px;background:white;color:#29243d"><option>추천순</option><option>최신순</option><option>이름순</option></select></label><output>추천순 선택됨</output>';q('select').onchange=()=>q('output').textContent=q('select').value+' 선택됨'
+ }else if(i===7){
+  root.innerHTML='<input type=search aria-label="도시 검색" placeholder="도시 검색" style="width:205px;max-width:100%;background:white;border:1px solid #cfc9e6;border-radius:22px;padding:10px 15px"><div style="min-height:40px;display:flex;gap:4px;flex-wrap:wrap;justify-content:center"></div>'
+  let inp=q('input'),out=q('div'),cities=['서울','부산','울산','대구','제주']
+  function search(){out.replaceChildren();let arr=cities.filter(s=>s.includes(inp.value.trim()));for(let city of arr.slice(0,4)){let b=document.createElement('button');b.type='button';b.textContent=city;b.style.padding='6px 10px';b.onclick=()=>{inp.value=city;search()};out.append(b)}if(!arr.length)out.textContent='검색 결과 없음'}
+  inp.oninput=search;search()
+ }else if(i===8){
+  root.innerHTML='<div style="position:relative;width:220px;max-width:100%;padding-top:47px"><output class=valueBubble40 style="position:absolute;top:0;background:#28243e;color:white;padding:8px 14px;border-radius:10px;transform:translateX(-50%);font-size:22px;font-weight:800;line-height:1;pointer-events:none"><span></span><i style="position:absolute;left:50%;bottom:-5px;transform:translateX(-50%) rotate(45deg);width:10px;height:10px;background:#28243e"></i></output><input type=range class=range40 aria-label="값 조절" min=0 max=100 value=86 style="display:block;width:100%;height:24px;margin:0;padding:0;appearance:none;-webkit-appearance:none;border:0;border-radius:30px;background:transparent;touch-action:pan-y;cursor:ew-resize"></div>'
+  let inp=q('input'),out=q('output');function update(){let v=+inp.value;out.querySelector('span').textContent=v;out.style.left='calc('+v+'% + '+(12-v*.24)+'px)';inp.style.setProperty('--value40',v+'%')}inp.oninput=update;update()
+ }
+}
+cats.push('필수 UI 인터랙션')
+basicSpecs40.forEach(([old,ko,en,d,keywords,oldCat],i)=>{
+ let x=old?items.find(a=>a.ko===old&&a.c===oldCat):null
+ let fn=e=>basicDemo40(e,i)
+ if(old&&!x)throw new Error('기존 UI 항목 누락: '+old)
+ if(!x){add(31,ko+'/'+en,fn,d,'#eeedf8');x=items.at(-1)}
+ const oldKey=[x.ko,x.en,cats[x.c],keywords].join(' ')
+ Object.assign(x,{c:31,ko,en,f:fn,d,b:'#eeedf8',type40:i,oldKey40:oldKey})
+})
+
+const order=[31,30,25,26,27,28,29,18,2,19,20,21,22,23,24,12,9,10,11,5,3,6,1,7,13,8,17,14,16,15,4]
 const icons=['⊞','✦','▦','⇄','◩','▣','↕','T','◈','↗','☷','☰','◌','◫','◐','∿','▥','▧']
 const tags=['','애니메이션 움직임 모션 animation motion','페이지 배치 구조 레이아웃 layout','컴포넌트 차이 비교 ui','개선 전후 비교 원칙 디자인','모바일 앱 일상 UI','스크롤 내리기 scroll','텍스트 글자 글씨 타이포 typography text','스타일 질감 장식','버튼 호버 클릭 터치 마우스 hover button 상호작용','입력 폼 폼요소 input form','탐색 내비게이션 네비게이션 메뉴 navigation menu','로딩 대기 loading loader','화면 전환 장면 마스크 효과 transition clip path','이미지 사진 필터 보정 image photo filter','이징 속도 easing 곡선','차트 그래프 데이터 통계 chart graph','배경 패턴 무늬 background pattern']
 icons.push('❄','◇','▨','◑','A','☝','⌁')
 tags.push('날씨 파티클 화면 배경 떨어지는 흩날리는 입자 이펙트 particle','회전 모션 3d','패턴 배경','전환 장면','텍스트 글자','버튼 클릭 터치','svg 선 애니메이션')
 for(let [n,ic] of pointerGroups){icons.push(ic);tags.push('마우스 커서 포인터 mouse cursor pointer 터치 '+n+' '+({'커서 따라오기':'따라다니는 추적 따라오는 따라가기 follower','마우스 궤적':'꼬리 잔상 이동 트레일 trail 따라오는','마우스 입자':'파티클 잔상 꼬리 입자 따라오는','마우스 클릭':'탭 누르기 클릭 click','포인터 반응':'자석 인터랙션 주변 반응'}[n]))}
 icons.push('T');tags.push('텍스트 글자 타이포 문자 애니메이션 모션 typography text animation scramble highlight split flap tracking letter flip stagger rise')
+icons.push('▦');tags.push('필수 UI 바이브코딩 컴포넌트 인터랙션 interaction component')
 const aliases=[
 ['흔들|스윙|진자|젤리|시소','흔들림 흔들기 진동 떨림 흔들리는 shake'],['흐림|블러|유리','블러 흐리게 뿌옇게 blur 투명 유리'],['회전|스핀|뒤집|플립|궤도','회전 돌리기 돌아가는 빙글 spin rotate'],['모달|바텀시트|팝오버|하단 시트|확인창|패널','팝업 창 띄우기 modal popup'],['토스트|스낵바|알림|배지','메시지 안내 알림 notification'],['물결|파동|웨이브','물결 파도 파장 wave ripple'],['바운스|두근|점프|맥박','통통 튀는 튕기기 반동 bounce'],['등장|나타나기|열기','나타나는 페이드인 fade in 등장'],['퇴장|사라','사라지는 페이드아웃 fade out'],['패럴랙스','패럴렉스 파랄랙스 시차 배경 parallax'],['고정','고정 핀 스티키 sticky'],['전환|토글|스위치','켜기 끄기 토글 toggle switch'],['입력 중|스피너|로딩|윤곽','불러오기 대기 로딩 skeleton spinner'],['글자|타이핑','글자 타자기 타이핑 typing'],['격자|그리드','grid 격자 배치'],['진행|단계','progress 진행률 단계'],['원형|고리|도넛','동그라미 원 circle'],['입체|원근|기울','3d 입체감 깊이'],['확대|줌|축소','커지는 작아지는 zoom 크기'],['그라데이션|오로라|빛','그라디언트 그라데이션 gradient 발광'],['밀어서|슬라이|회전 목록','스와이프 밀기 드래그 swipe slide'],['좋아요|별점|저장','하트 추천 즐겨찾기 좋아요'],['색상|색조','컬러 색깔 color'],['입력|검색','검색창 텍스트 필드 form'],['토글|체크|라디오|선택','선택 옵션 체크'],['버튼|자석|스포트|기울','마우스 포인터 커서 hover'],['메뉴|탭|탐색','메뉴 탭 이동'],['차트|그래프|수치|대시보드','시각화 데이터 수치']]
 const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/g,'')
-for(let x of items){x.key=fold([x.ko,x.en,x.c===2?newLayoutTags[catalog[x.layout].g]:"",cats[x.c],tags[x.c],x.d,x.id>=mouseStart?'신규 추가 new':'',...aliases.filter(([re])=>new RegExp(re).test(x.ko)).map(a=>a[1])].join(' '))}
+for(let x of items){x.key=fold([x.ko,x.en,x.c===2?newLayoutTags[catalog[x.layout].g]:"",cats[x.c],tags[x.c],x.d,x.oldKey40||'',x.id>=mouseStart?'신규 추가 new':'',...aliases.filter(([re])=>new RegExp(re).test(x.ko)).map(a=>a[1])].join(' '))}
 let fresh=false,visible=[],expanded=false
 const by=id=>document.getElementById(id),jump=by('jump'),sort=by('sort'),freshBtn=by('new'),head=by('summary'),hero=by('hero'),gallery=by('gallery')
 const go=()=>gallery.scrollIntoView({block:'start'})
@@ -1524,7 +1603,7 @@ function card(x,box,j){
  show(x,el)
  el.insertAdjacentHTML('beforeend','<div class=cap><button class=name>'+x.ko+'<small>'+x.en+'</small></button><button id="save'+x.id+'" aria-label="'+x.ko+' 저장" class=icon>'+icon+'</button></div>')
  buttonsFor(x,el);mark(x);el.querySelector('.icon').onclick=()=>save(x);el.querySelector('.name').onclick=()=>openCard(x)
- let stage=el.firstChild;stage.onclick=v=>{if(!isPointer(x)&&!v.target.closest('button,label,input,select,textarea,details,.scroll,output,a')&&![6,9,10,11].includes(x.c)&&!['스포트라이트','입체 기울기','자석 버튼','밀어서 삭제'].includes(x.ko))openCard(x)}
+ let stage=el.firstChild;stage.onclick=v=>{if(!isPointer(x)&&!v.target.closest('button,label,input,select,textarea,details,.scroll,output,a')&&![6,9,10,11,31].includes(x.c)&&!['스포트라이트','입체 기울기','자석 버튼','밀어서 삭제'].includes(x.ko))openCard(x)}
 }
 function pick(i){let [a,b]=path37(i);chooseTree(a,b,i)}
 const hierarchy=[
@@ -1538,7 +1617,7 @@ const hierarchy=[
  ['글자 연출',[30,7,22]],['이미지·그래픽',[14,16,24]],['표면과 질감',[8]]
  ]],
  ['기능·컴포넌트용','▦',[
- ['입력·탐색',[10,11]],['상태·반응',[12,5]],['비교·디자인 원칙',[3,4]]
+ ['입력·탐색',[31,10,11]],['상태·반응',[12,5]],['비교·디자인 원칙',[3,4]]
  ]],
  ['애니메이션용','✧',[
  ['움직임',[1,19]],['타이밍',[15]]
@@ -1635,6 +1714,7 @@ function render(){
  visible=[]
  for(let [i,arr] of groups){
  if(i===30&&sort.value==='base')arr.sort((a,b)=>a.type38-b.type38)
+ if(i===31&&sort.value==='base')arr.sort((a,b)=>a.type40-b.type40)
  if(sort.value==='abc')arr.sort((a,b)=>a.ko.localeCompare(b.ko,'ko'))
  if(sort.value==='latest')arr.sort((a,b)=>b.id-a.id)
  let section=document.createElement('section');section.className='group'
@@ -2901,6 +2981,7 @@ function editorOrSite37(target,x,y){
  openSiteMenu37(x,y,target)
 }
 document.addEventListener('contextmenu',e=>{
+ if(e.composedPath().some(n=>n instanceof Element&&n.matches('[data-hold40][data-holding40]'))){e.preventDefault();return}
  if(e.shiftKey||e.target.closest('input,textarea,select,[contenteditable=true]'))return
  e.preventDefault()
  if(e.target.closest('#siteMenu37,#contextD'))return
@@ -2929,5 +3010,5 @@ window.addEventListener('scroll',e=>{if(e.target!==siteMenu37&&!siteMenu37.conta
 by('siteRemove37').onclick=removeReference37;by('siteCompareDel37').onclick=()=>deletePage37(pn)
 if(location.hash==='#samples')openSamples()
 
-pause.onclick=()=>{paused=!paused;motion()};render();motion();if(location.hash==="#text-effects")pick(30)
+pause.onclick=()=>{paused=!paused;motion()};render();motion();if(location.hash==="#text-effects")pick(30);else if(location.hash==="#essential-ui")pick(31)
 </script></html>

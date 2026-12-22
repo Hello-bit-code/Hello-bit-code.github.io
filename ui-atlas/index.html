@@ -458,8 +458,22 @@ html body .glassMode53{font-size:12px!important;max-width:150px;min-height:29px;
 @media(max-width:800px){html body{--glassBlur53:8px}html[data-glass53=enhanced] body{--glassBlur53:13px}}
 @media(prefers-reduced-transparency:reduce){html body{--glass52:#f3f6fb;--glassBlur53:0px}}
 
+/* Direction-aware mobile navigation: preserve the expanded header's document space. */
+#headGap55{display:none}
+@media(max-width:1050px){
+ html[data-compact55] body>header{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(93%,1420px);height:auto;min-height:0;display:flex;flex-wrap:nowrap;gap:0;padding:6px 8px;border-radius:0 0 18px 18px;z-index:9}
+ html[data-compact55] body>header>:not(.search){display:none!important}
+ html[data-compact55] body>header>label.search{display:flex;width:100%;min-width:0;flex:1;margin:0;padding:9px 12px;border-radius:15px;order:0}
+ html[data-compact55] body>header>label.search input{min-width:0;width:100%}
+ html[data-compact55] #headGap55{display:block;height:var(--fullHead55,110px);pointer-events:none}
+ html[data-compact55] body .shell>aside{visibility:hidden;pointer-events:none}
+ html[data-compact55]{scroll-padding-top:calc(var(--fixedHead37,58px) + 8px)}
+ html[data-compact55] #progress{display:none}
+}
+
 </style>
 <header><svg viewBox="0 0 32 32" fill="#6551f5"><path d="M0 16Q16 16 16 0Q16 16 32 16Q16 16 16 32Q16 16 0 16"/><circle cx="26" cy="6" r="4"/></svg><button id=home>UI Atlas</button><label class=search><svg width=21 height=21 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="이름이나 동작 검색 · 버튼, 흔들림, blur" aria-label="효과 검색"><kbd>/</kbd></label><button id="settingsOpen37" aria-label="사이트 설정" title="사이트 설정">⚙</button><button id="guideOpen" aria-haspopup="dialog">사이트 사용법</button><button id=pause>Ⅱ 정지</button><button id=fav>저장함 0</button><button id=basket>내 구성 0</button><button id=openDesk>직접 골라 편집해보기</button></header>
+<div id="headGap55" aria-hidden="true"></div>
 <div id=progress></div>
 <section id=hero><em id=total></em><h1>UI 효과 도감</h1><p>카드에서 직접 체험하고 이름을 눌러 크게 살펴보세요.</p><button id="examples36">샘플 확인해보기</button><button id=layoutEntry>레이아웃 80종 골라서 만들기 →</button><button id=fastDesk>직접 골라 편집해보기</button><button id="quickTouch">터치 체험</button><button id="mouseOpen" aria-controls="mx" aria-haspopup="dialog">↖ 마우스 레이아웃</button><button id="ai36">장바구니로 AI 요청문 만들기</button><button id=lookD>사이트 주소로 살펴보기</button><div id=quick></div><div id=heroArt aria-hidden=true><i style="--angle:0deg"></i><i style="--angle:60deg"></i><i style="--angle:120deg"></i><b>✦</b></div></section>
 <div class=shell><aside><button id="sampleNav37">▧ 샘플 확인해보기 <small>6종</small></button><div id="treeHead"><h3>카테고리</h3><span id="treePath"></span><button id="treeToggle" aria-controls="tree37" aria-expanded="false">분류 선택 +</button></div><nav id="tree37" aria-label="계층형 카테고리"></nav><button id="siteSettings37">⚙ 사이트 설정</button></aside>
@@ -518,7 +532,7 @@ html body .glassMode53{font-size:12px!important;max-width:150px;min-height:29px;
 <div id="labPad"><div id="labPaint"></div><span id="labIcon" hidden></span><div id="labHint"></div></div>
 <div class="labBar"><button id="labPrev">← 이전</button><div id="labBag"></div><button id="labNext">다음 →</button></div></dialog><button id="exitPointer"  hidden>체험 종료 ×</button><dialog id="desk" aria-label="직접 골라 편집해보기">
 <div id="contextD" role="menu" aria-label="편집 작업" hidden></div><div class="dbar">
-<button id="leaveDesk">← 도감</button><b>직접 골라 편집해보기 <span style="font-size:10px;color:#777;font-weight:normal">v5.2.1</span></b><small id="dsave" role="status"></small>
+<button id="leaveDesk">← 도감</button><b>직접 골라 편집해보기 <span style="font-size:10px;color:#777;font-weight:normal">v5.2.2</span></b><small id="dsave" role="status"></small>
 <button id="undoD" aria-label="실행 취소">↶</button><button id="redoD" aria-label="다시 실행">↷</button>
 <button id="guideDesk" aria-label="편집기 사용법">?</button><button id="menuD" aria-label="편집 메뉴" aria-haspopup="menu">⋯ 메뉴</button><button id="touchSample" hidden>터치 체험</button><button id="swarmEntryToggle44" aria-pressed="true" title="편집기 진입 애니메이션 켜기 또는 끄기">진입 효과 켜짐</button><button id="swarmReplay45" title="편집기 조립 애니메이션을 한 번 재생">↻ 연출 재생</button><button id="tryD">▷ 샘플 보기</button><button id="giveD">사이트 내보내기 ↗</button>
 </div>
@@ -3833,8 +3847,37 @@ purposes.forEach((label,i)=>{let b=document.createElement('button');b.textConten
 function openSamples(){samples.showModal();choose36(sampleKind)}
 by('examples36').onclick=by('sampleNav37').onclick=by('exampleDesk').onclick=openSamples
 by('treeToggle').onclick=()=>{mobileTree=!mobileTree;let nav=by('tree37');nav.classList.toggle('mobileTree',mobileTree);by('treeToggle').textContent=mobileTree?'분류 닫기 −':'분류 선택 +';by('treeToggle').setAttribute('aria-expanded',String(mobileTree))}
-function headHeight37(){document.documentElement.style.setProperty('--fixedHead37',Math.ceil(document.querySelector('header').getBoundingClientRect().height)+'px')}
-new ResizeObserver(headHeight37).observe(document.querySelector('header'))
+const header55=document.querySelector('body>header'),aside55=document.querySelector('.shell>aside'),root55=document.documentElement,mobile55=matchMedia('(max-width:1050px)');
+let compact55=false,lastY55=Math.max(0,scrollY),direction55=0,travel55=0,queued55=false,searchScroll55=0;
+function headHeight37(){
+ let height=Math.ceil(header55.getBoundingClientRect().height);
+ root55.style.setProperty('--fixedHead37',height+'px');
+ if(!compact55)root55.style.setProperty('--fullHead55',height+'px');
+}
+function compactNav55(on){
+ on=Boolean(on&&mobile55.matches);if(on===compact55)return;
+ if(on)headHeight37();
+ compact55=on;root55.toggleAttribute('data-compact55',on);
+ aside55.inert=on;if(on)aside55.setAttribute('aria-hidden','true');else aside55.removeAttribute('aria-hidden');
+ headHeight37();lastY55=Math.max(0,scrollY);direction55=travel55=0;
+}
+function scrollNav55(){
+ queued55=false;const y=Math.max(0,scrollY),dy=y-lastY55;lastY55=y;
+ if(!mobile55.matches){compactNav55(false);return}
+ if(y<=18){compactNav55(false);direction55=travel55=0;return}
+ if(document.querySelector('dialog[open]')||performance.now()<searchScroll55){direction55=travel55=0;return}
+ if(Math.abs(dy)<1)return;const dir=Math.sign(dy);
+ travel55=dir===direction55?travel55+Math.abs(dy):Math.abs(dy);direction55=dir;
+ const focused=document.activeElement,keyboardControl=focused!==by('q')&&focused?.matches(':focus-visible')&&(header55.contains(focused)||aside55.contains(focused));
+ if(dir>0&&y>56&&travel55>=18&&!keyboardControl)compactNav55(true);
+ else if(dir<0&&travel55>=12)compactNav55(false);
+}
+window.addEventListener('scroll',()=>{if(!queued55){queued55=true;requestAnimationFrame(scrollNav55)}},{passive:true});
+mobile55.addEventListener('change',()=>{compactNav55(false);headHeight37();lastY55=Math.max(0,scrollY);direction55=travel55=0});
+header55.addEventListener('focusin',e=>{if(e.target!==by('q'))compactNav55(false)});
+by('q').addEventListener('input',()=>{searchScroll55=performance.now()+450},true);
+document.addEventListener('keydown',e=>{if(compact55&&e.key==='Escape'&&!document.querySelector('dialog[open]'))compactNav55(false)});
+new ResizeObserver(headHeight37).observe(header55);headHeight37();
 
 by('close36').onclick=()=>samples.close()
 samples.addEventListener('close',()=>{stage36.replaceChildren();if(location.hash==='#samples')history.replaceState(null,'',location.pathname+location.search)})

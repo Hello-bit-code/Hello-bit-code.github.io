@@ -518,7 +518,7 @@ html body .glassMode53{font-size:12px!important;max-width:150px;min-height:29px;
 <div id="labPad"><div id="labPaint"></div><span id="labIcon" hidden></span><div id="labHint"></div></div>
 <div class="labBar"><button id="labPrev">← 이전</button><div id="labBag"></div><button id="labNext">다음 →</button></div></dialog><button id="exitPointer"  hidden>체험 종료 ×</button><dialog id="desk" aria-label="직접 골라 편집해보기">
 <div id="contextD" role="menu" aria-label="편집 작업" hidden></div><div class="dbar">
-<button id="leaveDesk">← 도감</button><b>직접 골라 편집해보기 <span style="font-size:10px;color:#777;font-weight:normal">v5.2</span></b><small id="dsave" role="status"></small>
+<button id="leaveDesk">← 도감</button><b>직접 골라 편집해보기 <span style="font-size:10px;color:#777;font-weight:normal">v5.2.1</span></b><small id="dsave" role="status"></small>
 <button id="undoD" aria-label="실행 취소">↶</button><button id="redoD" aria-label="다시 실행">↷</button>
 <button id="guideDesk" aria-label="편집기 사용법">?</button><button id="menuD" aria-label="편집 메뉴" aria-haspopup="menu">⋯ 메뉴</button><button id="touchSample" hidden>터치 체험</button><button id="swarmEntryToggle44" aria-pressed="true" title="편집기 진입 애니메이션 켜기 또는 끄기">진입 효과 켜짐</button><button id="swarmReplay45" title="편집기 조립 애니메이션을 한 번 재생">↻ 연출 재생</button><button id="tryD">▷ 샘플 보기</button><button id="giveD">사이트 내보내기 ↗</button>
 </div>
@@ -1819,18 +1819,47 @@ add(33,'스크롤 스웜 조립/Scroll-driven swarm build',e=>swarmScroll43(e),'
 Object.assign(items.at(-1),{scroll43:true,oldKey40:'scroll swarm build 스크롤 사이트 조립 스크롤 연동 역재생 화면 재구성 가상 커서 scroll-driven animation califa'})
 
 const creativeSources48=[
- ['스웜 정렬·치수 조립','Swarm guide build','커서가 곡선으로 이동하면서 치수·정렬선을 표시하고 박스와 글자를 완성합니다.','https://github.com/gost1930/cursor-swarm-build','https://surfsky.github.io/swarm-cursors-js/demo/','다중 커서 스웜 화면 조립 설계 가이드 blueprint snapping'],
+ ['스웜 정렬·치수 조립','Swarm guide build','각 가상 커서가 서로 다른 작업을 맡아 이동하며 실제 그려지는 모서리를 따라 치수와 정렬선을 표시하고 박스와 글자를 완성합니다.','https://github.com/gost1930/cursor-swarm-build','https://surfsky.github.io/swarm-cursors-js/demo/','다중 커서 스웜 화면 조립 설계 가이드 blueprint snapping'],
  ['리퀴드 잉크 반전','Liquid ink inversion','드래그하면 유체처럼 퍼지는 잉크가 글자와 배경을 반전합니다. Canvas 2D로 재구현한 잉크 근사 연출입니다.','https://github.com/tahabakri/fluid-cursor','https://tahabakri.github.io/fluid-cursor/','마우스 터치 유체 잉크 liquid ink fluid cursor 반전'],
  ['이미지 트레일','Image trail','마우스를 움직이거나 터치하면 이미지 카드가 경로에 남았다가 사라집니다. 편집기에서 내 이미지를 연결할 수 있습니다.','https://github.com/danielpetho/fancy','https://www.fancycomponents.dev/docs/components/image/image-trail','마우스 터치 이미지 사진 잔상 갤러리 image trail'],
  ['픽셀 장면 전환','Pixel transition','픽셀 격자가 흩어지면서 두 장면이 교체됩니다. 화면을 누르면 즉시 전환되며 내 이미지도 연결 가능합니다.','https://github.com/codrops/PixelTransition','https://tympanus.net/Development/PixelTransition/','페이지 사진 전환 픽셀 모자이크 pixel reveal'],
  ['ASCII 입체 회전','ASCII 3D','3D 도넛의 표면과 조명을 문자 명암으로 계산해 회전합니다. 마우스나 손가락으로 방향을 바꿀 수 있습니다.','https://github.com/mrdoob/three.js','https://threejs.org/examples/webgl_effects_ascii.html','문자 아스키 입체 회전 ascii torus 3d terminal'],
  ['도형 모핑','Shape morph','원의 외곽선을 부드럽게 보간하여 꽃 모양과 별, 사각형으로 바꿉니다. 클릭 또는 터치로 다음 도형으로 바뀝니다.','https://github.com/veltman/flubber','https://veltman.github.io/flubber/demos/basic-svg.html','도형 모핑 변형 아이콘 shape morph path interpolation']
 ]
+// Deterministic task choreography: each virtual cursor has its own job and approach/exit path.
+const swarmLayout54=[[13,15,294,25,'STUDIO / ATLAS'],[13,52,165,56,'Ideas in motion'],[188,52,119,88,''],[13,119,90,22,'Explore'],[13,151,91,25,'01 / DESIGN'],[115,151,91,25,'02 / BUILD'],[216,151,91,25,'03 / REVIEW']];
+function swarmFrame54(t,count=6){
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)},mix=(a,b,v)=>a+(b-a)*v;
+ const time=((t%8.4)+8.4)%8.4/8.4,workers=clamp(Math.round(count)||6,4,12);
+ const tasks=swarmLayout54.map(([x,y,w,h,txt],i)=>{const start=.135+i*.083,progress=ease((time-start)/.108),fill=ease((time-start-.108)/.082);return {x,y,w,h,txt,start,progress,fill}});
+ const poses=[];
+ for(let i=0;i<workers;i++){
+  const jobs=i<7?tasks.filter((_,j)=>j%workers===i):[tasks[i-7]];
+  for(let a of jobs){
+   if(!a)continue;
+   const supporting=i>=7,start=a.start+(supporting?.017:0),begin=start-.07,finish=start+.19,end=finish+.065;
+   if(time<begin||time>=end)continue;
+   // Assistants inspect the opposite edge rather than stacking over the active drag handle.
+   const anchor=supporting?{x:clamp(a.x-7,5,304),y:clamp(a.y+a.h*.48,5,174)}:{x:a.x,y:a.y};
+   const target=supporting?{x:clamp(a.x-7,5,304),y:clamp(a.y+a.h-7,5,174)}:{x:clamp(a.x+a.w,5,304),y:clamp(a.y+a.h,5,174)};
+   const park={x:clamp(anchor.x+(i%2?34:-34),5,307),y:clamp(anchor.y+(i%3===0?26:-26),5,174)},exit={x:clamp(target.x+(i%2?24:-24),5,307),y:clamp(target.y+20,5,174)};
+   let x,y,alpha;
+   if(time<start){const f=ease((time-begin)/.07),arc=Math.sin(f*Math.PI)*10; x=mix(park.x,anchor.x,f)+(i%2?arc:-arc);y=mix(park.y,anchor.y,f);alpha=ease((time-begin)/.028)}
+   else if(time<start+.108){const f=ease((time-start)/.108);x=mix(anchor.x,target.x,f);y=mix(anchor.y,target.y,f);alpha=1}
+   else if(time<finish){const f=ease((time-start-.108)/.082);x=mix(target.x,clamp(target.x-8,5,304),f);y=mix(target.y,clamp(target.y-6,5,174),f);alpha=1}
+   else {const f=ease((time-finish)/.065);x=mix(clamp(target.x-8,5,304),exit.x,f);y=mix(clamp(target.y-6,5,174),exit.y,f);alpha=1-f}
+   poses.push({id:i,x:clamp(x,5,307),y:clamp(y,5,174),alpha:clamp(alpha),supporting});break;
+  }
+ }
+ return {time,tasks,poses};
+}
+
 function creativeDemo48(host,kind,settings=null,assets={}){
  const cfg=settings||{},W=320,H=190,root=document.createElement('div'),canvas=document.createElement('canvas'),controls=document.createElement('div'),replay=document.createElement('button'),hint=document.createElement('span')
  root.className='creative48';root.dataset.creative=String(kind);root.style.cssText='width:100%;height:100%;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden;border-radius:9px;background:#111a2b;color:#ecf1ff;font:600 10px/1.35 system-ui,sans-serif;isolation:isolate'
  if(!settings)host.style.cssText+=';width:96%;height:92%;max-width:440px;max-height:300px;min-height:0;display:flex;align-items:stretch'
  canvas.width=640;canvas.height=380;canvas.style.cssText='width:100%;height:0;min-height:0;flex:1 1 0;display:block;touch-action:none;cursor:crosshair;object-fit:fill;user-select:none'
+ if(kind===0){canvas.style.objectFit='contain';canvas.style.background='#101929';canvas.style.cursor='default';canvas.style.touchAction='pan-y'}
  canvas.setAttribute('aria-label',creativeSources48[kind][0]+' 미리보기');canvas.tabIndex=0
  controls.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:6px;background:#111a2b;color:#ebf1ff;padding:4px 7px;flex-shrink:0'
  replay.type='button';replay.textContent=kind===3?'장면 전환':kind===5?'다음 도형':'↻ 재생';replay.style.cssText='font:600 10px system-ui;border:1px solid #65718a;color:#eaf1ff;background:#25334c;padding:4px 8px;border-radius:5px;cursor:pointer;white-space:nowrap'
@@ -1840,7 +1869,7 @@ function creativeDemo48(host,kind,settings=null,assets={}){
  const inkLayer=document.createElement('canvas');inkLayer.width=W;inkLayer.height=H;const inkCtx=inkLayer.getContext('2d')
  const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>{t=clamp(t);return t*t*(3-2*t)},tau=Math.PI*2
  const speed=clamp(Number(cfg.speed)||1,.1,5),strength=clamp(Number(cfg.strength??75),5,100)/100,accent=cfg.color||'#9376ff'
- let elapsed=paused?5.35:0,last=performance.now(),manual=-100,active=false,px=160,py=95,oldX=px,oldY=py,particles=[],stamps=[],sceneFrom=0,sceneTo=1,changeAt=0,shapeFrom=0,shapeTo=1,spinX=.45,spinY=0,visible=true,frameId=0,dead=false
+ let elapsed=paused?7.5:0,last=performance.now(),manual=-100,active=false,px=160,py=95,oldX=px,oldY=py,particles=[],stamps=[],sceneFrom=0,sceneTo=1,changeAt=0,shapeFrom=0,shapeTo=1,spinX=.45,spinY=0,visible=true,frameId=0,dead=false
  let image=null;if(cfg.image&&assets[cfg.image]){image=new Image();image.src=assets[cfg.image].data}
  function rect(x,y,w,h,color,r=5){c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,Math.max(0,Math.min(r,w/2,h/2)));c.fill()}
  function text(s,x,y,size=11,color='#fff',bold=false,align='left'){c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';c.font=(bold?'750 ':'500 ')+size+'px system-ui,sans-serif';c.fillText(s,x,y)}
@@ -1856,17 +1885,21 @@ function creativeDemo48(host,kind,settings=null,assets={}){
  }
  function pointer(e){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;oldX=px;oldY=py;px=clamp((e.clientX-r.left)/r.width)*W;py=clamp((e.clientY-r.top)/r.height)*H;manual=elapsed;active=true;if(kind===1)ink(px,py,px-oldX,py-oldY);if(kind===2&&(!stamps.length||Math.hypot(px-stamps.at(-1).x,py-stamps.at(-1).y)>17))stamp(px,py);if(kind===4){spinY+=(px-oldX)*.019;spinX+=(py-oldY)*.014}}
  function next(){manual=elapsed;if(kind===3){sceneFrom=sceneTo;sceneTo=(sceneTo+1)%4;changeAt=elapsed}else if(kind===5){shapeFrom=shapeTo;shapeTo=(shapeTo+1)%4;changeAt=elapsed}else{elapsed=0;manual=-100;particles=[];stamps=[];spinX=.45;spinY=0;changeAt=0}}
- replay.onclick=next;canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){try{canvas.setPointerCapture(e.pointerId)}catch{}}pointer(e);if(kind===3||kind===5)next()});canvas.addEventListener('pointermove',pointer);canvas.addEventListener('pointerup',()=>{active=false});canvas.addEventListener('pointercancel',()=>{active=false});canvas.addEventListener('pointerleave',()=>{active=false});canvas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}})
- const layout=[[13,15,294,25,'STUDIO / ATLAS'],[13,52,165,56,'Ideas in motion'],[188,52,119,88,''],[13,119,90,22,'Explore'],[13,151,91,25,'01 / DESIGN'],[115,151,91,25,'02 / BUILD'],[216,151,91,25,'03 / REVIEW']]
+ replay.onclick=next;canvas.addEventListener('pointerdown',e=>{if(kind===0)return;if(e.pointerType==='touch'){try{canvas.setPointerCapture(e.pointerId)}catch{}}pointer(e);if(kind===3||kind===5)next()});canvas.addEventListener('pointermove',e=>{if(kind!==0)pointer(e)});canvas.addEventListener('pointerup',()=>{active=false});canvas.addEventListener('pointercancel',()=>{active=false});canvas.addEventListener('pointerleave',()=>{active=false});canvas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}})
  function drawSwarm(t){
   background('#101929');for(let x=0;x<W;x+=16)line(x,0,x,H,'#25354a',.55);for(let y=0;y<H;y+=16)line(0,y,W,y,'#25354a',.55)
-  const time=(t%6.8)/6.8,colors=['#72e5c4','#9fbaff','#ffb979','#e8a6ed'],workers=Math.min(12,Math.max(4,Math.round(Number(cfg.density)||6)))
-  layout.forEach(([x,y,w,h,txt],i)=>{
-   let start=.10+i*.087,d=clamp((time-start)/.105),fill=smooth((time-start-.10)/.08);if(d<=0)return
-   const col=colors[i%4];if(fill){c.globalAlpha=fill;rect(x,y,w,h,i===1?'#e8f5e8':i===3?'#376b61':'#eff4f9',5);if(i===2)photo(x+4,y+4,w-8,h-8,2);if(txt)text(Array.from(txt).slice(0,Math.ceil(Array.from(txt).length*fill)).join(''),x+7,y+h/2,i===1?14:9,i===3?'#fff':'#24433e',true);c.globalAlpha=1}
-   if(d<1||fill<1){c.strokeStyle=col;c.setLineDash([3,2]);c.strokeRect(x,y,w*d,h*d);c.setLineDash([]);line(0,y,x,y,col,.5);line(x,0,x,y,col,.5);rect(x+Math.max(0,w*d-56),Math.max(0,y+h*d-13),56,13,col,2);text(Math.round(w*d)+'×'+Math.round(h*d),x+Math.max(0,w*d-53),Math.max(6,y+h*d-6),8,'#122337',true)}
-  })
-  for(let i=0;i<workers;i++){let p=clamp((time*1.4-i*.028)),slot=Math.min(layout.length-1,Math.floor(p*layout.length)),j=layout[slot],a=layout[Math.max(0,slot-1)],f=smooth(p*layout.length-slot),x=mix(a[0]+a[2],j[0]+j[2],f)+Math.sin(f*Math.PI)*18*Math.sin(i+1),y=mix(a[1]+a[3],j[1]+j[3],f)-Math.sin(f*Math.PI)*24+i%3*4;if(time>.88){x+= (time-.88)*120*(i%2?1:-1);y-= (time-.88)*300}c.globalAlpha=clamp(time*25)*clamp((.99-time)*16);c.fillStyle=colors[i%4];c.beginPath();c.moveTo(x,y);c.lineTo(x+10,y+7);c.lineTo(x+5,y+8);c.lineTo(x+3,y+14);c.fill();rect(x+8,y+10,20,10,'#213147',2);text('A'+(i+1),x+10,y+15,7,colors[i%4],true);c.globalAlpha=1}
+  const colors=['#72e5c4','#9fbaff','#ffb979','#e8a6ed','#c8e89d','#a9a0f7'],{tasks,poses}=swarmFrame54(t,Number(cfg.density)||6);
+  tasks.forEach(({x,y,w,h,txt,progress:d,fill},i)=>{
+   if(d<=0)return;const col=colors[i%colors.length];
+   if(fill>0){c.globalAlpha=fill;rect(x,y,w,h,i===1?'#e8f5e8':i===3?'#376b61':'#eff4f9',5);if(i===2)photo(x+4,y+4,w-8,h-8,2);if(txt)text(Array.from(txt).slice(0,Math.ceil(Array.from(txt).length*fill)).join(''),x+7,y+h/2,i===1?14:9,i===3?'#fff':'#24433e',true);c.globalAlpha=1}
+   if(d<1||fill<1){const rx=x+w*d,ry=y+h*d;c.strokeStyle=col;c.setLineDash([3,2]);c.strokeRect(x,y,w*d,h*d);c.setLineDash([]);line(0,y,x,y,col,.5);line(x,0,x,y,col,.5);
+    if(d>.07){const lx=clamp(rx-55,3,W-57),ly=clamp(ry-15,3,H-15);rect(lx,ly,54,12,col,2);text(Math.max(1,Math.round(w*d))+'×'+Math.max(1,Math.round(h*d)),lx+4,ly+6,8,'#122337',true)}
+   }
+  });
+  for(let p of poses){if(p.alpha<.01)continue;let {x,y,id,alpha}=p,col=colors[id%colors.length];c.globalAlpha=alpha;c.fillStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(x+8,y+5);c.lineTo(x+4,y+6);c.lineTo(x+2,y+11);c.closePath();c.fill();
+   // Labels move independently to the left near the right border and stay inside the stage.
+   const lx=x+30>W?Math.max(2,x-22):x+8,ly=clamp(y+9,3,H-12);rect(lx,ly,19,10,'#213147',2);text('A'+(id+1),lx+2,ly+5,7,col,true);c.globalAlpha=1
+  }
  }
  function ink(x,y,dx,dy){for(let i=0;i<5;i++){let a=i*2.399+elapsed*7;particles.push({x:x+Math.cos(a)*4,y:y+Math.sin(a)*4,vx:dx*.14+Math.cos(a)*1.3,vy:dy*.14+Math.sin(a)*1.3,life:1,r:10+strength*22+ (i%3)*3})}if(particles.length>100)particles.splice(0,particles.length-100)}
  function drawInk(t,dt){
@@ -1892,9 +1925,9 @@ function creativeDemo48(host,kind,settings=null,assets={}){
  // Draw a meaningful still before scheduling, including when system motion is reduced.
  function still(){
  c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
- if(kind===0)drawSwarm(paused?5.35:.1);else if(kind===1)drawInk(0,0);else if(kind===2)trail(0);else if(kind===3)pixel(0);else if(kind===4)ascii(0);else morph(0)
+ if(kind===0)drawSwarm(paused?7.5:.1);else if(kind===1)drawInk(0,0);else if(kind===2)trail(0);else if(kind===3)pixel(0);else if(kind===4)ascii(0);else morph(0)
  }
- canvas.atlasPrint48=()=>{cancelAnimationFrame(frameId);observer?.disconnect();c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);if(kind===0)drawSwarm(5.6);else if(kind===1){for(let i=0;i<12;i++)ink(45+i*18,95+20*Math.sin(i*.6),3,1);drawInk(0,0)}else if(kind===2){elapsed=1;for(let i=0;i<5;i++)stamps.push({x:64+i*45,y:110-i*8,t:.15+i*.15,i});trail(1)}else if(kind===3)pixel(.8);else if(kind===4)ascii(2);else morph(.7)}
+ canvas.atlasPrint48=()=>{cancelAnimationFrame(frameId);observer?.disconnect();c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);if(kind===0)drawSwarm(7.5);else if(kind===1){for(let i=0;i<12;i++)ink(45+i*18,95+20*Math.sin(i*.6),3,1);drawInk(0,0)}else if(kind===2){elapsed=1;for(let i=0;i<5;i++)stamps.push({x:64+i*45,y:110-i*8,t:.15+i*.15,i});trail(1)}else if(kind===3)pixel(.8);else if(kind===4)ascii(2);else morph(.7)}
  still()
  frameId=requestAnimationFrame(frame)
 }

@@ -402,12 +402,17 @@ body.mouseOverride #siteMenu37,body.mouseOverride #siteMenu37 *{cursor:auto!impo
 .range40::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;border:2px solid #fff;background:white;box-shadow:0 2px 8px #27234455}
 .range40::-moz-range-track{height:8px;border-radius:20px;background:linear-gradient(to right,#5b49da 0 var(--value40),#d1cde2 var(--value40) 100%)}
 .range40::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:2px solid white;background:white;box-shadow:0 2px 8px #27234455}
+
+#desk.deskSwarm44{background:#101929}
+#desk.deskSwarm44 .dbar,#desk.deskSwarm44 .dleft,#desk.deskSwarm44 .dright,#desk.deskSwarm44 .dmid{background:white}
+#desk #swarmEntryToggle44[aria-pressed=true]{color:#176c61;background:#e5f7f3;border-color:#b8e6db}
+#desk #swarmEntryToggle44[aria-pressed=false]{color:#625e73;background:#f1eff4;border-color:#ddd9e5}
 </style>
 <header><svg viewBox="0 0 32 32" fill="#6551f5"><path d="M0 16Q16 16 16 0Q16 16 32 16Q16 16 16 32Q16 16 0 16"/><circle cx="26" cy="6" r="4"/></svg><button id=home>UI Atlas</button><label class=search><svg width=21 height=21 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="이름이나 동작 검색 · 버튼, 흔들림, blur" aria-label="효과 검색"><kbd>/</kbd></label><button id="settingsOpen37" aria-label="사이트 설정" title="사이트 설정">⚙</button><button id="guideOpen" aria-haspopup="dialog">사이트 사용법</button><button id=pause>Ⅱ 정지</button><button id=fav>저장함 0</button><button id=basket>내 구성 0</button><button id=openDesk>직접 골라 편집해보기</button></header>
 <div id=progress></div>
 <section id=hero><em id=total></em><h1>UI 효과 도감</h1><p>카드에서 직접 체험하고 이름을 눌러 크게 살펴보세요.</p><button id="examples36">샘플 확인해보기</button><button id=layoutEntry>레이아웃 80종 골라서 만들기 →</button><button id=fastDesk>직접 골라 편집해보기</button><button id="quickTouch">터치 체험</button><button id="mouseOpen" aria-controls="mx" aria-haspopup="dialog">↖ 마우스 레이아웃</button><button id="ai36">장바구니로 AI 요청문 만들기</button><button id=lookD>사이트 주소로 살펴보기</button><div id=quick></div><div id=heroArt aria-hidden=true><i style="--angle:0deg"></i><i style="--angle:60deg"></i><i style="--angle:120deg"></i><b>✦</b></div></section>
 <div class=shell><aside><button id="sampleNav37">▧ 샘플 확인해보기 <small>6종</small></button><div id="treeHead"><h3>카테고리</h3><span id="treePath"></span><button id="treeToggle" aria-controls="tree37" aria-expanded="false">분류 선택 +</button></div><nav id="tree37" aria-label="계층형 카테고리"></nav><button id="siteSettings37">⚙ 사이트 설정</button></aside>
-<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><div id=textCompare38 hidden style="padding:12px;margin:8px 0 16px;border:1px solid var(--line,#ddd);border-radius:12px"><label for=phraseInput38>12종 동일 문구 · 2.4초 기준</label><div class=row style="flex-wrap:wrap;margin-top:8px"><input id=phraseInput38 maxlength=24 value="글자 효과" style="min-width:0;flex:1" aria-label="비교할 글자"><button id=replay38>적용 · 다시 보기</button></div></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 4.2　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a><a href="https://keptarkiv.github.io/guides/p006/" target="_blank" rel="noopener noreferrer">Fluid UI 참고 가이드</a><a href="https://github.com/califa/swarm-site" target="_blank" rel="noopener noreferrer">Swarm Site 참고 저장소</a></footer>
+<div id=gallery><div id=tools><b id=summary aria-live=polite></b><select id=jump aria-label="분류 바로가기" style="display:none"></select><button id=new>신규</button><select id=sort aria-label="분류 내 정렬"><option value=base>추천순</option><option value=abc>가나다순</option><option value=latest>추가순</option></select><button id=expand></button><button id=reset>초기화</button></div><div id=layerFilters hidden></div><div id=textCompare38 hidden style="padding:12px;margin:8px 0 16px;border:1px solid var(--line,#ddd);border-radius:12px"><label for=phraseInput38>12종 동일 문구 · 2.4초 기준</label><div class=row style="flex-wrap:wrap;margin-top:8px"><input id=phraseInput38 maxlength=24 value="글자 효과" style="min-width:0;flex:1" aria-label="비교할 글자"><button id=replay38>적용 · 다시 보기</button></div></div><main></main></div></div><button id=backTop aria-label="맨 위로" hidden>↑</button><footer>UI Atlas 4.3　·　참고 자료 <a href="https://animate.style/">Animate.css</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI APG</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations">MDN</a><a href="https://ianlunn.github.io/Hover/">Hover.css</a><a href="https://ui.shadcn.com/docs/components">shadcn/ui</a><a href="https://easings.net/">Easings</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter">Filters</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path">Clip path</a><a href="https://tholman.com/cursor-effects/">Cursor Effects</a><a href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/">Codrops</a><a href="https://reactbits.dev/animations/target-cursor">React Bits</a><a href="https://keptarkiv.github.io/guides/p006/" target="_blank" rel="noopener noreferrer">Fluid UI 참고 가이드</a><a href="https://github.com/califa/swarm-site" target="_blank" rel="noopener noreferrer">Swarm Site 참고 저장소</a></footer>
 <dialog aria-labelledby=title><div id=meta></div><div class=row><h2 id=title></h2><button id=closeBtn>닫기 ×</button></div><div id=zoom></div><p id=desc></p><div id=related></div><div class=row><button id=launch hidden>레이아웃 편집</button><button id=restart>↻ 다시 보기</button><button id=store></button><button id=copy>이름 복사</button><button id=prev aria-label=이전>←</button><button id=next aria-label=다음>→</button></div><div id=message role=status></div></dialog><dialog id=studio aria-label="레이아웃 편집">
 <div class=row><h2>레이아웃 편집</h2><button id=done>닫기 ×</button></div>
 <div class=work>
@@ -464,7 +469,7 @@ body.mouseOverride #siteMenu37,body.mouseOverride #siteMenu37 *{cursor:auto!impo
 <div id="contextD" role="menu" aria-label="편집 작업" hidden></div><div class="dbar">
 <button id="leaveDesk">← 도감</button><b>직접 골라 편집해보기</b><small id="dsave" role="status"></small>
 <button id="undoD" aria-label="실행 취소">↶</button><button id="redoD" aria-label="다시 실행">↷</button>
-<button id="guideDesk" aria-label="편집기 사용법">?</button><button id="menuD" aria-label="편집 메뉴" aria-haspopup="menu">⋯ 메뉴</button><button id="touchSample" hidden>터치 체험</button><button id="tryD">▷ 샘플 보기</button><button id="giveD">사이트 내보내기 ↗</button>
+<button id="guideDesk" aria-label="편집기 사용법">?</button><button id="menuD" aria-label="편집 메뉴" aria-haspopup="menu">⋯ 메뉴</button><button id="touchSample" hidden>터치 체험</button><button id="swarmEntryToggle44" aria-pressed="true" title="편집기 진입 애니메이션 켜기 또는 끄기">진입 효과 켜짐</button><button id="tryD">▷ 샘플 보기</button><button id="giveD">사이트 내보내기 ↗</button>
 </div>
 <div class="dgrid">
 <div class="dleft">
@@ -539,7 +544,7 @@ body.mouseOverride #siteMenu37,body.mouseOverride #siteMenu37 *{cursor:auto!impo
 <textarea id="codeD" placeholder="HTML 또는 CSS 붙여넣기" aria-label="참고 코드"></textarea>
 <p id="findD" role=status></p><div id="matchesD"></div>
 <div class=drow><button id="applyURL" class=primary>선택한 효과 추가 후 편집</button></div>
-<p>검출한 속성과 비슷한 도감 예시를 추천합니다. 외부 페이지의 내부 코드는 수정하지 않으며, 편집기의 페이지 위에 다른 효과를 배치합니다.</p></dialog><dialog id="guide" aria-labelledby="guideName"><div class="gTop"><div><h2 id="guideName">사이트 사용법</h2><button id="guideClose">닫기 ×</button></div><div role="tablist" id="guideTabs" aria-label="사용법 주제"></div></div><div id="guideBody" role="tabpanel" tabindex="0"><h3 id="guideTitle"></h3><ol id="guideSteps"></ol><button id="guideGo"></button></div></dialog><dialog id="settings37" aria-label="사이트 설정"><div class="row"><h2>사이트 설정</h2><button id="closeSettings37">닫기 ×</button></div><label><input type="checkbox" id="compareShow37">사이트 비교·주소 분석 메뉴 표시</label><p>끄면 도감의 사이트 주소 기능이 숨겨집니다. 저장된 비교 페이지는 유지됩니다. 편집기에서 비교 페이지나 외부 사이트 요소만 삭제할 수 있습니다.</p><p>일반 우클릭은 UI Atlas 전용 메뉴를 엽니다. Shift + 우클릭 및 입력창에서는 브라우저 기본 메뉴를 사용할 수 있습니다.</p></dialog><div id="siteMenu37" role="menu" popover="manual" hidden></div>
+<p>검출한 속성과 비슷한 도감 예시를 추천합니다. 외부 페이지의 내부 코드는 수정하지 않으며, 편집기의 페이지 위에 다른 효과를 배치합니다.</p></dialog><dialog id="guide" aria-labelledby="guideName"><div class="gTop"><div><h2 id="guideName">사이트 사용법</h2><button id="guideClose">닫기 ×</button></div><div role="tablist" id="guideTabs" aria-label="사용법 주제"></div></div><div id="guideBody" role="tabpanel" tabindex="0"><h3 id="guideTitle"></h3><ol id="guideSteps"></ol><button id="guideGo"></button></div></dialog><dialog id="settings37" aria-label="사이트 설정"><div class="row"><h2>사이트 설정</h2><button id="closeSettings37">닫기 ×</button></div><label><input type="checkbox" id="compareShow37">사이트 비교·주소 분석 메뉴 표시</label><label><input type="checkbox" id="swarmEntrySetting44" checked>편집기 스웜 진입 효과</label><p>편집기 자체가 열릴 때 화면이 조립됩니다. 끄면 즉시 열립니다.</p><p>끄면 도감의 사이트 주소 기능이 숨겨집니다. 저장된 비교 페이지는 유지됩니다. 편집기에서 비교 페이지나 외부 사이트 요소만 삭제할 수 있습니다.</p><p>일반 우클릭은 UI Atlas 전용 메뉴를 엽니다. Shift + 우클릭 및 입력창에서는 브라우저 기본 메뉴를 사용할 수 있습니다.</p></dialog><div id="siteMenu37" role="menu" popover="manual" hidden></div>
 <script>
 const atlasSource=document.currentScript.textContent,demoStyle=document.querySelector("style").textContent;
 
@@ -1991,7 +1996,7 @@ function markDesk(){
 const endPreview=touchPreview(by('touchSample'),board)
 D.addEventListener('close',endPreview)
 function refresh(save=true){
- closeMenuD()
+ stopDeskSwarm44();closeMenuD()
  let p=page()
  by('siteRemove37').hidden=!p.layers.some(b=>b.id===-3)
  by('siteCompareDel37').hidden=p.name!=='사이트 비교'&&!p.layers.some(b=>b.id===-3)
@@ -2234,8 +2239,75 @@ D.onkeydown=e=>{
  e.preventDefault();if(!e.repeat)historyD();b.x=clampD(b.x+v[0]*(e.shiftKey?10:1),0,page().w-b.w);b.y=clampD(b.y+v[1]*(e.shiftKey?10:1),0,page().h-b.h)
  positionD(board.querySelector('[data-uid="'+b.uid+'"]'),b);propertyD();saveDesk()
 }
+let deskSwarmEnabled44=true,deskSwarmRun44=null
+try{deskSwarmEnabled44=localStorage.getItem('atlas-desk-swarm-entry')!=='0'}catch{}
+function syncDeskSwarm44(){
+ const b=by('swarmEntryToggle44'),c=by('swarmEntrySetting44')
+ b.textContent=deskSwarmEnabled44?'진입 효과 켜짐':'진입 효과 꺼짐'
+ b.setAttribute('aria-pressed',String(deskSwarmEnabled44));c.checked=deskSwarmEnabled44
+}
+function stopDeskSwarm44(){
+ const run=deskSwarmRun44
+ if(!run)return
+ deskSwarmRun44=null
+ clearTimeout(run.timer)
+ run.animations.forEach(a=>a.cancel())
+ run.overlay.remove();D.classList.remove('deskSwarm44')
+}
+function setDeskSwarm44(on,preview=false){
+ deskSwarmEnabled44=!!on
+ try{localStorage.setItem('atlas-desk-swarm-entry',on?'1':'0')}catch{}
+ if(!on)stopDeskSwarm44()
+ syncDeskSwarm44()
+ if(on&&preview&&D.open&&!viewD)startDeskSwarm44()
+}
+function startDeskSwarm44(){
+ stopDeskSwarm44()
+ if(!deskSwarmEnabled44||!D.open||viewD||paused||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const d=D.getBoundingClientRect(),duration=2400
+ const panels=['.dbar','.dmid','.dleft','.dright'].map(s=>D.querySelector(s)).filter(el=>el&&el.getBoundingClientRect().width>0)
+ if(!panels.length)return
+ const overlay=document.createElement('div');overlay.className='deskSwarmOverlay44';overlay.setAttribute('aria-hidden','true')
+ overlay.style.cssText='position:absolute;inset:0;z-index:90;pointer-events:none;overflow:hidden;isolation:isolate;background-image:linear-gradient(#84a8d524 1px,transparent 1px),linear-gradient(90deg,#84a8d524 1px,transparent 1px);background-size:24px 24px'
+ const run={overlay,animations:[],timer:null};deskSwarmRun44=run
+ D.classList.add('deskSwarm44');D.append(overlay)
+ // Real editor panels reveal in order; only temporary animation properties are used.
+ const f=(offset,props)=>({offset,...props})
+ const anim=(el,frames)=>{let a=el.animate(frames,{duration,fill:'both',easing:'linear'});run.animations.push(a);return a}
+ anim(overlay,[f(0,{opacity:1}),f(.76,{opacity:1}),f(.94,{opacity:0}),f(1,{opacity:0})])
+ const rect=el=>{let r=el.getBoundingClientRect();return {x:r.left-d.left,y:r.top-d.top,w:r.width,h:r.height}}
+ const targets=panels.map(rect)
+ panels.forEach((el,i)=>{
+  const start=.075+i*.165,end=start+.24,r=targets[i]
+  anim(el,[f(0,{opacity:0,clipPath:'inset(0 100% 0 0)'}),f(start,{opacity:0,clipPath:'inset(0 100% 0 0)'}),f(start+.04,{opacity:1,clipPath:'inset(0 92% 0 0)'}),f(end,{opacity:1,clipPath:'inset(0 0 0 0)'}),f(1,{opacity:1,clipPath:'inset(0 0 0 0)'})])
+  const outline=document.createElement('div');outline.className='deskSwarmOutline44';outline.style.cssText='position:absolute;left:'+Math.max(0,r.x+2)+'px;top:'+Math.max(0,r.y+2)+'px;width:'+Math.max(0,r.w-4)+'px;height:'+Math.max(0,r.h-4)+'px;border:1.5px solid #71d8e4;box-shadow:inset 0 0 12px #9be8fa44,0 0 12px #9be8fa33;border-radius:7px'
+  overlay.append(outline);anim(outline,[f(0,{opacity:0,clipPath:'inset(0 100% 0 0)'}),f(Math.max(0,start-.035),{opacity:0,clipPath:'inset(0 100% 0 0)'}),f(start+.03,{opacity:1,clipPath:'inset(0 0 0 0)'}),f(end,{opacity:1,clipPath:'inset(0 0 0 0)'}),f(end+.1,{opacity:0,clipPath:'inset(0 0 0 0)'}),f(1,{opacity:0,clipPath:'inset(0 0 0 0)'})])
+ })
+ const colors=['#80e8d3','#adbeff','#ffcc89','#e8b8f6']
+ const pos=(r,j)=>[Math.max(5,Math.min(d.width-45,r.x+r.w*(.16+.25*(j%3)))),Math.max(5,Math.min(d.height-30,r.y+r.h*(.22+.19*(j%3))))]
+ for(let j=0;j<8;j++){
+  const cursor=document.createElement('div'),color=colors[j%colors.length],a=targets[(j+1)%targets.length],b=targets[j%targets.length],c=targets[(j+2)%targets.length],p0=[d.width*(.12+(j*23%75)/100),d.height*(.08+(j*17%72)/100)],p1=pos(a,j),p2=pos(b,j+1),p3=pos(c,j+2)
+  cursor.className='deskSwarmCursor44';cursor.style.cssText='position:absolute;display:flex;align-items:start;gap:3px;font:700 10px system-ui;color:'+color+';white-space:nowrap;filter:drop-shadow(0 2px 2px #10172a88)'
+  cursor.innerHTML='<i style="display:block;width:15px;height:19px;background:'+color+';clip-path:polygon(0 0,100% 68%,56% 70%,42% 100%)"></i><span style="margin-top:9px;padding:2px 4px;background:#172237;border:1px solid '+color+';border-radius:4px">C'+(j+1)+'</span>';overlay.append(cursor)
+  let time=.13+j*.033
+  const k=(offset,p,opacity)=>f(offset,{transform:'translate('+p[0]+'px,'+p[1]+'px)',opacity})
+  anim(cursor,[k(0,p0,0),k(.045,p0,1),k(time,p1,1),k(time+.18,p2,1),k(.76,p3,1),k(.86,p3,0),k(1,p3,0)])
+ }
+ const hint=document.createElement('div');hint.textContent='편집기 구성 중 · 클릭하면 건너뛰기';hint.style.cssText='position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:9px 14px;background:#19263bed;color:#e8f4ff;border:1px solid #52677b;border-radius:20px;white-space:nowrap;font:600 12px system-ui'
+ overlay.append(hint)
+ run.timer=setTimeout(()=>{if(deskSwarmRun44===run)stopDeskSwarm44()},duration+40)
+}
+by('swarmEntryToggle44').onclick=()=>setDeskSwarm44(!deskSwarmEnabled44,true)
+by('swarmEntrySetting44').onchange=e=>setDeskSwarm44(e.target.checked)
+D.addEventListener('pointerdown',stopDeskSwarm44,true)
+D.addEventListener('keydown',stopDeskSwarm44,true)
+D.addEventListener('wheel',stopDeskSwarm44,{capture:true,passive:true})
+D.addEventListener('close',stopDeskSwarm44)
+window.addEventListener('resize',stopDeskSwarm44)
+syncDeskSwarm44()
+
 async function deskOpen(){
- await readyD;viewD=false;if(!D.open)D.showModal();refresh(false)
+ await readyD;viewD=false;const opening=!D.open;if(opening)D.showModal();refresh(false);if(opening)startDeskSwarm44()
 }
 by('openDesk').onclick=by('fastDesk').onclick=deskOpen
 by('leaveDesk').onclick=by('shopMore').onclick=()=>D.close()
@@ -3049,15 +3121,15 @@ by('make36').onclick=async()=>{
  if(empty)proj.pages[0]=structuredClone(samplePage)
  else pn=proj.pages.push(structuredClone(samplePage))-1
  focusD='';viewD=false;samples.close();by('scaleD').value='0'
- if(!D.open)D.showModal()
- refresh();mat.scrollTop=0;by('goal36').value=purposes[sampleKind]
+ const opening=!D.open;if(opening)D.showModal()
+ refresh();mat.scrollTop=0;by('goal36').value=purposes[sampleKind];if(opening)startDeskSwarm44()
 }
 window.addEventListener('hashchange',()=>{if(location.hash==='#samples'&&!samples.open)openSamples()})
 const settings37=by('settings37'),siteMenu37=by('siteMenu37')
 let comparison37=true
 try{comparison37=localStorage.getItem('atlas-compare-visible')!=='0'}catch{}
 function applySettings37(){
- by('compareShow37').checked=comparison37
+ syncDeskSwarm44();by('compareShow37').checked=comparison37
  by('lookD').hidden=!comparison37
  by('embedD').hidden=!comparison37
 }

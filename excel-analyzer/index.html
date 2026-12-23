@@ -1,0 +1,123 @@
+<!doctype html><html lang="ko"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Cell Atlas · 엑셀 분석기</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(92%,1240px);font:15px Arial,"Noto Sans KR",sans-serif;color:#20212a;letter-spacing:-.035em;--v:#5946e8;--l:#e6e6ef}header,.row,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{height:76px;border-bottom:1px solid var(--l)}strong{font:bold 24px Arial;letter-spacing:-1.3px;margin-right:auto}button,input,select{font:inherit;color:inherit;padding:10px 16px;border-radius:24px;border:1px solid var(--l);background:white;max-width:100%}button,select,tr[data-i]{cursor:pointer}button:hover,select:hover{border-color:var(--v)}.primary,.on{background:#20212a;color:white}.intro{margin:42px 0 28px;justify-content:space-between;align-items:end}h1{font-size:clamp(36px,4vw,56px);margin:0 0 10px;letter-spacing:-.07em}p,small,footer,summary{line-height:1.65;color:#666978;margin:0}#file{background:#f6f6fa;border-radius:15px;padding:15px 20px;overflow-wrap:anywhere}b,em{color:var(--v);font-style:normal}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}.stats button{text-align:left;border-radius:18px;padding:20px;background:var(--c);border-color:transparent;font-weight:bold}.stats button:hover{border-color:var(--v)}.stats span{float:right;font-size:22px}.stats big{display:block;font-size:32px;margin-top:14px;font-weight:bold}nav{gap:6px;margin-bottom:16px;font-size:14px}input{background:#f5f5f8;border:0;border-radius:12px;width:260px;margin-left:auto;padding:13px}main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:18px;align-items:start}section,aside{border:1px solid var(--l);border-radius:18px;overflow:hidden}aside{padding:22px;overflow-wrap:anywhere}h2{margin:0 0 15px;font-size:21px}h3{font-size:14px;margin:21px 0 9px}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:14px}td,th{padding:14px 13px;border-bottom:1px solid #efeff5;max-width:195px;overflow:hidden;text-overflow:ellipsis}th{background:#f8f8fb;color:#686977;font-weight:500;position:sticky;top:0}td button{border:0;background:none;color:var(--v);padding:0;font-weight:bold}tr:hover,.sel{background:#f2efff}.sel{box-shadow:inset 3px 0 var(--v)}.bad{color:#ba3744}.box{background:#f6f5fc;border-radius:12px;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:210px;overflow:auto}.box big{font-weight:bold;font-size:24px}code{display:block;color:#523fce;margin-top:8px;white-space:pre-wrap}.link{margin:3px 4px 3px 0;font-size:13px;padding:8px 12px;overflow-wrap:anywhere}.pager{padding:12px;justify-content:space-between}button:disabled{opacity:.4;cursor:default}footer{justify-content:space-between;margin:24px 0;font-size:13px}summary{cursor:pointer}details{margin-bottom:30px}#msg{color:#ac3544}body.drag{outline:3px dashed var(--v)}
+@media(max-width:950px){main{grid-template-columns:100%}input{margin:0;width:100%}.stats{gap:8px}.stats button{padding:14px}aside{grid-row:1}}@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.stats big{font-size:24px;margin-top:6px}header button,nav button,select{font-size:13px;padding:9px}strong{font-size:19px}header{gap:6px}.intro{margin:25px 0 18px}header svg{width:26px}}
+</style>
+<header><svg width="34" viewBox="0 0 34 34" fill="#5946e8"><rect width="15" height="15" rx="4"/><rect y="19" width="15" height="15" rx="4"/><rect x="19" y="19" width="15" height="15" rx="4"/><circle cx="26" cy="8" r="7" fill="#ae9aff"/></svg><strong>Cell Atlas</strong><button onclick="demo()">예제 보기</button><button class="primary" onclick="$('pick').click()">↑ 파일 열기</button><input hidden type=file id=pick accept=".xlsx,.xlsm"></header>
+<div class="row intro"><div><h1>엑셀 분석기</h1><p>셀을 선택해 계산에 쓰인 값과 결과가 사용된 곳을 확인하세요.</p></div><button id=file onclick="$('pick').click()"></button></div>
+<p role=status id=msg></p><div class=stats id=stats></div>
+<nav><select id=sheet aria-label="시트"></select><div class=row id=tabs></div><input type=search id=q placeholder="⌕  항목, 셀 주소, 값, 수식 검색" aria-label="검색"></nav>
+<main><section><div style="overflow:auto;max-height:560px"><table><thead><tr><th>셀</th><th>시트</th><th>행 항목</th><th>열 항목</th><th>값</th><th>유형</th></tr></thead><tbody id=rows></tbody></table></div><div class="row pager"><button id=prev>← 이전</button><small id=count></small><button id=next>다음 →</button></div></section><aside id=info></aside></main>
+<footer><span>이 브라우저에서만 분석합니다. 파일을 끌어다 놓으세요. · XLSX / XLSM</span><span>Cell Atlas 1.0</span></footer>
+<details><summary>분석 기준과 지원 범위</summary><p>각 시트 첫 데이터 행과 각 행 첫 입력값을 항목명으로 추정합니다. 값은 저장된 원시 값이며 날짜는 일련번호로 보일 수 있습니다. 수식과 매크로를 실행하지 않아 저장된 결과가 없거나 오래된 경우 Excel에서 재계산 후 저장해 주세요. 오류는 저장된 오류 코드와 수식의 깨진 참조를 검사합니다. 확인 대상은 결과 미저장, 참조 시트 누락, 공유 수식 생략 등입니다. 업무상 잘못된 숫자는 자동 판정하지 않습니다.</p><p>직접 연결된 A1 주소 및 사각 범위를 추적합니다. 빈 셀은 목록에서 제외합니다. 이름 정의, 표 참조, 외부 연결, 전체 열·행, 3차원 참조, 동적 참조 및 공유 수식은 연결이 누락되거나 부정확할 수 있습니다. 숫자 비교는 선택값에서 기준값을 뺍니다. 암호화 파일과 구형 XLS는 지원하지 않습니다. 파일 25MB, 읽는 XML 합계 60MB, 데이터 10만 셀 이내에서 사용하세요.</p></details>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),fmt=x=>typeof x==='number'?x.toLocaleString('ko-KR',{maximumSignificantDigits:15}):x
+let cells=[],names=[],mode=0,page=0,selected,base,filtered=[],ticket=0
+const labels=['전체','수식','오류','확인 필요'],tests=[()=>true,c=>c.f!=null,c=>c.err,c=>c.warn&&!c.err]
+function pos(a){let [,l,r]=a.match(/^([A-Z]+)(\d+)$/);return [Array.from(l).reduce((v,x)=>v*26+x.charCodeAt()-64,0),+r]}
+function refs(f,s){
+let out=[]
+for(let m of f.replace(/"(?:[^"]|"")*"/g,' ').matchAll(/(?<![\p{L}\d_.\]])(?:(?:'((?:[^']|'')+)'|([\p{L}\d_.]+))!)?\$?([A-Z]{1,3})\$?(\d{1,7})(?:\s*:\s*\$?([A-Z]{1,3})\$?(\d{1,7}))?(?![\p{L}\d_.(\]!])/giu)){
+let a=(m[3]+m[4]).toUpperCase(),b=m[5]?(m[5]+m[6]).toUpperCase():a,[x,y]=pos(a),[u,v]=pos(b)
+if(Math.max(x,u)>16384||Math.max(y,v)>1048576)continue
+out.push({s:(m[1]?.replaceAll("''","'")||m[2]||s).toLowerCase(),x:Math.min(x,u),u:Math.max(x,u),y:Math.min(y,v),v:Math.max(y,v),label:m[0]})
+}return out}
+function uses(c,d){return c.refs.some(r=>r.s===d.key&&d.x>=r.x&&d.x<=r.u&&d.y>=r.y&&d.y<=r.v)}
+function start(data,sheets,name,id=0){
+let heads=new Map,first=new Map,keys=new Set(sheets.map(s=>s.toLowerCase()))
+data.forEach((c,i)=>{let [x,y]=pos(c.a),key=c.s.toLowerCase()
+Object.assign(c,{i,x,y,key,refs:refs(c.f||'',c.s)})
+if(!heads.has(key))heads.set(key,{y})
+if(heads.get(key).y===y)heads.get(key)[x]=c.v
+if(!first.has(key+'!'+y))first.set(key+'!'+y,c.v)
+c.col=heads.get(key).y===y?'제목 행':heads.get(key)[x]??'—'
+c.row=first.get(key+'!'+y)
+if(c.f?.replace(/"(?:[^"]|"")*"/g,'').includes('#REF!'))c.err=true
+if(c.refs.some(r=>!keys.has(r.s)))c.warn='참조한 시트를 찾을 수 없습니다.'
+})
+cells=data;names=sheets;selected=data[id];base=null;mode=page=0;$('q').value='';$('file').textContent='▦  '+name;$('msg').textContent=''
+$('sheet').innerHTML='<option value="">전체 시트</option>'+names.map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join('')
+$('stats').innerHTML=['데이터 셀','수식 셀','오류','확인 필요'].map((t,i)=>'<button style="--c:'+['#eeeaff','#e2f6ee','#ffe9eb','#fff2d9'][i]+'" onclick="choose('+i+',true)"><span>'+['▦','ƒx','⊗','△'][i]+'</span>'+t+'<big>'+fmt(cells.filter(tests[i]).length)+'</big></button>').join('')
+filter(false)}
+function choose(i,reset){mode=i;if(reset){$('sheet').value=$('q').value=''}filter()}
+function filter(auto=true){
+let s=$('sheet').value,q=$('q').value.trim().toLowerCase()
+filtered=cells.filter(c=>(s===''||c.s===names[s])&&tests[mode](c)&&(!q||[c.s+'!'+c.a,c.row,c.col,c.v,fmt(c.v),c.f].join(' ').toLowerCase().includes(q)))
+page=0;if(auto)selected=filtered[0];else if(selected)page=Math.floor(selected.i/50)
+$('tabs').innerHTML=labels.map((l,i)=>'<button class="'+(mode===i?'on':'')+'" onclick="choose('+i+')">'+l+'</button>').join('')
+render()}
+function go(i,jump=false){selected=cells[i];if(jump){mode=0;$('sheet').value=$('q').value='';filter(false);page=Math.floor(i/50)}render();if(matchMedia('(max-width:950px)').matches)$('info').scrollIntoView({block:'nearest'})}
+function render(){
+let k=page*50,n=filtered.length
+$('rows').innerHTML=filtered.slice(k,k+50).map(c=>'<tr data-i="'+c.i+'" class="'+(c===selected?'sel':'')+'" onclick="go('+c.i+')"><td><button>'+c.a+'</button></td>'+[c.s,c.row,c.col,fmt(c.v)].map(t=>'<td>'+esc(t)+'</td>').join('')+'<td class="'+(c.err?'bad':'')+'">'+(c.err?'오류':c.warn?'확인 필요':c.f!=null?'수식':'입력')+'</td></tr>').join('')||'<tr><td colspan="6">일치하는 셀이 없습니다.</td></tr>'
+$('prev').disabled=!page;$('next').disabled=k+50>=n;$('count').textContent=(n?k+1:0)+'–'+Math.min(k+50,n)+' / '+fmt(n)
+let c=selected,el=$('info')
+if(!c){el.textContent='표시할 셀이 없습니다.';return}
+let src=cells.filter(d=>uses(c,d)),dst=cells.filter(d=>uses(d,c))
+let links=arr=>arr.length?'<div style="max-height:175px;overflow:auto">'+arr.map(d=>'<button class=link onclick="go('+d.i+',true)">'+esc(d.s+'!'+d.a+' · '+String(fmt(d.v)).slice(0,32))+'</button>').join('')+'</div>':'<p>확인된 연결 없음</p>'
+let note={'#DIV/0!':'분모가 0이거나 비어 있는지 확인하세요.','#N/A':'조회값과 검색 범위를 확인하세요.','#VALUE!':'숫자와 문자 형식을 확인하세요.','#REF!':'삭제되거나 이동한 참조를 확인하세요.'}[c.v]
+el.innerHTML='<h2>'+esc(c.s)+' <b>· '+c.a+'</b></h2><div class=box><small>'+esc(c.row+' / '+c.col)+'</small><br><big>'+esc(fmt(c.v))+'</big>'+(c.f!=null?'<code>='+esc(c.f||'공유 수식 생략')+'</code>':'')+'</div>'+(c.err||c.warn?'<p class=bad>'+esc(c.err?(note||'수식과 원본 참조를 확인하세요.'):c.warn)+'</p>':'')+'<h3>계산에 쓰인 셀 · '+src.length+'</h3>'+(c.refs.length?'<p>'+esc(c.refs.map(r=>r.label).join(', '))+'</p>':'')+links(src)+'<h3>이 값을 사용하는 셀 · '+dst.length+'</h3>'+links(dst)+'<hr style="border:0;border-top:1px solid #eee;margin:18px 0">'+(base?'<p>비교 기준 '+esc(base.s+'!'+base.a+' · '+fmt(base.v))+'</p><b>'+(base===c?'비교할 다른 셀을 선택하세요':(uses(c,base)?'기준값을 참조함':uses(base,c)?'기준 셀에서 사용됨':'직접 참조 미확인')+' · '+(typeof c.v==='number'&&typeof base.v==='number'?'차이 '+fmt(c.v-base.v):c.v===base.v?'같은 값':'다른 값'))+'</b><br><button class=link onclick="base=null;render()">비교 해제</button>':'<button class=primary onclick="base=selected;render()">이 셀을 기준으로 비교</button>')
+}
+$('prev').onclick=()=>{page--;selected=filtered[page*50];render();$('rows').closest('div').scrollTop=0};$('next').onclick=()=>{page++;selected=filtered[page*50];render();$('rows').closest('div').scrollTop=0};$('q').oninput=$('sheet').onchange=()=>filter()
+function demo(){ticket++;let data=[]
+function add(s,rows){rows.forEach((row,i)=>row.forEach((v,j)=>data.push({s,a:'ABCDEF'[j]+(i+1),...Array.isArray(v)?{v:v[0],f:v[1],err:v[2]}:{v}})))}
+add('판매내역',[['상품','수량','단가','매출'],['노트',12,3500,[42000,'B2*C2']],['펜',20,1200,[24000,'B3*C3']],['파일',0,2000,[0,'B4*C4']],['합계',[32,'SUM(B2:B4)'],'—',[66000,'SUM(D2:D4)']]])
+add('요약',[['지표','값'],['총매출',[66000,'판매내역!D5']],['파일 평균 단가',['#DIV/0!','판매내역!D4/판매내역!B4',true]]])
+start(data,['판매내역','요약'],'예제 · 문구 판매현황.xlsx',7)}
+demo()
+async function parse(file){
+if(!/\.xls[xm]$/i.test(file.name)||file.size>25e6)throw Error('25MB 이하의 XLSX 또는 XLSM 파일을 선택하세요.')
+let buf=await file.arrayBuffer(),dv=new DataView(buf),u=i=>dv.getUint16(i,true),w=i=>dv.getUint32(i,true),str=(i,n)=>new TextDecoder().decode(new Uint8Array(buf,i,n)),entries=new Map,remain=60e6
+let end=buf.byteLength-22
+while(end>=0&&w(end)!==0x06054b50)end--
+if(end<0)throw Error('파일 형식 또는 암호화를 확인하세요.')
+for(let i=w(end+16),n=u(end+10);n--;){
+if(w(i)!==0x02014b50)throw Error()
+entries.set(str(i+46,u(i+28)),[w(i+42),w(i+20),u(i+10)])
+i+=46+u(i+28)+u(i+30)+u(i+32)}
+async function xml(path){
+let [p,size,method]=entries.get(path),a=p+30+u(p+26)+u(p+28)
+let stream=new Blob([buf.slice(a,a+size)]).stream()
+if(method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))
+else if(method)throw Error()
+let parts=[]
+let reader=stream.getReader();while(true){let {done,value:chunk}=await reader.read();if(done)break;if((remain-=chunk.length)<0)throw Error('XML 크기가 60MB를 초과합니다.');parts.push(chunk)}
+let raw=await new Blob(parts).text()
+if(/<!DOCTYPE/i.test(raw))throw Error()
+let doc=new DOMParser().parseFromString(raw,'application/xml')
+if(doc.querySelector('parsererror'))throw Error()
+return doc}
+let all=(o,k)=>Array.from(o.getElementsByTagNameNS('*',k)),attr=(o,k)=>o.getAttribute(k),rich=o=>all(o,'t').map(t=>t.textContent).join('')
+let shared=entries.has('xl/sharedStrings.xml')?all(await xml('xl/sharedStrings.xml'),'si').map(rich):[]
+let rel=new Map(all(await xml('xl/_rels/workbook.xml.rels'),'Relationship').map(t=>[attr(t,'Id'),attr(t,'Target')]))
+let data=[],sheets=[]
+for(let sh of all(await xml('xl/workbook.xml'),'sheet')){
+let s=attr(sh,'name'),target=rel.get(attr(sh,'r:id')||Array.from(sh.attributes).find(a=>a.localName==='id')?.value)
+if(!target)throw Error()
+if(target.includes('chartsheets/'))continue
+sheets.push(s)
+let doc=await xml(new URL(target,'https://local.invalid/xl/').pathname.slice(1))
+for(let cell of all(doc,'c')){
+let a=attr(cell,'r'),t=attr(cell,'t'),f=all(cell,'f')[0]?.textContent,v=all(cell,'v')[0]?.textContent
+if(t==='inlineStr')v=rich(cell)
+if(v==null&&f==null)continue
+let warn=f===''?'공유 수식의 원본을 확인하세요.':(v==null||v==='')&&f!=null?'저장된 결과가 없습니다.':''
+if(v==null||v==='')v='—'
+else if(t==='s')v=shared[+v]??''
+else if(t==='b')v=v==='1'?'TRUE':'FALSE'
+else if(!t||t==='n')v=Number(v)
+data.push({s,a,t,v,f,err:t==='e',warn})
+if(data.length>100000)throw Error('데이터가 10만 셀을 초과합니다.')
+}}
+return [data,sheets,file.name]}
+async function openFile(file){
+if(!file)return
+let id=++ticket;$('msg').textContent='분석 중…'
+try{let result=await parse(file);if(ticket===id)start(...result)}
+catch(e){if(ticket===id)$('msg').textContent=(e.constructor===Error&&e.message||'파일을 읽을 수 없습니다. Excel에서 XLSX로 다시 저장하세요.')+' 기존 화면을 유지합니다.'}}
+$('pick').onchange=e=>{openFile(e.target.files[0]);e.target.value=''}
+document.ondragover=e=>{e.preventDefault();document.body.classList.add('drag')}
+document.ondragleave=()=>document.body.classList.remove('drag')
+document.ondrop=e=>{e.preventDefault();document.ondragleave();openFile(e.dataTransfer.files[0])}
+</script></html>

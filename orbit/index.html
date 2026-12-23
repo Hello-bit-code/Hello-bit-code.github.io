@@ -314,11 +314,11 @@ async function send(pin=false){
  }
  if(onlineKey&&!memoIntent&&!/^기억\s*(보여|목록|확인|검색)/.test(q)){show('info','');return askOnline(q)}
  if(!ready&&!memoIntent&&(!explicit||creating)&&!q.startsWith('기억 검색')&&!/^기억\s*(보여|목록|확인)/.test(q)){
- let guess=window.orbitClassify?.(q),code=creating||guess?.[0]==='코드 작성'||guess?.[0]==='오류 해결'
+ let guess=creating?window.orbitClassify?.(q):null,code=creating
  $('choose').selectedIndex=code?2:1
- waiting=q;$('launch').hidden=false
+ waiting=q;$('launch').hidden=true
  show('launch','AI 켜고 요청 실행 · '+(code?'코드 작성 1.8 GB':'대화 1.58 GB'))
- show('info',(guess?'학습 모델의 분류: '+guess[0]+' · ':'')+'상단의 OpenRouter 로그인 연결을 누르세요. 질문은 유지되며 승인 후 보내기를 다시 누르면 됩니다.')
+ show('info','위의 OpenRouter 로그인 연결을 누르세요. 승인 후 보내기를 다시 누르면 됩니다.');$('cloudBox').scrollIntoView({block:'nearest'})
  return
  }
  $('ask').value='';say(q,true)

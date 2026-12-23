@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Orbit · 딥러닝 스튜디오</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1"><title>Orbit · 딥러닝 스튜디오</title>
 <style>
 *{box-sizing:border-box}body{background:#f4f6fa;color:#172339;margin:auto;width:min(1100px,92%);font:15px/1.6 system-ui,sans-serif;letter-spacing:-.35px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{padding:20px 0;border-bottom:1px solid #dae1ec}strong{font:bold 24px Arial}strong i{color:#5160ef}small,p,summary{color:#627089;font-size:14px}button,input{font:inherit;border-radius:10px;padding:10px 17px;border:1px solid #dae1ec;background:white;color:inherit}button,summary{cursor:pointer}button:hover{border-color:#5565ff}#toggle{background:#5059e9;color:white;border:none;font-weight:bold}h1{letter-spacing:-1.7px;margin:0;font-size:31px}h2{margin:0 0 15px;font-size:18px}.intro{margin:32px 0 24px}p{margin:4px 0}main{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}section{background:white;border:1px solid #e0e5f0;border-radius:20px;padding:24px;min-width:0}.dark{background:radial-gradient(circle at 85% 18%,#32387b,transparent 48%),#111933;color:white}.dark small{color:#b7c3e5}b{font-size:36px;letter-spacing:-1px;display:block}svg{width:100%;height:165px;margin-top:24px;overflow:visible;background:repeating-linear-gradient(#ffffff19 0 1px,transparent 1px 25%)}a{color:#3443bc;text-decoration:none;font-weight:600}article{margin-top:19px}progress{width:100%;accent-color:#5562ed;height:12px}code,pre{white-space:pre-wrap;overflow-wrap:anywhere;display:block;background:#f0f3fa;border-radius:10px;padding:14px;margin:12px 0}summary{padding:8px 0}details{margin-top:12px}#state{color:#146957;background:#dcf5ed;padding:6px 14px;border-radius:30px}footer{padding:22px 0 40px}input{max-width:100%}#log div{padding:9px 0;border-bottom:1px solid #edf0f6;font-size:14px}@media(max-width:760px){main{grid-template-columns:1fr}section{padding:19px}b{font-size:28px}.intro{margin:20px 0}}
 </style>
@@ -75,18 +75,26 @@ body>header{padding:12px 18px;position:relative;z-index:1}body>header button{fon
 </section></div></div>
 <div id=desk>
 <section><div class=row><h2>나의 대화</h2><button id=clearChat>대화 지우기</button></div>
-<div id=stream role=log></div><div id=workspace hidden style="margin:12px 0;padding:12px;background:#ffffff88;border-radius:16px">
+<div id="cloudBox">
+<div class="row"><div><strong style="font:700 17px system-ui" id="cloudTitle">온라인 AI</strong><p id="cloudNote">모델 다운로드 없이 무료 모델로 대화하세요.</p></div>
+<button class="primary" id="connectAI">OpenRouter 로그인 연결 ↗</button></div>
+<small id="cloudStatus" role="status">첫 연결 시 로그인과 앱 승인이 필요합니다. API 키를 입력하지 않아도 됩니다.</small>
+<details><summary>무료 한도와 전송 정보</summary><p>OpenRouter가 제공하는 무료 모델만 사용합니다. 요청 한도나 접속 제한이 있을 수 있습니다. 유료 모델로 자동 변경하지 않습니다.</p>
+<p>승인하면 OpenRouter 계정에 앱 전용 키가 발급됩니다. 키는 이 페이지 메모리에만 유지되며 새로고침하면 다시 연결해야 합니다. 연결 해제 후에도 계정에 남은 키는 <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter 키 관리</a>에서 폐기할 수 있습니다.</p>
+<p>연결 후 보내기를 누르면 해당 질문과 이번 연결에서 주고받은 최근 대화 최대 4쌍을 OpenRouter와 응답 모델 제공사로 보냅니다. 기존 대화·기억·파일을 자동으로 보내지 않습니다. 민감한 정보는 제외하세요.</p>
+<button id="newContext">온라인 대화 맥락 초기화</button></details></div>
+<style>#cloudBox{padding:15px 16px;margin:12px 0;background:linear-gradient(120deg,#eef4ff,#e4f7f4);border:1px solid #fff;border-radius:17px}#desk #cloudBox p{margin:4px 0}#cloudBox small{display:block;line-height:1.55;overflow-wrap:anywhere}#cloudBox summary{padding:6px 0 0}#desk #stream{height:clamp(265px,39vh,590px)}#desk #cloudBox .primary{background:#334bc1;color:white}#desk #cloudBox.connected{background:#dcf7ee}#desk #cloudBox.connected #connectAI{background:#2a6357}#cloudBox details{margin:1px 0}#desk #cloudBox button:disabled{opacity:.6}@media(max-width:800px){#desk aside section:first-child{grid-row:auto}#desk #cloudBox{padding:12px}#desk #stream{height:32vh}}</style><div id=stream role=log></div><div id=workspace hidden style="margin:12px 0;padding:12px;background:#ffffff88;border-radius:16px">
 <div class=row><input id=project aria-label="작업물 이름" style="max-width:180px"><button id=closeWork>닫기</button></div>
 <iframe title="작업물 미리보기" sandbox="allow-scripts" referrerpolicy="no-referrer" id=preview style="margin:10px 0;width:100%;height:344px;border:0;border-radius:16px"></iframe>
 <details id=editor><summary>HTML 코드 편집</summary><textarea id=sourceText aria-label="HTML 소스" style="width:100%;height:225px;font:13px monospace"></textarea></details>
 <div class=row><button id=runWork>미리보기</button><button id=saveWork>내 작업 저장</button><button class=primary id=downloadWork>HTML 다운로드</button></div><small id=workMsg></small></div>
 <div class=row><button id=calcBtn>계산기 만들기</button><button id=exampleNote>코드 예시</button><button id=recall>기억 보여줘</button><button id=more>이어서 작성</button><button id=stop hidden>중단</button></div>
 <form id=talk><textarea id=ask rows=2 maxlength=12000 required placeholder="한국어로 질문하거나 수정할 코드를 붙여 넣으세요. Shift + Enter로 줄바꿈" aria-label="대화 입력"></textarea>
-<div class=row><small id=mode>AI 꺼짐 · 내장 도구 사용 가능</small><div><button type=button id=pin>기억 저장</button> <button class=primary id=send>보내기 ↑</button></div></div></form>
+<div class=row><small id=mode>연결 전 · 내장 도구 사용 가능</small><div><button type=button id=pin>기억 저장</button> <button class=primary id=send>보내기 ↑</button></div></div></form>
 <button id=launch hidden class=primary>AI 켜고 요청 실행</button><p id=info role=status></p><style>#desk:has(#workspace:not([hidden])) #stream{height:135px}#savedWork button{max-width:100%;overflow-wrap:anywhere}#launch{margin-top:8px}</style>
 <details><summary>저장 위치와 사용 안내</summary><p>이 브라우저에 최근 대화 100건, 개인 메모와 기존 수집 자료를 저장합니다. 같은 사이트의 다른 페이지에서 접근할 수 있으므로 비밀 정보는 넣지 마세요. 브라우저 데이터를 지우면 기록이 사라집니다. 기억 삭제와 대화 삭제는 별개입니다.</p><p>기기 AI는 선택 기능입니다. jsDelivr에서 실행 코드와 Hugging Face에서 선택한 Qwen2.5 모델을 내려받습니다. 기기에서 최근 대화와 관련 기억을 참고해 답하며 잘못된 답을 할 수 있습니다. 모델 가중치는 바뀌지 않습니다.</p></details>
 </section>
-<aside><section><h2>내 기기 AI</h2><p>대화 횟수 제한 없이 브라우저에서 실행합니다.</p>
+<aside><section><h2>기기 AI · 선택 사항</h2><p>온라인 연결 대신 기기에서 실행하려는 경우에만 다운로드하세요.</p>
 <select id=choose aria-label="모델 선택"><option value="Qwen2.5-0.5B-Instruct">가벼운 대화 · 512 MB</option><option value="Qwen2.5-1.5B-Instruct">일반 대화 · 1.58 GB</option><option value="Qwen2.5-Coder-1.5B-Instruct">코드 작성 · 1.8 GB</option></select>
 <p>처음 켤 때 jsDelivr와 Hugging Face에서 실행 파일과 모델을 받습니다. Wi-Fi 환경을 권장합니다.</p>
 <button class=primary id=ai>기기 AI 켜기</button>
@@ -126,7 +134,7 @@ function notes(){
 }
 function render(){
  let box=$('stream');box.replaceChildren()
- if(!state.chat.length)box.innerHTML='<div id=greet><strong>◎</strong><h1>무엇을 만들어 볼까요?</h1><p>기기 AI를 켜고 평소 말투로 질문해 보세요. 코드 작성과 오류 수정은 코드 작성 모델을 권장합니다.</p><p>예시 · 엑셀에서 빈 행을 찾는 VBA 코드를 만들어 줘.</p><p>기억할 내용은 기억 저장을 눌러 따로 남기세요.</p></div>'
+ if(!state.chat.length)box.innerHTML='<div id=greet><strong>◎</strong><h1>무엇을 만들어 볼까요?</h1><p>위에서 OpenRouter에 로그인하고 평소 말투로 질문하세요. 기기 모델을 따로 받을 필요가 없습니다.</p><p>예시 · 엑셀에서 빈 행을 찾는 VBA 코드를 만들어 줘.</p><p>기억할 내용은 기억 저장을 눌러 따로 남기세요.</p></div>'
  for(let x of state.chat){let d=document.createElement('div');d.className='msg'+(x.me?' mine':'');if(x.me)d.textContent=x.text;else format(d,x.text);for(let a of x.refs||[])link(d,a);box.append(d)}
  box.scrollTop=box.scrollHeight
 }
@@ -161,7 +169,7 @@ $('downloadWork').onclick=()=>{
 }
 listWork()
 let waiting=''
-$('choose').onchange=()=>{if(waiting)show('launch','AI 켜고 요청 실행 · '+$('choose').selectedOptions[0].textContent)}
+$('choose').onchange=()=>{if(waiting)show('launch','대신 기기 모델 다운로드 · '+$('choose').selectedOptions[0].textContent)}
 $('ask').addEventListener('input',()=>{if(waiting){waiting='';$('launch').hidden=true;show('info','')}})
 $('launch').onclick=()=>$('ai').click()
 $('calcBtn').onclick=()=>{if(!busy){$('ask').value='계산기 만들어봐';send()}}
@@ -177,7 +185,122 @@ function rank(q){
  let keys=[...new Set([...words.map(w=>w.replace(/(이야|인가요|입니다|은|는|을|를|이|가|에|의|줘)$/,'')),...Array.from(a,(_,i)=>a.slice(i,i+2)).filter(w=>w.length===2)])].filter(w=>w&&!['내','나','뭐','알려','내가','나는','해줘','대한','기억'].includes(w))
  return state.notes.map(x=>({x,v:keys.reduce((v,k)=>v+(norm([x.text,x.title,x.topic].join(' ')).includes(k)?k.length:0),0)})).filter(a=>a.v).sort((a,b)=>b.v-a.v).map(z=>z.x).slice(0,4)
 }
+
+let onlineKey='',onlineTurns=[],onlineAbort=null,authPending=false
+const authSlot='orbit.oauth.pending.v1',originAI='https://openrouter.ai'
+function cloudState(note){
+ $('cloudBox').classList.toggle('connected',!!onlineKey)
+ show('cloudTitle',onlineKey?'● 온라인 AI 연결됨':'온라인 AI')
+ show('connectAI',onlineKey?'연결 해제':'OpenRouter 로그인 연결 ↗')
+ show('cloudNote',onlineKey?'무료 모델 자동 선택 · 현재 질문과 이 연결의 최근 대화만 전송':'다운로드 없이 무료 모델로 대화하세요.')
+ show('cloudStatus',note)
+ $('newContext').hidden=!onlineKey
+ $('connectAI').disabled=authPending||busy||!!engine
+ $('ai').disabled=!!onlineKey||authPending||busy
+ if(onlineKey){show('mode','온라인 · 무료 모델');$('launch').hidden=true}
+ else if(!engine)show('mode','연결 전 · 내장 도구 사용 가능')
+}
+function detachOnline(note){
+ onlineKey='';onlineTurns=[];cloudState(note)
+}
+$('newContext').onclick=()=>{onlineTurns=[];show('cloudStatus','이제 이전 문답은 전송하지 않습니다. 화면의 대화는 유지됩니다.')}
+const toB64=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+async function connect(){
+ if(busy||authPending||engine)return
+ if(onlineKey){detachOnline('연결을 해제했습니다. 발급된 키 자체는 OpenRouter 키 관리에서 폐기할 수 있습니다.');return}
+ if(!$('workspace').hidden&&!confirm('로그인 화면으로 이동하면 저장하지 않은 작업물은 사라집니다. 저장했다면 확인을 눌러 주세요.'))return
+ authPending=true;cloudState('OpenRouter 로그인 화면으로 이동 중입니다.')
+ try{
+ const verifier=toB64(crypto.getRandomValues(new Uint8Array(48)))
+ const stateId=toB64(crypto.getRandomValues(new Uint8Array(24)))
+ const challenge=toB64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))))
+ const u=new URL('/auth',originAI)
+ u.search=new URLSearchParams({callback_url:location.origin+location.pathname,code_challenge_method:'S256',code_challenge:challenge,state:stateId,key_label:'Orbit Chat'})
+ sessionStorage.setItem(authSlot,JSON.stringify({verifier,stateId,time:Date.now(),draft:$('ask').value}))
+ location.assign(u.href)
+ }catch{authPending=false;cloudState('로그인을 시작할 수 없습니다. 브라우저의 세션 저장 허용 여부를 확인하세요.')}
+}
+$('connectAI').onclick=connect
+async function callback(){
+ let args=new URLSearchParams(location.search)
+ if(!args.has('code')&&!args.has('error'))return
+ history.replaceState(null,'',location.pathname+'#chat')
+ authPending=true;cloudState('승인 내용을 확인하고 있습니다.')
+ try{
+ let req=JSON.parse(sessionStorage.getItem(authSlot)||'null')
+ sessionStorage.removeItem(authSlot)
+ if(req)$('ask').value=req.draft||''
+ if(args.has('error'))throw Error()
+ if(!req||!req.verifier||!args.get('code')||!req.stateId||req.stateId!==args.get('state')||Date.now()-req.time>900000)throw Error()
+ let resp=await fetch(originAI+'/api/v1/auth/keys',{method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:args.get('code'),code_verifier:req.verifier,code_challenge_method:'S256'}),signal:AbortSignal.timeout(30000)})
+ if(!resp.ok)throw Error()
+ let obj=await resp.json()
+ if(typeof obj.key!=='string'||!obj.key)throw Error()
+ onlineKey=obj.key
+ }catch{}finally{
+ authPending=false
+ cloudState(onlineKey?'연결 완료 · 질문을 입력하고 보내기를 눌러 주세요. 새로고침 시 연결이 해제됩니다.':'승인이 취소되었거나 연결이 만료되었습니다. 다시 로그인해 주세요.')
+ }
+}
+function cloudError(code){
+ if(code===401||code===403)return '계정 인증 또는 모델 접근 권한을 확인해 주세요. 필요하면 다시 연결하세요.'
+ if(code===402||code===429)return '현재 무료 요청 한도 또는 모델 용량에 도달했습니다. 유료 요청은 하지 않았습니다. 잠시 후 다시 시도하세요.'
+ if(code===404||code===503)return '지금 사용 가능한 무료 모델이 없습니다. 잠시 후 다시 시도하세요.'
+ return '응답을 완료하지 못했습니다. 네트워크 또는 입력 길이를 확인하고 다시 시도하세요.'
+}
+async function askOnline(q){
+ if(!onlineKey||busy)return
+ $('ask').value='';say(q,true);busy=true;controls();$('ai').disabled=true;$('connectAI').disabled=true;$('newContext').disabled=true
+ let ctrl=onlineAbort=new AbortController(),timer=setTimeout(()=>ctrl.abort('timeout'),180000)
+ let reply='',name='',short=false,done=false,reason='',lineBuffer=''
+ let draft=document.createElement('div');draft.className='msg';draft.textContent='무료 모델에서 답변을 준비하고 있습니다…';$('stream').append(draft);$('stream').scrollTop=$('stream').scrollHeight
+ function packet(line){
+ if(!line.startsWith('data:'))return
+ let str=line.slice(5).trim()
+ if(str==='[DONE]'){done=true;return}
+ if(!str)return
+ let part=JSON.parse(str)
+ if(part.error)throw {status:Number(part.error.code)}
+ if(part.model)name=part.model
+ let c=part.choices?.[0]
+ if(c?.finish_reason==='error')throw {status:503}
+ if(c?.finish_reason==='length')short=true
+ if(c?.finish_reason)done=true
+ if(typeof c?.delta?.content==='string'){
+ reply+=c.delta.content;draft.textContent=reply
+ let box=$('stream');box.scrollTop=box.scrollHeight
+ }
+ }
+ try{
+ let resp=await fetch(originAI+'/api/v1/chat/completions',{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal,headers:{Authorization:'Bearer '+onlineKey,'Content-Type':'application/json'},body:JSON.stringify({model:'openrouter/free',stream:true,max_tokens:4096,messages:[{role:'system',content:'한국어로 자연스럽게 대화하세요. 사용자가 다른 언어를 원하면 따르세요. 코드 요청에는 실행 가능한 전체 코드를 언어명이 붙은 마크다운 코드 블록에 넣으세요. 웹 앱은 가능하면 HTML, CSS, JS를 하나의 html 블록으로 작성하세요. 실행하지 않은 작업을 완료했다고 말하지 마세요.'},...onlineTurns,{role:'user',content:q}]})})
+ if(!resp.ok)throw {status:resp.status}
+ const stream=resp.body.getReader(),dec=new TextDecoder()
+ while(true){
+ let next=await stream.read()
+ lineBuffer+=dec.decode(next.value,{stream:!next.done})
+ let lines=lineBuffer.split('\n');lineBuffer=lines.pop()
+ for(let line of lines)packet(line)
+ if(next.done){packet(lineBuffer);break}
+ }
+ if(!reply.trim()||!done)throw Error()
+ onlineTurns.push({role:'user',content:q},{role:'assistant',content:reply})
+ while(onlineTurns.length>8||onlineTurns.reduce((s,m)=>s+m.content.length,0)>32000)onlineTurns.splice(0,2)
+ }catch(err){
+ reason=ctrl.signal.aborted?(ctrl.signal.reason==='timeout'?'응답 시간이 초과되었습니다.':'답변을 중단했습니다.'):cloudError(err.status)
+ if(err.status===401){onlineKey='';onlineTurns=[]}
+ if(!$('ask').value)$('ask').value=q
+ }finally{
+ clearTimeout(timer);onlineAbort=null;busy=false;controls();$('newContext').disabled=false
+ if(reply.trim())say(reply+(short?'\n\n[길이 제한 · 이어서 작성 버튼으로 계속하세요.]':reason?'\n\n[미완성]':''))
+ else render()
+ cloudState(reason||('응답 모델 · '+(name||'OpenRouter 무료 모델')))
+ }
+}
+window.addEventListener('pageshow',e=>{if(e.persisted){authPending=false;cloudState('온라인 연결을 다시 확인해 주세요.')}})
+window.addEventListener('pagehide',()=>{onlineAbort?.abort();onlineKey='';onlineTurns=[]})
+
 async function send(pin=false){
+ if(authPending)return
  let q=$('ask').value.trim();if(!q||busy)return
  if(engine&&!ready&&!pin){show('info','모델 준비 중입니다. 입력은 유지됩니다.');return}
 
@@ -189,12 +312,13 @@ async function send(pin=false){
  $('ask').value='';say(q,true);say('바로 사용할 수 있는 사칙연산 계산기를 열었습니다. 내장 HTML 템플릿입니다. 코드 편집에서 수정하거나 HTML 파일로 내려받을 수 있습니다.')
  openWork(calcSource,'계산기',true);return
  }
+ if(onlineKey&&!memoIntent&&!/^기억\s*(보여|목록|확인|검색)/.test(q)){show('info','');return askOnline(q)}
  if(!ready&&!memoIntent&&(!explicit||creating)&&!q.startsWith('기억 검색')&&!/^기억\s*(보여|목록|확인)/.test(q)){
  let guess=window.orbitClassify?.(q),code=creating||guess?.[0]==='코드 작성'||guess?.[0]==='오류 해결'
  $('choose').selectedIndex=code?2:1
  waiting=q;$('launch').hidden=false
  show('launch','AI 켜고 요청 실행 · '+(code?'코드 작성 1.8 GB':'대화 1.58 GB'))
- show('info',(guess?'학습 모델의 분류: '+guess[0]+' · ':'')+'AI가 꺼져 있습니다. 위 버튼으로 기기 모델을 내려받으면 입력한 요청을 실행합니다. 모델 크기는 오른쪽 또는 상단에서 바꿀 수 있습니다.')
+ show('info',(guess?'학습 모델의 분류: '+guess[0]+' · ':'')+'상단의 OpenRouter 로그인 연결을 누르세요. 질문은 유지되며 승인 후 보내기를 다시 누르면 됩니다.')
  return
  }
  $('ask').value='';say(q,true)
@@ -224,7 +348,7 @@ $('talk').onsubmit=e=>{e.preventDefault();send()}
 $('ask').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}}
 $('pin').onclick=()=>send(true)
 $('recall').onclick=()=>{if(!busy){$('ask').value='기억 보여줘';send()}}
-$('clearChat').onclick=()=>{if(!busy&&confirm('대화만 지울까요? 보관함의 기억은 유지됩니다.')){state.chat=[];save();render()}}
+$('clearChat').onclick=()=>{if(!busy&&confirm('대화만 지울까요? 보관함의 기억은 유지됩니다.')){state.chat=[];onlineTurns=[];save();render()}}
 $('filter').oninput=notes
 function workerMain(){
  let gen,lib,stop
@@ -250,6 +374,10 @@ function workerMain(){
 }
 let partial='',refs=[],ready=false,stopping=false
 function controls(){
+ $('connectAI').disabled=!!engine||busy||authPending
+ $('ai').disabled=!!onlineKey||authPending||busy
+ if(engine)show('cloudStatus','기기 AI를 먼저 끄면 온라인 연결을 사용할 수 있습니다.')
+ else if(!onlineKey&&!authPending)show('cloudStatus','첫 연결 시 로그인과 앱 승인이 필요합니다. API 키 입력은 필요 없습니다.')
  $('choose').disabled=!!engine
  $('ai').textContent=engine?(ready?'AI 끄기':'다운로드 취소'):'기기 AI 켜기'
  $('stop').hidden=!busy
@@ -267,6 +395,7 @@ function shutdown(reason){
  controls();show('mode','AI 꺼짐 · 내장 도구 사용 가능');show('info',reason);$('launch').hidden=!waiting
 }
 $('stop').onclick=()=>{
+ if(onlineAbort){onlineAbort.abort();return}
  stopping=true;engine?.postMessage({stop:true})
  let w=engine;setTimeout(()=>{if(stopping&&busy&&w===engine)shutdown('중단했습니다. 다시 켜서 계속하세요.')},4500)
 }
@@ -306,7 +435,7 @@ function format(d,text){
 }
 controls()
 function view(){let lab=['#lab','#addpanel'].includes(location.hash);$('lab').hidden=!lab;let chat=!lab&&location.hash!=='#deep';$('desk').hidden=!chat;$('deep').hidden=lab||chat;$('deepTab').className=lab||chat?'':'primary';$('homeTab').className=chat?'primary':'';$('labTab').className=lab?'primary':''}
-$('homeTab').onclick=()=>location.hash='chat';$('labTab').onclick=()=>location.hash='lab';window.addEventListener('hashchange',view);view()
+$('homeTab').onclick=()=>location.hash='chat';$('labTab').onclick=()=>location.hash='lab';window.addEventListener('hashchange',view);view();$('newContext').hidden=true;callback()
 })()
 </script>
 

@@ -1,22 +1,1253 @@
 <!doctype html><html lang="ko"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>셀렌즈 · 엑셀 분석기</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1900px;padding:18px 2.4%;font:14px Arial,"Malgun Gothic",sans-serif;letter-spacing:-.035em;color:#172e46;background:radial-gradient(ellipse at 82% 30%,#96e5dc,transparent 44%),radial-gradient(ellipse at 18% 2%,#b2cafb,transparent 51%),linear-gradient(130deg,#e8f4ff,#d6e8fb 60%,#d6ceff);background-attachment:fixed;min-height:100vh}
-header,nav,.row,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{margin-bottom:18px}strong{font-size:22px;letter-spacing:-1px}header svg{width:38px}#file{margin-right:auto;max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#364e65}button,input,select,.glass{font:inherit;color:inherit;border:1px solid #ffffffda;background:linear-gradient(135deg,#ffffffa8,#ffffff52);border-radius:22px;box-shadow:inset 1px 2px 3px #ffffffa8,inset -2px -3px 6px #a3bbe325,0 8px 28px #32537b12;backdrop-filter:blur(19px) saturate(155%)}button,select,input{padding:9px 14px;cursor:pointer;max-width:100%;border-radius:18px;transition:.18s}input{background:#ffffffbd;cursor:text;min-width:0}button:hover{transform:translateY(-1px);background:#fff;color:#075b78}.primary,.on{background:linear-gradient(155deg,#167b89,#073d54);color:white;border-color:#438f9c;box-shadow:inset 0 2px 3px #ffffff55,0 4px 12px #164f6526}nav{padding:10px;margin-bottom:14px}#q{flex:1;min-width:170px}main{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:15px}section,aside{min-width:0;padding:12px;height:calc(100dvh - 213px);min-height:465px;display:flex;flex-direction:column;gap:10px}aside{overflow:auto;padding:16px}aside>*{flex-shrink:0}.bar{display:flex;align-items:center;background:#ffffffbd;border-radius:12px;gap:12px;padding:10px}#addr{width:75px;padding:3px 6px;border-radius:7px;text-align:center;font-weight:bold}#fx{white-space:nowrap;overflow:auto;flex:1}i{color:#127c87;font-weight:bold}#grid{flex:1;overflow:auto;background:#fffffff2;border-radius:12px;position:relative}table{border-spacing:0;table-layout:fixed;font-size:13px}td,th{height:32px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px;border-right:1px solid #dfe8ef;border-bottom:1px solid #dfe8ef}td{cursor:cell}th{background:#edf4f8;color:#537087;font-weight:500;position:sticky;left:0;z-index:1}thead th{top:0;z-index:2}thead th:first-child{z-index:3}.num{text-align:right;font-variant-numeric:tabular-nums}.heading{font-weight:bold;background:#e6f1f6}.src{background:#d8ecff!important}.dst{background:#eae3ff!important}.same{background:#c8f5ec!important}.flag{box-shadow:inset 0 -3px #ed8745}.src,.same,.dst{color:#102e46!important}.sel,td:hover{outline:2px solid #00836f;outline-offset:-2px;background:#e4fff7!important;color:#073d54!important}.sel{font-weight:bold}#sheets{flex-wrap:nowrap;overflow:auto;padding:2px}#sheets button{white-space:nowrap;padding:7px 13px}.legend{font-size:12px;color:#3e5670}.legend span{padding:4px 8px;border-radius:6px}h2,h3,p{margin:0;overflow-wrap:anywhere}h2{font-size:18px}h3{font-size:14px;margin-top:6px}p,small,footer,details{color:#425b71;line-height:1.6}small{font-size:12px}b{color:#07665f}.warn,#msg{color:#a44014}.card,.link{display:block;padding:12px;border-radius:14px;background:#ffffffb8;overflow-wrap:anywhere;line-height:1.55}.link{text-align:left;width:100%;padding:9px 12px;box-shadow:none;backdrop-filter:none;margin:4px 0}.link span{float:right;color:#18786e}big{font-weight:bold;font-size:24px}code{display:block;white-space:pre-wrap;color:#265c99;overflow-wrap:anywhere}.list{max-height:245px;overflow:auto}footer{justify-content:space-between;margin:10px 0;font-size:12px}details{font-size:13px}summary{cursor:pointer}.drag{outline:4px dashed teal}.row input{flex:1;width:90px}#hit:empty,#msg:empty{display:none}
+header,nav,.row,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{margin-bottom:18px}strong{font-size:22px;letter-spacing:-1px}header svg{width:38px}#file{margin-right:auto;max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#364e65}button,input,select,.glass{font:inherit;color:inherit;border:1px solid #ffffffda;background:linear-gradient(135deg,#ffffffa8,#ffffff52);border-radius:22px;box-shadow:inset 1px 2px 3px #ffffffa8,inset -2px -3px 6px #a3bbe325,0 8px 28px #32537b12;backdrop-filter:blur(19px) saturate(155%)}button,select,input{padding:9px 14px;cursor:pointer;max-width:100%;border-radius:18px;transition:.18s}input{background:#ffffffbd;cursor:text;min-width:0}button:hover{transform:translateY(-1px);background:#fff;color:#075b78}.primary,.on{background:linear-gradient(155deg,#167b89,#073d54);color:white;border-color:#438f9c;box-shadow:inset 0 2px 3px #ffffff55,0 4px 12px #164f6526}nav{padding:10px;margin-bottom:14px}#q{flex:1;min-width:170px}main{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:15px}section,aside{min-width:0;padding:12px;height:calc(100dvh - 213px);min-height:465px;display:flex;flex-direction:column;gap:10px}aside{overflow:auto;padding:16px}aside>*{flex-shrink:0}.bar{display:flex;align-items:center;background:#ffffffbd;border-radius:12px;gap:12px;padding:10px}#addr{width:75px;padding:3px 6px;border-radius:7px;text-align:center;font-weight:bold}#fx{white-space:nowrap;overflow:auto;flex:1}i{color:#127c87;font-weight:bold}#grid{flex:1;overflow:auto;background:#fffffff2;border-radius:12px;position:relative}table{border-spacing:0;table-layout:fixed;font-size:13px}td,th{height:32px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px;border-right:1px solid #dfe8ef;border-bottom:1px solid #dfe8ef}td{cursor:cell}th{background:#edf4f8;color:#537087;font-weight:500;position:sticky;left:0;z-index:1}thead th{top:0;z-index:2}thead th:first-child{z-index:3}.num{text-align:right;font-variant-numeric:tabular-nums}.heading{font-weight:bold;background:#e6f1f6}.src{background:#d8ecff!important}.dst{background:#eae3ff!important}.same{background:#c8f5ec!important}.flag{box-shadow:inset 0 -3px #ed8745}.src,.same,.dst{color:#102e46!important}body:not(.original) .sel,body:not(.original) td:hover{outline:2px solid #00836f;outline-offset:-2px;background:#e4fff7!important;color:#073d54!important}body:not(.original) .sel{font-weight:bold}#sheets{flex-wrap:nowrap;overflow:auto;padding:2px}#sheets button{white-space:nowrap;padding:7px 13px}.legend{font-size:12px;color:#3e5670}.legend span{padding:4px 8px;border-radius:6px}h2,h3,p{margin:0;overflow-wrap:anywhere}h2{font-size:18px}h3{font-size:14px;margin-top:6px}p,small,footer,details{color:#425b71;line-height:1.6}small{font-size:12px}b{color:#07665f}.warn,#msg{color:#a44014}.card,.link{display:block;padding:12px;border-radius:14px;background:#ffffffb8;overflow-wrap:anywhere;line-height:1.55}.link{text-align:left;width:100%;padding:9px 12px;box-shadow:none;backdrop-filter:none;margin:4px 0}.link span{float:right;color:#18786e}big{font-weight:bold;font-size:24px}code{display:block;white-space:pre-wrap;color:#265c99;overflow-wrap:anywhere}.list{max-height:245px;overflow:auto}footer{justify-content:space-between;margin:10px 0;font-size:12px}details{font-size:13px}summary{cursor:pointer}.drag{outline:4px dashed teal}.row input{flex:1;width:90px}#hit:empty,#msg:empty{display:none}
 @media(max-width:930px){main{grid-template-columns:100%}section{height:53dvh;min-height:320px}aside{height:auto;min-height:0;max-height:65dvh}#file{order:5;max-width:95vw;width:100%}strong{margin-right:auto}button,select{padding:8px 10px;font-size:13px}nav{gap:5px}#q{flex-basis:70%}body{padding:12px}header{margin-bottom:8px}nav{margin-bottom:8px}}
 </style>
-<header><svg viewBox="0 0 40 40" fill="none" stroke="#09576a" stroke-width="4" stroke-linecap="round"><circle cx="17" cy="17" r="13" fill="#ffffff75"/><path d="M27 27L36 36M11 20l5-6 4 4 4-6"/></svg><strong>셀렌즈</strong><span id=file></span><button onclick="demo()">예제 보기</button><button class=primary onclick="$('pick').click()">↑ 파일 열기</button><input hidden type=file id=pick accept=".xlsx,.xlsm"></header>
+<style>
+body{background:#e9f2fa;isolation:isolate;overflow-x:hidden}
+body:before,body:after{content:'';position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 22% 25%,#93b4fb 0,transparent 36%),radial-gradient(ellipse at 78% 27%,#88e5d6,transparent 32%),radial-gradient(ellipse at 65% 78%,#b7b4fd,transparent 46%);animation:drift 20s ease-in-out infinite alternate}
+body:after{background:radial-gradient(370px at var(--mx,50%) var(--my,0%),#ffffffa8,transparent);inset:0;animation:none}
+@keyframes drift{to{transform:translate3d(6%,4%,0) rotate(8deg)}}
+@keyframes pop{from{transform:translateY(5px) scale(.98);opacity:0}}
+nav.glass,section.glass,aside.glass{border-radius:19px;background:linear-gradient(120deg,#ffffff94,#ffffff4d);box-shadow:inset 0 1px 2px #fff,0 12px 36px #143a6d15}
+nav button{border-color:transparent;box-shadow:none;background:transparent;font-weight:600}
+nav button.on,.primary,.on{background:linear-gradient(120deg,#12394c,#096b72,#12394c);background-size:200%;box-shadow:0 4px 12px #15446126,inset 0 1px 1px #ffffff63}
+.on:hover,.primary:hover{background-position:100%;color:white}
+nav button:not(.on):hover{background:#ffffffa8}
+#outside:not([hidden]){background:#fff3d3;color:#744209;font-size:12px}
+#tip{position:fixed;z-index:20;width:min(286px,91vw);max-height:42vh;overflow:auto;padding:14px;border-radius:17px;background:#faffffed;box-shadow:0 10px 40px #142d5c36,0 1px 4px #253e6226;overflow-wrap:anywhere}
+#tip:not([hidden]),aside>.card,aside>h2{animation:pop .18s ease-out}
+#tip button{padding:5px 9px;font-size:12px}#tip .close{float:right}#tip .ref{display:block;width:100%;text-align:left;background:#e7f4f5;border:0;border-radius:8px;margin:4px 0}#tip .row{justify-content:space-between;margin-top:8px}
+#tip code{margin:8px 0}#fx,td,.card big{white-space:pre} .card big{white-space:pre-wrap}
+.original main{grid-template-columns:minmax(0,1fr)}.original aside,.original .legend span{display:none}
+.excel{font:11pt Calibri,Arial,"Malgun Gothic",sans-serif;letter-spacing:normal;color:black;background:white}
+.excel th,.excel td{height:auto;padding:0 2px;line-height:1.12;text-overflow:clip;vertical-align:bottom;border-color:#d5d5d5}
+.excel th{font:12px Arial,sans-serif;vertical-align:middle}.excel thead th{height:23px}
+.noLines td{border-color:transparent}
+.original td:hover{outline:1px solid #5ab395;outline-offset:-1px}
+.original td.sel{outline:2px solid #078051}
+td.marked{box-shadow:inset 0 0 0 2000px #18a57622}
+#grid{outline:none;background:white}#grid:focus-visible{outline:2px solid #058c94}#grid td{user-select:none}
+header{margin-bottom:12px}header strong{letter-spacing:-1.4px}nav{gap:4px;padding:7px}
+#keys{padding:8px 12px;border-radius:12px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<div id=tip class=glass hidden></div><header><svg viewBox="0 0 40 40" fill="none" stroke="#09576a" stroke-width="4" stroke-linecap="round"><circle cx="17" cy="17" r="13" fill="#ffffff75"/><path d="M27 27L36 36M11 20l5-6 4 4 4-6"/></svg><strong>셀렌즈</strong><span id=file></span><button id=tips onclick="toggleTips()">셀 팝업 켬</button><button onclick="demo()">예제 보기</button><button class=primary onclick="$('pick').click()">↑ 파일 열기</button><input hidden type=file id=pick accept=".xlsx,.xlsm"></header>
 <p id=msg role=status></p>
-<nav class=glass><button id=inspect onclick="viewCell()">셀 분석</button><button id=issues onclick="showIssues()"></button><button id=dups onclick="duplicates()">같은 값</button><button id=formulas onclick="findCells(true)">ƒx 수식</button><input id=q type=search placeholder="전체 시트에서 값 · 이름 · 수식 검색" aria-label="검색"><button onclick="findCells(false)">검색</button></nav>
+<nav class=glass><button id=original onclick="modeView(true)">원본 보기</button><button id=inspect onclick="modeView(false)">셀 분석</button><button id=issues onclick="showIssues()"></button><button id=dups onclick="duplicates()">같은 값</button><button id=formulas onclick="findCells(true)">ƒx 수식</button><button hidden id=outside onclick="externalMenu()"></button><input id=q type=search placeholder="전체 시트에서 값 · 이름 · 수식 검색" aria-label="검색"><button onclick="findCells(false)">검색</button></nav>
 <main><section class=glass><div class=bar><input id=addr aria-label="셀 주소 입력 후 Enter"><i>ƒx</i><div id=fx></div></div>
 <div id=grid tabindex=0></div><div class=row id=sheets></div><div class="row legend"><span class=src>출처</span><span class=dst>변경 영향</span><span class=same>같은 값</span><span class=flag>검토</span><small id=range></small><button onclick="move(-30,0)">←</button><button onclick="move(30,0)">→</button><button onclick="move(0,-100)">↑</button><button onclick="move(0,100)">↓</button></div></section>
 <aside class=glass id=info></aside></main>
 <footer><span>기기 안에서만 분석 · 원본 유지 · XLSX / XLSM 파일을 끌어다 놓으세요.</span><span id=summary></span></footer>
-<details><summary>검사 원리 및 한계 · v2.0</summary><p>첫 데이터 행과 각 행 첫 값을 제목으로 추정합니다. 기본 격자에서 100행 × 30열 단위로 이동하며 주소창에 B150처럼 입력할 수 있습니다. 일부 서식·병합·숨김·날짜 표시가 Excel과 다를 수 있습니다. 숨긴 데이터도 분석합니다. 25MB, XML 합계 60MB, 데이터 10만 셀까지 지원합니다.</p>
+<details id=keys><summary>단축키 안내</summary>방향키 · Enter · Tab 이동 / Ctrl+방향키 연속 데이터 이동 / Shift+방향키 범위 선택 / Ctrl+C 표시값 복사 / Ctrl+F 검색 / Ctrl+G 주소 이동 / Ctrl+Home · End 처음과 끝 / Page Up · Down 화면 이동 / Ctrl+Page Up · Down 시트 전환 / Ctrl+` 수식 표시 / Esc 팝업 닫기. 브라우저가 먼저 처리하는 단축키는 작동하지 않을 수 있습니다.</details>
+<details><summary>검사 원리 및 한계 · v2.1</summary><p>첫 데이터 행과 각 행 첫 값을 제목으로 추정합니다. 기본 격자에서 100행 × 30열 단위로 이동하며 주소창에 B150처럼 입력할 수 있습니다. 일부 서식·병합·숨김·날짜 표시가 Excel과 다를 수 있습니다. 숨긴 행·열·시트는 제외합니다. 숫자 형식 처리에 SheetJS SSF 0.11.2 (Apache 2.0)를 사용합니다. 25MB, XML 합계 60MB, 데이터 10만 셀까지 지원합니다.</p>
 <p>저장된 수식 결과를 읽습니다. 숫자 가정 계산은 일반 셀 참조, 사칙연산, 괄호와 단순 SUM 범위만 지원합니다. 참조 경로는 변경 가능성을 뜻하며 실제 결과는 Excel 재계산으로 확인하세요. 이름 정의, 외부 파일, 표·전체 열, 공유·동적 참조는 누락되거나 부정확할 수 있습니다. 직접 입력과 붙여넣기는 구별할 수 없습니다.</p>
 <p>같은 값은 자료형과 원본 값이 같은 셀입니다. 오타는 같은 열의 반복 표기와 유사한 한글·영문 및 공백을 비교합니다. 금액은 수량×단가, 수식은 위아래 패턴과 비교합니다. 할인·세금·반올림·동명이인 등 예외가 있어 검토 후 수정하세요. 자동 검사로 모든 업무 오류를 찾을 수는 없습니다.</p></details>
 <script>
 'use strict'
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),fmt=x=>typeof x==='number'?x.toLocaleString('ko-KR',{maximumSignificantDigits:15}):x
+/*                                  Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "{}"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright (C) 2013-present   SheetJS LLC
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+ */
+/* ssf.js (C) 2013-present SheetJS -- http://sheetjs.com */
+/* vim: set ts=2: */
+/*jshint -W041 */
+var SSF = ({});
+var make_ssf = function make_ssf(SSF){
+SSF.version = '0.11.2';
+function _strrev(x) { var o = "", i = x.length-1; while(i>=0) o += x.charAt(i--); return o; }
+function fill(c,l) { var o = ""; while(o.length < l) o+=c; return o; }
+function pad0(v,d){var t=""+v; return t.length>=d?t:fill('0',d-t.length)+t;}
+function pad_(v,d){var t=""+v;return t.length>=d?t:fill(' ',d-t.length)+t;}
+function rpad_(v,d){var t=""+v; return t.length>=d?t:t+fill(' ',d-t.length);}
+function pad0r1(v,d){var t=""+Math.round(v); return t.length>=d?t:fill('0',d-t.length)+t;}
+function pad0r2(v,d){var t=""+v; return t.length>=d?t:fill('0',d-t.length)+t;}
+var p2_32 = Math.pow(2,32);
+function pad0r(v,d){if(v>p2_32||v<-p2_32) return pad0r1(v,d); var i = Math.round(v); return pad0r2(i,d); }
+function isgeneral(s, i) { i = i || 0; return s.length >= 7 + i && (s.charCodeAt(i)|32) === 103 && (s.charCodeAt(i+1)|32) === 101 && (s.charCodeAt(i+2)|32) === 110 && (s.charCodeAt(i+3)|32) === 101 && (s.charCodeAt(i+4)|32) === 114 && (s.charCodeAt(i+5)|32) === 97 && (s.charCodeAt(i+6)|32) === 108; }
+var days = [
+	['Sun', 'Sunday'],
+	['Mon', 'Monday'],
+	['Tue', 'Tuesday'],
+	['Wed', 'Wednesday'],
+	['Thu', 'Thursday'],
+	['Fri', 'Friday'],
+	['Sat', 'Saturday']
+];
+var months = [
+	['J', 'Jan', 'January'],
+	['F', 'Feb', 'February'],
+	['M', 'Mar', 'March'],
+	['A', 'Apr', 'April'],
+	['M', 'May', 'May'],
+	['J', 'Jun', 'June'],
+	['J', 'Jul', 'July'],
+	['A', 'Aug', 'August'],
+	['S', 'Sep', 'September'],
+	['O', 'Oct', 'October'],
+	['N', 'Nov', 'November'],
+	['D', 'Dec', 'December']
+];
+function init_table(t) {
+	t[0]=  'General';
+	t[1]=  '0';
+	t[2]=  '0.00';
+	t[3]=  '#,##0';
+	t[4]=  '#,##0.00';
+	t[9]=  '0%';
+	t[10]= '0.00%';
+	t[11]= '0.00E+00';
+	t[12]= '# ?/?';
+	t[13]= '# ??/??';
+	t[14]= 'm/d/yy';
+	t[15]= 'd-mmm-yy';
+	t[16]= 'd-mmm';
+	t[17]= 'mmm-yy';
+	t[18]= 'h:mm AM/PM';
+	t[19]= 'h:mm:ss AM/PM';
+	t[20]= 'h:mm';
+	t[21]= 'h:mm:ss';
+	t[22]= 'm/d/yy h:mm';
+	t[37]= '#,##0 ;(#,##0)';
+	t[38]= '#,##0 ;[Red](#,##0)';
+	t[39]= '#,##0.00;(#,##0.00)';
+	t[40]= '#,##0.00;[Red](#,##0.00)';
+	t[45]= 'mm:ss';
+	t[46]= '[h]:mm:ss';
+	t[47]= 'mmss.0';
+	t[48]= '##0.0E+0';
+	t[49]= '@';
+	t[56]= '"上午/下午 "hh"時"mm"分"ss"秒 "';
+}
+
+var table_fmt = {};
+init_table(table_fmt);
+/* Defaults determined by systematically testing in Excel 2019 */
+
+/* These formats appear to default to other formats in the table */
+var default_map = [];
+var defi = 0;
+
+//  5 -> 37 ...  8 -> 40
+for(defi = 5; defi <= 8; ++defi) default_map[defi] = 32 + defi;
+
+// 23 ->  0 ... 26 ->  0
+for(defi = 23; defi <= 26; ++defi) default_map[defi] = 0;
+
+// 27 -> 14 ... 31 -> 14
+for(defi = 27; defi <= 31; ++defi) default_map[defi] = 14;
+// 50 -> 14 ... 58 -> 14
+for(defi = 50; defi <= 58; ++defi) default_map[defi] = 14;
+
+// 59 ->  1 ... 62 ->  4
+for(defi = 59; defi <= 62; ++defi) default_map[defi] = defi - 58;
+// 67 ->  9 ... 68 -> 10
+for(defi = 67; defi <= 68; ++defi) default_map[defi] = defi - 58;
+// 72 -> 14 ... 75 -> 17
+for(defi = 72; defi <= 75; ++defi) default_map[defi] = defi - 58;
+
+// 69 -> 12 ... 71 -> 14
+for(defi = 67; defi <= 68; ++defi) default_map[defi] = defi - 57;
+
+// 76 -> 20 ... 78 -> 22
+for(defi = 76; defi <= 78; ++defi) default_map[defi] = defi - 56;
+
+// 79 -> 45 ... 81 -> 47
+for(defi = 79; defi <= 81; ++defi) default_map[defi] = defi - 34;
+
+// 82 ->  0 ... 65536 -> 0 (omitted)
+
+/* These formats technically refer to Accounting formats with no equivalent */
+var default_str = [];
+
+//  5 -- Currency,   0 decimal, black negative
+default_str[5] = default_str[63] = '"$"#,##0_);\\("$"#,##0\\)';
+//  6 -- Currency,   0 decimal, red   negative
+default_str[6] = default_str[64] = '"$"#,##0_);[Red]\\("$"#,##0\\)';
+//  7 -- Currency,   2 decimal, black negative
+default_str[7] = default_str[65] = '"$"#,##0.00_);\\("$"#,##0.00\\)';
+//  8 -- Currency,   2 decimal, red   negative
+default_str[8] = default_str[66] = '"$"#,##0.00_);[Red]\\("$"#,##0.00\\)';
+
+// 41 -- Accounting, 0 decimal, No Symbol
+default_str[41] = '_(* #,##0_);_(* \\(#,##0\\);_(* "-"_);_(@_)';
+// 42 -- Accounting, 0 decimal, $  Symbol
+default_str[42] = '_("$"* #,##0_);_("$"* \\(#,##0\\);_("$"* "-"_);_(@_)';
+// 43 -- Accounting, 2 decimal, No Symbol
+default_str[43] = '_(* #,##0.00_);_(* \\(#,##0.00\\);_(* "-"??_);_(@_)';
+// 44 -- Accounting, 2 decimal, $  Symbol
+default_str[44] = '_("$"* #,##0.00_);_("$"* \\(#,##0.00\\);_("$"* "-"??_);_(@_)';
+function frac(x, D, mixed) {
+	var sgn = x < 0 ? -1 : 1;
+	var B = x * sgn;
+	var P_2 = 0, P_1 = 1, P = 0;
+	var Q_2 = 1, Q_1 = 0, Q = 0;
+	var A = Math.floor(B);
+	while(Q_1 < D) {
+		A = Math.floor(B);
+		P = A * P_1 + P_2;
+		Q = A * Q_1 + Q_2;
+		if((B - A) < 0.00000005) break;
+		B = 1 / (B - A);
+		P_2 = P_1; P_1 = P;
+		Q_2 = Q_1; Q_1 = Q;
+	}
+	if(Q > D) { if(Q_1 > D) { Q = Q_2; P = P_2; } else { Q = Q_1; P = P_1; } }
+	if(!mixed) return [0, sgn * P, Q];
+	var q = Math.floor(sgn * P/Q);
+	return [q, sgn*P - q*Q, Q];
+}
+function parse_date_code(v,opts,b2) {
+	if(v > 2958465 || v < 0) return null;
+	var date = (v|0), time = Math.floor(86400 * (v - date)), dow=0;
+	var dout=[];
+	var out={D:date, T:time, u:86400*(v-date)-time,y:0,m:0,d:0,H:0,M:0,S:0,q:0};
+	if(Math.abs(out.u) < 1e-6) out.u = 0;
+	if(opts && opts.date1904) date += 1462;
+	if(out.u > 0.9999) {
+		out.u = 0;
+		if(++time == 86400) { out.T = time = 0; ++date; ++out.D; }
+	}
+	if(date === 60) {dout = b2 ? [1317,10,29] : [1900,2,29]; dow=3;}
+	else if(date === 0) {dout = b2 ? [1317,8,29] : [1900,1,0]; dow=6;}
+	else {
+		if(date > 60) --date;
+		/* 1 = Jan 1 1900 in Gregorian */
+		var d = new Date(1900, 0, 1);
+		d.setDate(d.getDate() + date - 1);
+		dout = [d.getFullYear(), d.getMonth()+1,d.getDate()];
+		dow = d.getDay();
+		if(date < 60) dow = (dow + 6) % 7;
+		if(b2) dow = fix_hijri(d, dout);
+	}
+	out.y = dout[0]; out.m = dout[1]; out.d = dout[2];
+	out.S = time % 60; time = Math.floor(time / 60);
+	out.M = time % 60; time = Math.floor(time / 60);
+	out.H = time;
+	out.q = dow;
+	return out;
+}
+SSF.parse_date_code = parse_date_code;
+var basedate = new Date(1899, 11, 31, 0, 0, 0);
+var dnthresh = basedate.getTime();
+var base1904 = new Date(1900, 2, 1, 0, 0, 0);
+function datenum_local(v, date1904) {
+	var epoch = v.getTime();
+	if(date1904) epoch -= 1461*24*60*60*1000;
+	else if(v >= base1904) epoch += 24*60*60*1000;
+	return (epoch - (dnthresh + (v.getTimezoneOffset() - basedate.getTimezoneOffset()) * 60000)) / (24 * 60 * 60 * 1000);
+}
+/* The longest 32-bit integer text is "-4294967296", exactly 11 chars */
+function general_fmt_int(v) { return v.toString(10); }
+SSF._general_int = general_fmt_int;
+
+/* ECMA-376 18.8.30 numFmt*/
+/* Note: `toPrecision` uses standard form when prec > E and E >= -6 */
+var general_fmt_num = (function make_general_fmt_num() {
+	var trailing_zeroes_and_decimal = /(?:\.0*|(\.\d*[1-9])0+)$/;
+	function strip_decimal(o) {
+		return (o.indexOf(".") == -1) ? o : o.replace(trailing_zeroes_and_decimal, "$1");
+	}
+
+	/* General Exponential always shows 2 digits exp and trims the mantissa */
+	var mantissa_zeroes_and_decimal = /(?:\.0*|(\.\d*[1-9])0+)[Ee]/;
+	var exp_with_single_digit = /(E[+-])(\d)$/;
+	function normalize_exp(o) {
+		if(o.indexOf("E") == -1) return o;
+		return o.replace(mantissa_zeroes_and_decimal,"$1E").replace(exp_with_single_digit,"$10$2");
+	}
+
+	/* exponent >= -9 and <= 9 */
+	function small_exp(v) {
+		var w = (v<0?12:11);
+		var o = strip_decimal(v.toFixed(12)); if(o.length <= w) return o;
+		o = v.toPrecision(10); if(o.length <= w) return o;
+		return v.toExponential(5);
+	}
+
+	/* exponent >= 11 or <= -10 likely exponential */
+	function large_exp(v) {
+		var o = strip_decimal(v.toFixed(11));
+		return (o.length > (v<0?12:11) || o === "0" || o === "-0") ? v.toPrecision(6) : o;
+	}
+
+	function general_fmt_num_base(v) {
+		var V = Math.floor(Math.log(Math.abs(v))*Math.LOG10E), o;
+
+		if(V >= -4 && V <= -1) o = v.toPrecision(10+V);
+		else if(Math.abs(V) <= 9) o = small_exp(v);
+		else if(V === 10) o = v.toFixed(10).substr(0,12);
+		else o = large_exp(v);
+
+		return strip_decimal(normalize_exp(o.toUpperCase()));
+	}
+
+	return general_fmt_num_base;
+})();
+SSF._general_num = general_fmt_num;
+
+/*
+	"General" rules:
+	- text is passed through ("@")
+	- booleans are rendered as TRUE/FALSE
+	- "up to 11 characters" displayed for numbers
+	- Default date format (code 14) used for Dates
+
+	TODO: technically the display depends on the width of the cell
+*/
+function general_fmt(v, opts) {
+	switch(typeof v) {
+		case 'string': return v;
+		case 'boolean': return v ? "TRUE" : "FALSE";
+		case 'number': return (v|0) === v ? v.toString(10) : general_fmt_num(v);
+		case 'undefined': return "";
+		case 'object':
+			if(v == null) return "";
+			if(v instanceof Date) return format(14, datenum_local(v, opts && opts.date1904), opts);
+	}
+	throw new Error("unsupported value in General format: " + v);
+}
+SSF._general = general_fmt;
+function fix_hijri(date, o) {
+  /* TODO: properly adjust y/m/d and  */
+  o[0] -= 581;
+  var dow = date.getDay();
+  if(date < 60) dow = (dow + 6) % 7;
+  return dow;
+}
+var THAI_DIGITS = "\u0E50\u0E51\u0E52\u0E53\u0E54\u0E55\u0E56\u0E57\u0E58\u0E59".split("");
+/*jshint -W086 */
+function write_date(type, fmt, val, ss0) {
+	var o="", ss=0, tt=0, y = val.y, out, outl = 0;
+	switch(type) {
+		case 98: /* 'b' buddhist year */
+			y = val.y + 543;
+			/* falls through */
+		case 121: /* 'y' year */
+		switch(fmt.length) {
+			case 1: case 2: out = y % 100; outl = 2; break;
+			default: out = y % 10000; outl = 4; break;
+		} break;
+		case 109: /* 'm' month */
+		switch(fmt.length) {
+			case 1: case 2: out = val.m; outl = fmt.length; break;
+			case 3: return months[val.m-1][1];
+			case 5: return months[val.m-1][0];
+			default: return months[val.m-1][2];
+		} break;
+		case 100: /* 'd' day */
+		switch(fmt.length) {
+			case 1: case 2: out = val.d; outl = fmt.length; break;
+			case 3: return days[val.q][0];
+			default: return days[val.q][1];
+		} break;
+		case 104: /* 'h' 12-hour */
+		switch(fmt.length) {
+			case 1: case 2: out = 1+(val.H+11)%12; outl = fmt.length; break;
+			default: throw 'bad hour format: ' + fmt;
+		} break;
+		case 72: /* 'H' 24-hour */
+		switch(fmt.length) {
+			case 1: case 2: out = val.H; outl = fmt.length; break;
+			default: throw 'bad hour format: ' + fmt;
+		} break;
+		case 77: /* 'M' minutes */
+		switch(fmt.length) {
+			case 1: case 2: out = val.M; outl = fmt.length; break;
+			default: throw 'bad minute format: ' + fmt;
+		} break;
+		case 115: /* 's' seconds */
+			if(fmt != 's' && fmt != 'ss' && fmt != '.0' && fmt != '.00' && fmt != '.000') throw 'bad second format: ' + fmt;
+			if(val.u === 0 && (fmt == "s" || fmt == "ss")) return pad0(val.S, fmt.length);
+if(ss0 >= 2) tt = ss0 === 3 ? 1000 : 100;
+			else tt = ss0 === 1 ? 10 : 1;
+			ss = Math.round((tt)*(val.S + val.u));
+			if(ss >= 60*tt) ss = 0;
+			if(fmt === 's') return ss === 0 ? "0" : ""+ss/tt;
+			o = pad0(ss,2 + ss0);
+			if(fmt === 'ss') return o.substr(0,2);
+			return "." + o.substr(2,fmt.length-1);
+		case 90: /* 'Z' absolute time */
+		switch(fmt) {
+			case '[h]': case '[hh]': out = val.D*24+val.H; break;
+			case '[m]': case '[mm]': out = (val.D*24+val.H)*60+val.M; break;
+			case '[s]': case '[ss]': out = ((val.D*24+val.H)*60+val.M)*60+Math.round(val.S+val.u); break;
+			default: throw 'bad abstime format: ' + fmt;
+		} outl = fmt.length === 3 ? 1 : 2; break;
+		case 101: /* 'e' era */
+			out = y; outl = 1; break;
+	}
+	var outstr = outl > 0 ? pad0(out, outl) : "";
+	return outstr;
+}
+/*jshint +W086 */
+function commaify(s) {
+	var w = 3;
+	if(s.length <= w) return s;
+	var j = (s.length % w), o = s.substr(0,j);
+	for(; j!=s.length; j+=w) o+=(o.length > 0 ? "," : "") + s.substr(j,w);
+	return o;
+}
+var write_num = (function make_write_num(){
+var pct1 = /%/g;
+function write_num_pct(type, fmt, val){
+	var sfmt = fmt.replace(pct1,""), mul = fmt.length - sfmt.length;
+	return write_num(type, sfmt, val * Math.pow(10,2*mul)) + fill("%",mul);
+}
+function write_num_cm(type, fmt, val){
+	var idx = fmt.length - 1;
+	while(fmt.charCodeAt(idx-1) === 44) --idx;
+	return write_num(type, fmt.substr(0,idx), val / Math.pow(10,3*(fmt.length-idx)));
+}
+function write_num_exp(fmt, val){
+	var o;
+	var idx = fmt.indexOf("E") - fmt.indexOf(".") - 1;
+	if(fmt.match(/^#+0.0E\+0$/)) {
+		if(val == 0) return "0.0E+0";
+		else if(val < 0) return "-" + write_num_exp(fmt, -val);
+		var period = fmt.indexOf("."); if(period === -1) period=fmt.indexOf('E');
+		var ee = Math.floor(Math.log(val)*Math.LOG10E)%period;
+		if(ee < 0) ee += period;
+		o = (val/Math.pow(10,ee)).toPrecision(idx+1+(period+ee)%period);
+		if(o.indexOf("e") === -1) {
+			var fakee = Math.floor(Math.log(val)*Math.LOG10E);
+			if(o.indexOf(".") === -1) o = o.charAt(0) + "." + o.substr(1) + "E+" + (fakee - o.length+ee);
+			else o += "E+" + (fakee - ee);
+			while(o.substr(0,2) === "0.") {
+				o = o.charAt(0) + o.substr(2,period) + "." + o.substr(2+period);
+				o = o.replace(/^0+([1-9])/,"$1").replace(/^0+\./,"0.");
+			}
+			o = o.replace(/\+-/,"-");
+		}
+		o = o.replace(/^([+-]?)(\d*)\.(\d*)[Ee]/,function($$,$1,$2,$3) { return $1 + $2 + $3.substr(0,(period+ee)%period) + "." + $3.substr(ee) + "E"; });
+	} else o = val.toExponential(idx);
+	if(fmt.match(/E\+00$/) && o.match(/e[+-]\d$/)) o = o.substr(0,o.length-1) + "0" + o.charAt(o.length-1);
+	if(fmt.match(/E\-/) && o.match(/e\+/)) o = o.replace(/e\+/,"e");
+	return o.replace("e","E");
+}
+var frac1 = /# (\?+)( ?)\/( ?)(\d+)/;
+function write_num_f1(r, aval, sign) {
+	var den = parseInt(r[4],10), rr = Math.round(aval * den), base = Math.floor(rr/den);
+	var myn = (rr - base*den), myd = den;
+	return sign + (base === 0 ? "" : ""+base) + " " + (myn === 0 ? fill(" ", r[1].length + 1 + r[4].length) : pad_(myn,r[1].length) + r[2] + "/" + r[3] + pad0(myd,r[4].length));
+}
+function write_num_f2(r, aval, sign) {
+	return sign + (aval === 0 ? "" : ""+aval) + fill(" ", r[1].length + 2 + r[4].length);
+}
+var dec1 = /^#*0*\.([0#]+)/;
+var closeparen = /\).*[0#]/;
+var phone = /\(###\) ###\\?-####/;
+function hashq(str) {
+	var o = "", cc;
+	for(var i = 0; i != str.length; ++i) switch((cc=str.charCodeAt(i))) {
+		case 35: break;
+		case 63: o+= " "; break;
+		case 48: o+= "0"; break;
+		default: o+= String.fromCharCode(cc);
+	}
+	return o;
+}
+function rnd(val, d) { var dd = Math.pow(10,d); return ""+(Math.round(val * dd)/dd); }
+function dec(val, d) {
+	var _frac = val - Math.floor(val), dd = Math.pow(10,d);
+	if (d < ('' + Math.round(_frac * dd)).length) return 0;
+	return Math.round(_frac * dd);
+}
+function carry(val, d) {
+	if (d < ('' + Math.round((val-Math.floor(val))*Math.pow(10,d))).length) {
+		return 1;
+	}
+	return 0;
+}
+function flr(val) {
+	if(val < 2147483647 && val > -2147483648) return ""+(val >= 0 ? (val|0) : (val-1|0));
+	return ""+Math.floor(val);
+}
+function write_num_flt(type, fmt, val) {
+	if(type.charCodeAt(0) === 40 && !fmt.match(closeparen)) {
+		var ffmt = fmt.replace(/\( */,"").replace(/ \)/,"").replace(/\)/,"");
+		if(val >= 0) return write_num_flt('n', ffmt, val);
+		return '(' + write_num_flt('n', ffmt, -val) + ')';
+	}
+	if(fmt.charCodeAt(fmt.length - 1) === 44) return write_num_cm(type, fmt, val);
+	if(fmt.indexOf('%') !== -1) return write_num_pct(type, fmt, val);
+	if(fmt.indexOf('E') !== -1) return write_num_exp(fmt, val);
+	if(fmt.charCodeAt(0) === 36) return "$"+write_num_flt(type,fmt.substr(fmt.charAt(1)==' '?2:1),val);
+	var o;
+	var r, ri, ff, aval = Math.abs(val), sign = val < 0 ? "-" : "";
+	if(fmt.match(/^00+$/)) return sign + pad0r(aval,fmt.length);
+	if(fmt.match(/^[#?]+$/)) {
+		o = pad0r(val,0); if(o === "0") o = "";
+		return o.length > fmt.length ? o : hashq(fmt.substr(0,fmt.length-o.length)) + o;
+	}
+	if((r = fmt.match(frac1))) return write_num_f1(r, aval, sign);
+	if(fmt.match(/^#+0+$/)) return sign + pad0r(aval,fmt.length - fmt.indexOf("0"));
+	if((r = fmt.match(dec1))) {
+		o = rnd(val, r[1].length).replace(/^([^\.]+)$/,"$1."+hashq(r[1])).replace(/\.$/,"."+hashq(r[1])).replace(/\.(\d*)$/,function($$, $1) { return "." + $1 + fill("0", hashq(r[1]).length-$1.length); });
+		return fmt.indexOf("0.") !== -1 ? o : o.replace(/^0\./,".");
+	}
+	fmt = fmt.replace(/^#+([0.])/, "$1");
+	if((r = fmt.match(/^(0*)\.(#*)$/))) {
+		return sign + rnd(aval, r[2].length).replace(/\.(\d*[1-9])0*$/,".$1").replace(/^(-?\d*)$/,"$1.").replace(/^0\./,r[1].length?"0.":".");
+	}
+	if((r = fmt.match(/^#{1,3},##0(\.?)$/))) return sign + commaify(pad0r(aval,0));
+	if((r = fmt.match(/^#,##0\.([#0]*0)$/))) {
+		return val < 0 ? "-" + write_num_flt(type, fmt, -val) : commaify(""+(Math.floor(val) + carry(val, r[1].length))) + "." + pad0(dec(val, r[1].length),r[1].length);
+	}
+	if((r = fmt.match(/^#,#*,#0/))) return write_num_flt(type,fmt.replace(/^#,#*,/,""),val);
+	if((r = fmt.match(/^([0#]+)(\\?-([0#]+))+$/))) {
+		o = _strrev(write_num_flt(type, fmt.replace(/[\\-]/g,""), val));
+		ri = 0;
+		return _strrev(_strrev(fmt.replace(/\\/g,"")).replace(/[0#]/g,function(x){return ri<o.length?o.charAt(ri++):x==='0'?'0':"";}));
+	}
+	if(fmt.match(phone)) {
+		o = write_num_flt(type, "##########", val);
+		return "(" + o.substr(0,3) + ") " + o.substr(3, 3) + "-" + o.substr(6);
+	}
+	var oa = "";
+	if((r = fmt.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/))) {
+		ri = Math.min(r[4].length,7);
+		ff = frac(aval, Math.pow(10,ri)-1, false);
+		o = "" + sign;
+		oa = write_num("n", r[1], ff[1]);
+		if(oa.charAt(oa.length-1) == " ") oa = oa.substr(0,oa.length-1) + "0";
+		o += oa + r[2] + "/" + r[3];
+		oa = rpad_(ff[2],ri);
+		if(oa.length < r[4].length) oa = hashq(r[4].substr(r[4].length-oa.length)) + oa;
+		o += oa;
+		return o;
+	}
+	if((r = fmt.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/))) {
+		ri = Math.min(Math.max(r[1].length, r[4].length),7);
+		ff = frac(aval, Math.pow(10,ri)-1, true);
+		return sign + (ff[0]||(ff[1] ? "" : "0")) + " " + (ff[1] ? pad_(ff[1],ri) + r[2] + "/" + r[3] + rpad_(ff[2],ri): fill(" ", 2*ri+1 + r[2].length + r[3].length));
+	}
+	if((r = fmt.match(/^[#0?]+$/))) {
+		o = pad0r(val, 0);
+		if(fmt.length <= o.length) return o;
+		return hashq(fmt.substr(0,fmt.length-o.length)) + o;
+	}
+	if((r = fmt.match(/^([#0?]+)\.([#0]+)$/))) {
+		o = "" + val.toFixed(Math.min(r[2].length,10)).replace(/([^0])0+$/,"$1");
+		ri = o.indexOf(".");
+		var lres = fmt.indexOf(".") - ri, rres = fmt.length - o.length - lres;
+		return hashq(fmt.substr(0,lres) + o + fmt.substr(fmt.length-rres));
+	}
+	if((r = fmt.match(/^00,000\.([#0]*0)$/))) {
+		ri = dec(val, r[1].length);
+		return val < 0 ? "-" + write_num_flt(type, fmt, -val) : commaify(flr(val)).replace(/^\d,\d{3}$/,"0$&").replace(/^\d*$/,function($$) { return "00," + ($$.length < 3 ? pad0(0,3-$$.length) : "") + $$; }) + "." + pad0(ri,r[1].length);
+	}
+	switch(fmt) {
+		case "###,##0.00": return write_num_flt(type, "#,##0.00", val);
+		case "###,###":
+		case "##,###":
+		case "#,###": var x = commaify(pad0r(aval,0)); return x !== "0" ? sign + x : "";
+		case "###,###.00": return write_num_flt(type, "###,##0.00",val).replace(/^0\./,".");
+		case "#,###.00": return write_num_flt(type, "#,##0.00",val).replace(/^0\./,".");
+		default:
+	}
+	throw new Error("unsupported format |" + fmt + "|");
+}
+function write_num_cm2(type, fmt, val){
+	var idx = fmt.length - 1;
+	while(fmt.charCodeAt(idx-1) === 44) --idx;
+	return write_num(type, fmt.substr(0,idx), val / Math.pow(10,3*(fmt.length-idx)));
+}
+function write_num_pct2(type, fmt, val){
+	var sfmt = fmt.replace(pct1,""), mul = fmt.length - sfmt.length;
+	return write_num(type, sfmt, val * Math.pow(10,2*mul)) + fill("%",mul);
+}
+function write_num_exp2(fmt, val){
+	var o;
+	var idx = fmt.indexOf("E") - fmt.indexOf(".") - 1;
+	if(fmt.match(/^#+0.0E\+0$/)) {
+		if(val == 0) return "0.0E+0";
+		else if(val < 0) return "-" + write_num_exp2(fmt, -val);
+		var period = fmt.indexOf("."); if(period === -1) period=fmt.indexOf('E');
+		var ee = Math.floor(Math.log(val)*Math.LOG10E)%period;
+		if(ee < 0) ee += period;
+		o = (val/Math.pow(10,ee)).toPrecision(idx+1+(period+ee)%period);
+		if(!o.match(/[Ee]/)) {
+			var fakee = Math.floor(Math.log(val)*Math.LOG10E);
+			if(o.indexOf(".") === -1) o = o.charAt(0) + "." + o.substr(1) + "E+" + (fakee - o.length+ee);
+			else o += "E+" + (fakee - ee);
+			o = o.replace(/\+-/,"-");
+		}
+		o = o.replace(/^([+-]?)(\d*)\.(\d*)[Ee]/,function($$,$1,$2,$3) { return $1 + $2 + $3.substr(0,(period+ee)%period) + "." + $3.substr(ee) + "E"; });
+	} else o = val.toExponential(idx);
+	if(fmt.match(/E\+00$/) && o.match(/e[+-]\d$/)) o = o.substr(0,o.length-1) + "0" + o.charAt(o.length-1);
+	if(fmt.match(/E\-/) && o.match(/e\+/)) o = o.replace(/e\+/,"e");
+	return o.replace("e","E");
+}
+function write_num_int(type, fmt, val) {
+	if(type.charCodeAt(0) === 40 && !fmt.match(closeparen)) {
+		var ffmt = fmt.replace(/\( */,"").replace(/ \)/,"").replace(/\)/,"");
+		if(val >= 0) return write_num_int('n', ffmt, val);
+		return '(' + write_num_int('n', ffmt, -val) + ')';
+	}
+	if(fmt.charCodeAt(fmt.length - 1) === 44) return write_num_cm2(type, fmt, val);
+	if(fmt.indexOf('%') !== -1) return write_num_pct2(type, fmt, val);
+	if(fmt.indexOf('E') !== -1) return write_num_exp2(fmt, val);
+	if(fmt.charCodeAt(0) === 36) return "$"+write_num_int(type,fmt.substr(fmt.charAt(1)==' '?2:1),val);
+	var o;
+	var r, ri, ff, aval = Math.abs(val), sign = val < 0 ? "-" : "";
+	if(fmt.match(/^00+$/)) return sign + pad0(aval,fmt.length);
+	if(fmt.match(/^[#?]+$/)) {
+		o = (""+val); if(val === 0) o = "";
+		return o.length > fmt.length ? o : hashq(fmt.substr(0,fmt.length-o.length)) + o;
+	}
+	if((r = fmt.match(frac1))) return write_num_f2(r, aval, sign);
+	if(fmt.match(/^#+0+$/)) return sign + pad0(aval,fmt.length - fmt.indexOf("0"));
+	if((r = fmt.match(dec1))) {
+o = (""+val).replace(/^([^\.]+)$/,"$1."+hashq(r[1])).replace(/\.$/,"."+hashq(r[1]));
+		o = o.replace(/\.(\d*)$/,function($$, $1) {
+return "." + $1 + fill("0", hashq(r[1]).length-$1.length); });
+		return fmt.indexOf("0.") !== -1 ? o : o.replace(/^0\./,".");
+	}
+	fmt = fmt.replace(/^#+([0.])/, "$1");
+	if((r = fmt.match(/^(0*)\.(#*)$/))) {
+		return sign + (""+aval).replace(/\.(\d*[1-9])0*$/,".$1").replace(/^(-?\d*)$/,"$1.").replace(/^0\./,r[1].length?"0.":".");
+	}
+	if((r = fmt.match(/^#{1,3},##0(\.?)$/))) return sign + commaify((""+aval));
+	if((r = fmt.match(/^#,##0\.([#0]*0)$/))) {
+		return val < 0 ? "-" + write_num_int(type, fmt, -val) : commaify((""+val)) + "." + fill('0',r[1].length);
+	}
+	if((r = fmt.match(/^#,#*,#0/))) return write_num_int(type,fmt.replace(/^#,#*,/,""),val);
+	if((r = fmt.match(/^([0#]+)(\\?-([0#]+))+$/))) {
+		o = _strrev(write_num_int(type, fmt.replace(/[\\-]/g,""), val));
+		ri = 0;
+		return _strrev(_strrev(fmt.replace(/\\/g,"")).replace(/[0#]/g,function(x){return ri<o.length?o.charAt(ri++):x==='0'?'0':"";}));
+	}
+	if(fmt.match(phone)) {
+		o = write_num_int(type, "##########", val);
+		return "(" + o.substr(0,3) + ") " + o.substr(3, 3) + "-" + o.substr(6);
+	}
+	var oa = "";
+	if((r = fmt.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/))) {
+		ri = Math.min(r[4].length,7);
+		ff = frac(aval, Math.pow(10,ri)-1, false);
+		o = "" + sign;
+		oa = write_num("n", r[1], ff[1]);
+		if(oa.charAt(oa.length-1) == " ") oa = oa.substr(0,oa.length-1) + "0";
+		o += oa + r[2] + "/" + r[3];
+		oa = rpad_(ff[2],ri);
+		if(oa.length < r[4].length) oa = hashq(r[4].substr(r[4].length-oa.length)) + oa;
+		o += oa;
+		return o;
+	}
+	if((r = fmt.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/))) {
+		ri = Math.min(Math.max(r[1].length, r[4].length),7);
+		ff = frac(aval, Math.pow(10,ri)-1, true);
+		return sign + (ff[0]||(ff[1] ? "" : "0")) + " " + (ff[1] ? pad_(ff[1],ri) + r[2] + "/" + r[3] + rpad_(ff[2],ri): fill(" ", 2*ri+1 + r[2].length + r[3].length));
+	}
+	if((r = fmt.match(/^[#0?]+$/))) {
+		o = "" + val;
+		if(fmt.length <= o.length) return o;
+		return hashq(fmt.substr(0,fmt.length-o.length)) + o;
+	}
+	if((r = fmt.match(/^([#0]+)\.([#0]+)$/))) {
+		o = "" + val.toFixed(Math.min(r[2].length,10)).replace(/([^0])0+$/,"$1");
+		ri = o.indexOf(".");
+		var lres = fmt.indexOf(".") - ri, rres = fmt.length - o.length - lres;
+		return hashq(fmt.substr(0,lres) + o + fmt.substr(fmt.length-rres));
+	}
+	if((r = fmt.match(/^00,000\.([#0]*0)$/))) {
+		return val < 0 ? "-" + write_num_int(type, fmt, -val) : commaify(""+val).replace(/^\d,\d{3}$/,"0$&").replace(/^\d*$/,function($$) { return "00," + ($$.length < 3 ? pad0(0,3-$$.length) : "") + $$; }) + "." + pad0(0,r[1].length);
+	}
+	switch(fmt) {
+		case "###,###":
+		case "##,###":
+		case "#,###": var x = commaify(""+aval); return x !== "0" ? sign + x : "";
+		default:
+			if(fmt.match(/\.[0#?]*$/)) return write_num_int(type, fmt.slice(0,fmt.lastIndexOf(".")), val) + hashq(fmt.slice(fmt.lastIndexOf(".")));
+	}
+	throw new Error("unsupported format |" + fmt + "|");
+}
+return function write_num(type, fmt, val) {
+	return (val|0) === val ? write_num_int(type, fmt, val) : write_num_flt(type, fmt, val);
+};})();
+function split_fmt(fmt) {
+	var out = [];
+	var in_str = false/*, cc*/;
+	for(var i = 0, j = 0; i < fmt.length; ++i) switch((/*cc=*/fmt.charCodeAt(i))) {
+		case 34: /* '"' */
+			in_str = !in_str; break;
+		case 95: case 42: case 92: /* '_' '*' '\\' */
+			++i; break;
+		case 59: /* ';' */
+			out[out.length] = fmt.substr(j,i-j);
+			j = i+1;
+	}
+	out[out.length] = fmt.substr(j);
+	if(in_str === true) throw new Error("Format |" + fmt + "| unterminated string ");
+	return out;
+}
+SSF._split = split_fmt;
+var abstime = /\[[HhMmSs\u0E0A\u0E19\u0E17]*\]/;
+function fmt_is_date(fmt) {
+	var i = 0, /*cc = 0,*/ c = "", o = "";
+	while(i < fmt.length) {
+		switch((c = fmt.charAt(i))) {
+			case 'G': if(isgeneral(fmt, i)) i+= 6; i++; break;
+			case '"': for(;(/*cc=*/fmt.charCodeAt(++i)) !== 34 && i < fmt.length;){/*empty*/} ++i; break;
+			case '\\': i+=2; break;
+			case '_': i+=2; break;
+			case '@': ++i; break;
+			case 'B': case 'b':
+				if(fmt.charAt(i+1) === "1" || fmt.charAt(i+1) === "2") return true;
+				/* falls through */
+			case 'M': case 'D': case 'Y': case 'H': case 'S': case 'E':
+				/* falls through */
+			case 'm': case 'd': case 'y': case 'h': case 's': case 'e': case 'g': return true;
+			case 'A': case 'a': case '上':
+				if(fmt.substr(i, 3).toUpperCase() === "A/P") return true;
+				if(fmt.substr(i, 5).toUpperCase() === "AM/PM") return true;
+				if(fmt.substr(i, 5).toUpperCase() === "上午/下午") return true;
+				++i; break;
+			case '[':
+				o = c;
+				while(fmt.charAt(i++) !== ']' && i < fmt.length) o += fmt.charAt(i);
+				if(o.match(abstime)) return true;
+				break;
+			case '.':
+				/* falls through */
+			case '0': case '#':
+				while(i < fmt.length && ("0#?.,E+-%".indexOf(c=fmt.charAt(++i)) > -1 || (c=='\\' && fmt.charAt(i+1) == "-" && "0#".indexOf(fmt.charAt(i+2))>-1))){/* empty */}
+				break;
+			case '?': while(fmt.charAt(++i) === c){/* empty */} break;
+			case '*': ++i; if(fmt.charAt(i) == ' ' || fmt.charAt(i) == '*') ++i; break;
+			case '(': case ')': ++i; break;
+			case '1': case '2': case '3': case '4': case '5': case '6': case '7': case '8': case '9':
+				while(i < fmt.length && "0123456789".indexOf(fmt.charAt(++i)) > -1){/* empty */} break;
+			case ' ': ++i; break;
+			default: ++i; break;
+		}
+	}
+	return false;
+}
+SSF.is_date = fmt_is_date;
+function eval_fmt(fmt, v, opts, flen) {
+	var out = [], o = "", i = 0, c = "", lst='t', dt, j, cc;
+	var hr='H';
+	/* Tokenize */
+	while(i < fmt.length) {
+		switch((c = fmt.charAt(i))) {
+			case 'G': /* General */
+				if(!isgeneral(fmt, i)) throw new Error('unrecognized character ' + c + ' in ' +fmt);
+				out[out.length] = {t:'G', v:'General'}; i+=7; break;
+			case '"': /* Literal text */
+				for(o="";(cc=fmt.charCodeAt(++i)) !== 34 && i < fmt.length;) o += String.fromCharCode(cc);
+				out[out.length] = {t:'t', v:o}; ++i; break;
+			case '\\': var w = fmt.charAt(++i), t = (w === "(" || w === ")") ? w : 't';
+				out[out.length] = {t:t, v:w}; ++i; break;
+			case '_': out[out.length] = {t:'t', v:" "}; i+=2; break;
+			case '@': /* Text Placeholder */
+				out[out.length] = {t:'T', v:v}; ++i; break;
+			case 'B': case 'b':
+				if(fmt.charAt(i+1) === "1" || fmt.charAt(i+1) === "2") {
+					if(dt==null) { dt=parse_date_code(v, opts, fmt.charAt(i+1) === "2"); if(dt==null) return ""; }
+					out[out.length] = {t:'X', v:fmt.substr(i,2)}; lst = c; i+=2; break;
+				}
+				/* falls through */
+			case 'M': case 'D': case 'Y': case 'H': case 'S': case 'E':
+				c = c.toLowerCase();
+				/* falls through */
+			case 'm': case 'd': case 'y': case 'h': case 's': case 'e': case 'g':
+				if(v < 0) return "";
+				if(dt==null) { dt=parse_date_code(v, opts); if(dt==null) return ""; }
+				o = c; while(++i < fmt.length && fmt.charAt(i).toLowerCase() === c) o+=c;
+				if(c === 'm' && lst.toLowerCase() === 'h') c = 'M';
+				if(c === 'h') c = hr;
+				out[out.length] = {t:c, v:o}; lst = c; break;
+			case 'A': case 'a': case '上':
+				var q={t:c, v:c};
+				if(dt==null) dt=parse_date_code(v, opts);
+				if(fmt.substr(i, 3).toUpperCase() === "A/P") { if(dt!=null) q.v = dt.H >= 12 ? "P" : "A"; q.t = 'T'; hr='h';i+=3;}
+				else if(fmt.substr(i,5).toUpperCase() === "AM/PM") { if(dt!=null) q.v = dt.H >= 12 ? "PM" : "AM"; q.t = 'T'; i+=5; hr='h'; }
+				else if(fmt.substr(i,5).toUpperCase() === "上午/下午") { if(dt!=null) q.v = dt.H >= 12 ? "下午" : "上午"; q.t = 'T'; i+=5; hr='h'; }
+				else { q.t = "t"; ++i; }
+				if(dt==null && q.t === 'T') return "";
+				out[out.length] = q; lst = c; break;
+			case '[':
+				o = c;
+				while(fmt.charAt(i++) !== ']' && i < fmt.length) o += fmt.charAt(i);
+				if(o.slice(-1) !== ']') throw 'unterminated "[" block: |' + o + '|';
+				if(o.match(abstime)) {
+					if(dt==null) { dt=parse_date_code(v, opts); if(dt==null) return ""; }
+					out[out.length] = {t:'Z', v:o.toLowerCase()};
+					lst = o.charAt(1);
+				} else if(o.indexOf("$") > -1) {
+					o = (o.match(/\$([^-\[\]]*)/)||[])[1]||"$";
+					if(!fmt_is_date(fmt)) out[out.length] = {t:'t',v:o};
+				}
+				break;
+			/* Numbers */
+			case '.':
+				if(dt != null) {
+					o = c; while(++i < fmt.length && (c=fmt.charAt(i)) === "0") o += c;
+					out[out.length] = {t:'s', v:o}; break;
+				}
+				/* falls through */
+			case '0': case '#':
+				o = c; while(++i < fmt.length && "0#?.,E+-%".indexOf(c=fmt.charAt(i)) > -1) o += c;
+				out[out.length] = {t:'n', v:o}; break;
+			case '?':
+				o = c; while(fmt.charAt(++i) === c) o+=c;
+				out[out.length] = {t:c, v:o}; lst = c; break;
+			case '*': ++i; if(fmt.charAt(i) == ' ' || fmt.charAt(i) == '*') ++i; break; // **
+			case '(': case ')': out[out.length] = {t:(flen===1?'t':c), v:c}; ++i; break;
+			case '1': case '2': case '3': case '4': case '5': case '6': case '7': case '8': case '9':
+				o = c; while(i < fmt.length && "0123456789".indexOf(fmt.charAt(++i)) > -1) o+=fmt.charAt(i);
+				out[out.length] = {t:'D', v:o}; break;
+			case ' ': out[out.length] = {t:c, v:c}; ++i; break;
+			case '$': out[out.length] = {t:'t', v:'$'}; ++i; break;
+			default:
+				if(",$-+/():!^&'~{}<>=€acfijklopqrtuvwxzP".indexOf(c) === -1) throw new Error('unrecognized character ' + c + ' in ' + fmt);
+				out[out.length] = {t:'t', v:c}; ++i; break;
+		}
+	}
+
+	/* Scan for date/time parts */
+	var bt = 0, ss0 = 0, ssm;
+	for(i=out.length-1, lst='t'; i >= 0; --i) {
+		switch(out[i].t) {
+			case 'h': case 'H': out[i].t = hr; lst='h'; if(bt < 1) bt = 1; break;
+			case 's':
+				if((ssm=out[i].v.match(/\.0+$/))) ss0=Math.max(ss0,ssm[0].length-1);
+				if(bt < 3) bt = 3;
+			/* falls through */
+			case 'd': case 'y': case 'M': case 'e': lst=out[i].t; break;
+			case 'm': if(lst === 's') { out[i].t = 'M'; if(bt < 2) bt = 2; } break;
+			case 'X': /*if(out[i].v === "B2");*/
+				break;
+			case 'Z':
+				if(bt < 1 && out[i].v.match(/[Hh]/)) bt = 1;
+				if(bt < 2 && out[i].v.match(/[Mm]/)) bt = 2;
+				if(bt < 3 && out[i].v.match(/[Ss]/)) bt = 3;
+		}
+	}
+	/* time rounding depends on presence of minute / second / usec fields */
+	switch(bt) {
+		case 0: break;
+		case 1:
+if(dt.u >= 0.5) { dt.u = 0; ++dt.S; }
+			if(dt.S >=  60) { dt.S = 0; ++dt.M; }
+			if(dt.M >=  60) { dt.M = 0; ++dt.H; }
+			break;
+		case 2:
+if(dt.u >= 0.5) { dt.u = 0; ++dt.S; }
+			if(dt.S >=  60) { dt.S = 0; ++dt.M; }
+			break;
+	}
+
+	/* replace fields */
+	var nstr = "", jj;
+	for(i=0; i < out.length; ++i) {
+		switch(out[i].t) {
+			case 't': case 'T': case ' ': case 'D': break;
+			case 'X': out[i].v = ""; out[i].t = ";"; break;
+			case 'd': case 'm': case 'y': case 'h': case 'H': case 'M': case 's': case 'e': case 'b': case 'Z':
+out[i].v = write_date(out[i].t.charCodeAt(0), out[i].v, dt, ss0);
+				out[i].t = 't'; break;
+			case 'n': case '?':
+				jj = i+1;
+				while(out[jj] != null && (
+					(c=out[jj].t) === "?" || c === "D" ||
+					((c === " " || c === "t") && out[jj+1] != null && (out[jj+1].t === '?' || out[jj+1].t === "t" && out[jj+1].v === '/')) ||
+					(out[i].t === '(' && (c === ' ' || c === 'n' || c === ')')) ||
+					(c === 't' && (out[jj].v === '/' || out[jj].v === ' ' && out[jj+1] != null && out[jj+1].t == '?'))
+				)) {
+					out[i].v += out[jj].v;
+					out[jj] = {v:"", t:";"}; ++jj;
+				}
+				nstr += out[i].v;
+				i = jj-1; break;
+			case 'G': out[i].t = 't'; out[i].v = general_fmt(v,opts); break;
+		}
+	}
+	var vv = "", myv, ostr;
+	if(nstr.length > 0) {
+		if(nstr.charCodeAt(0) == 40) /* '(' */ {
+			myv = (v<0&&nstr.charCodeAt(0) === 45 ? -v : v);
+			ostr = write_num('n', nstr, myv);
+		} else {
+			myv = (v<0 && flen > 1 ? -v : v);
+			ostr = write_num('n', nstr, myv);
+			if(myv < 0 && out[0] && out[0].t == 't') {
+				ostr = ostr.substr(1);
+				out[0].v = "-" + out[0].v;
+			}
+		}
+		jj=ostr.length-1;
+		var decpt = out.length;
+		for(i=0; i < out.length; ++i) if(out[i] != null && out[i].t != 't' && out[i].v.indexOf(".") > -1) { decpt = i; break; }
+		var lasti=out.length;
+		if(decpt === out.length && ostr.indexOf("E") === -1) {
+			for(i=out.length-1; i>= 0;--i) {
+				if(out[i] == null || 'n?'.indexOf(out[i].t) === -1) continue;
+				if(jj>=out[i].v.length-1) { jj -= out[i].v.length; out[i].v = ostr.substr(jj+1, out[i].v.length); }
+				else if(jj < 0) out[i].v = "";
+				else { out[i].v = ostr.substr(0, jj+1); jj = -1; }
+				out[i].t = 't';
+				lasti = i;
+			}
+			if(jj>=0 && lasti<out.length) out[lasti].v = ostr.substr(0,jj+1) + out[lasti].v;
+		}
+		else if(decpt !== out.length && ostr.indexOf("E") === -1) {
+			jj = ostr.indexOf(".")-1;
+			for(i=decpt; i>= 0; --i) {
+				if(out[i] == null || 'n?'.indexOf(out[i].t) === -1) continue;
+				j=out[i].v.indexOf(".")>-1&&i===decpt?out[i].v.indexOf(".")-1:out[i].v.length-1;
+				vv = out[i].v.substr(j+1);
+				for(; j>=0; --j) {
+					if(jj>=0 && (out[i].v.charAt(j) === "0" || out[i].v.charAt(j) === "#")) vv = ostr.charAt(jj--) + vv;
+				}
+				out[i].v = vv;
+				out[i].t = 't';
+				lasti = i;
+			}
+			if(jj>=0 && lasti<out.length) out[lasti].v = ostr.substr(0,jj+1) + out[lasti].v;
+			jj = ostr.indexOf(".")+1;
+			for(i=decpt; i<out.length; ++i) {
+				if(out[i] == null || ('n?('.indexOf(out[i].t) === -1 && i !== decpt)) continue;
+				j=out[i].v.indexOf(".")>-1&&i===decpt?out[i].v.indexOf(".")+1:0;
+				vv = out[i].v.substr(0,j);
+				for(; j<out[i].v.length; ++j) {
+					if(jj<ostr.length) vv += ostr.charAt(jj++);
+				}
+				out[i].v = vv;
+				out[i].t = 't';
+				lasti = i;
+			}
+		}
+	}
+	for(i=0; i<out.length; ++i) if(out[i] != null && 'n?'.indexOf(out[i].t)>-1) {
+		myv = (flen >1 && v < 0 && i>0 && out[i-1].v === "-" ? -v:v);
+		out[i].v = write_num(out[i].t, out[i].v, myv);
+		out[i].t = 't';
+	}
+	var retval = "";
+	for(i=0; i !== out.length; ++i) if(out[i] != null) retval += out[i].v;
+	return retval;
+}
+SSF._eval = eval_fmt;
+var cfregex = /\[[=<>]/;
+var cfregex2 = /\[(=|>[=]?|<[>=]?)(-?\d+(?:\.\d*)?)\]/;
+function chkcond(v, rr) {
+	if(rr == null) return false;
+	var thresh = parseFloat(rr[2]);
+	switch(rr[1]) {
+		case "=":  if(v == thresh) return true; break;
+		case ">":  if(v >  thresh) return true; break;
+		case "<":  if(v <  thresh) return true; break;
+		case "<>": if(v != thresh) return true; break;
+		case ">=": if(v >= thresh) return true; break;
+		case "<=": if(v <= thresh) return true; break;
+	}
+	return false;
+}
+function choose_fmt(f, v) {
+	var fmt = split_fmt(f);
+	var l = fmt.length, lat = fmt[l-1].indexOf("@");
+	if(l<4 && lat>-1) --l;
+	if(fmt.length > 4) throw new Error("cannot find right format for |" + fmt.join("|") + "|");
+	if(typeof v !== "number") return [4, fmt.length === 4 || lat>-1?fmt[fmt.length-1]:"@"];
+	switch(fmt.length) {
+		case 1: fmt = lat>-1 ? ["General", "General", "General", fmt[0]] : [fmt[0], fmt[0], fmt[0], "@"]; break;
+		case 2: fmt = lat>-1 ? [fmt[0], fmt[0], fmt[0], fmt[1]] : [fmt[0], fmt[1], fmt[0], "@"]; break;
+		case 3: fmt = lat>-1 ? [fmt[0], fmt[1], fmt[0], fmt[2]] : [fmt[0], fmt[1], fmt[2], "@"]; break;
+		case 4: break;
+	}
+	var ff = v > 0 ? fmt[0] : v < 0 ? fmt[1] : fmt[2];
+	if(fmt[0].indexOf("[") === -1 && fmt[1].indexOf("[") === -1) return [l, ff];
+	if(fmt[0].match(cfregex) != null || fmt[1].match(cfregex) != null) {
+		var m1 = fmt[0].match(cfregex2);
+		var m2 = fmt[1].match(cfregex2);
+		return chkcond(v, m1) ? [l, fmt[0]] : chkcond(v, m2) ? [l, fmt[1]] : [l, fmt[m1 != null && m2 != null ? 2 : 1]];
+	}
+	return [l, ff];
+}
+function format(fmt,v,o) {
+	if(o == null) o = {};
+	var sfmt = "";
+	switch(typeof fmt) {
+		case "string":
+			if(fmt == "m/d/yy" && o.dateNF) sfmt = o.dateNF;
+			else sfmt = fmt;
+			break;
+		case "number":
+			if(fmt == 14 && o.dateNF) sfmt = o.dateNF;
+			else sfmt = (o.table != null ? (o.table) : table_fmt)[fmt];
+			if(sfmt == null) sfmt = (o.table && o.table[default_map[fmt]]) || table_fmt[default_map[fmt]];
+			if(sfmt == null) sfmt = default_str[fmt] || "General";
+			break;
+	}
+	if(isgeneral(sfmt,0)) return general_fmt(v, o);
+	if(v instanceof Date) v = datenum_local(v, o.date1904);
+	var f = choose_fmt(sfmt, v);
+	if(isgeneral(f[1])) return general_fmt(v, o);
+	if(v === true) v = "TRUE"; else if(v === false) v = "FALSE";
+	else if(v === "" || v == null) return "";
+	return eval_fmt(f[1], v, o, f[0]);
+}
+function load_entry(fmt, idx) {
+	if(typeof idx != 'number') {
+		idx = +idx || -1;
+for(var i = 0; i < 0x0188; ++i) {
+if(table_fmt[i] == undefined) { if(idx < 0) idx = i; continue; }
+			if(table_fmt[i] == fmt) { idx = i; break; }
+		}
+if(idx < 0) idx = 0x187;
+	}
+table_fmt[idx] = fmt;
+	return idx;
+}
+SSF.load = load_entry;
+SSF._table = table_fmt;
+SSF.get_table = function get_table() { return table_fmt; };
+SSF.load_table = function load_table(tbl) {
+	for(var i=0; i!=0x0188; ++i)
+		if(tbl[i] !== undefined) load_entry(tbl[i], i);
+};
+SSF.init_table = init_table;
+SSF.format = format;
+};
+make_ssf(SSF);
+/*global module */
+if(typeof module !== 'undefined' && typeof DO_NOT_EXPORT_SSF === 'undefined') module.exports = SSF;
+
+const builtins={14:'yyyy-mm-dd',22:'yyyy-mm-dd h:mm',27:'yyyy-mm-dd',28:'yyyy"년" m"월" d"일"',29:'yyyy-mm-dd',30:'mm-dd-yy',31:'yyyy"년" m"월" d"일"',32:'h"시" mm"분"',33:'h"시" mm"분" ss"초"',34:'yyyy-mm-dd',35:'yyyy-mm-dd',36:'yyyy-mm-dd',50:'yyyy-mm-dd',51:'yyyy-mm-dd',52:'yyyy-mm-dd',53:'yyyy-mm-dd',54:'yyyy-mm-dd',55:'yyyy-mm-dd',56:'yyyy-mm-dd',57:'yyyy-mm-dd',58:'yyyy-mm-dd'}
+function display(c,v=c.v){
+if(typeof v!=='number')return v??''
+if(!c.loaded)return fmt(v)
+let f=c.pattern
+if(!f||f==='General'||f==='@')return String(v)
+try{
+if(typeof f==='string'){
+f=f.replace(/"[^"]*"|\\.|\[[^\]]*\]|[가-힣₩]+|a{3,4}/gi,m=>{
+if(/^[가-힣₩]/.test(m))return '"'+m+'"'
+if(/^aaa/i.test(m)){let day=SSF.parse_date_code(v,{date1904:c.oldEpoch});return day?'"'+'일월화수목금토'[day.q]+(m.length===4?'요일':'')+'"':m}
+return m})
+}
+return SSF.format(f,v,{date1904:c.oldEpoch})
+}catch{
+try{if(typeof f==='string'&&SSF.is_date(f))return SSF.format('yyyy-mm-dd',v,{date1904:c.oldEpoch})}catch{}
+return String(v)}
+}
+let original=false,showFx=false,selectionEnd=null
+function layoutOf(s){return sizing[names.indexOf(s)]}
+function hidden(s,x,y){let l=layoutOf(s);return !!(l?.hiddenX.has(x)||l?.hiddenY.has(y))}
+function visibleCell(c){return !hidden(c.s,c.x,c.y)}
+function modeView(on){
+original=on;document.body?.classList.toggle('original',on);$('original').className=on?'on':''
+$('original').setAttribute?.('aria-pressed',String(on))
+if(selected){draw();hideTip();if(!on)viewCell();else for(let t of ['inspect','outside','issues','formulas','dups'])$(t).className=''}
+}
+let externals=[]
+function externalRefs(f,links){
+let found=[],clean=(f||'').replace(/"(?:[^"]|"")*"/g,' ')
+clean=clean.replace(/(?:'(?:[^']|'')*?\[([^\]]+)\](?:[^']|'')*'|\[([^\]]+)\][^!\s,()+*\/;]*)!\s*\$?(?:[a-z]{1,3}\$?\d+|[a-z]{1,3}|\d+)(?:\s*:\s*\$?[a-z]{0,3}\$?\d*)?/gi,(m,a,b)=>{let id=a||b;found.push(links[id]||(/^\d+$/.test(id)?'외부 통합문서 '+id:id));return ' '})
+return {clean,external:[...new Set(found)].join(', ')}}
 let cells=[],names=[],mode=0,page=0,selected,base,ticket=0
 const labels=['전체','수식','오류','확인 필요'],tests=[()=>true,c=>c.f!=null,c=>c.err,c=>c.warn&&!c.err]
 function pos(a){let [,l,r]=a.match(/^([A-Z]+)(\d+)$/);return [Array.from(l).reduce((v,x)=>v*26+x.charCodeAt()-64,0),+r]}
@@ -30,13 +1261,13 @@ out.push({s:(m[1]?.replaceAll("''","'")||m[2]||s).toLowerCase(),x:Math.min(x,u),
 function uses(c,d){return c.refs.some(r=>r.s===d.key&&d.x>=r.x&&d.x<=r.u&&d.y>=r.y&&d.y<=r.v)}
 let sizing={}
 function start(data,sheets,name,id=0,layout={}){
-sizing=layout
+sizing=layout;names=sheets;showFx=false;hideTip()
 let heads=new Map,first=new Map,keys=new Set(sheets.map(s=>s.toLowerCase()))
 data.forEach((c,i)=>{let [x,y]=pos(c.a),key=c.s.toLowerCase()
-Object.assign(c,{i,x,y,key,refs:refs(c.f||'',c.s)})
+let {clean,external}=externalRefs(c.f,layout.links||Object.create(null));Object.assign(c,{i,x,y,key,external,refs:refs(clean,c.s).filter(r=>!layout.hiddenSheets?.has(r.s))})
 if(!heads.has(key))heads.set(key,{y})
-if(heads.get(key).y===y)heads.get(key)[x]=c.v
-if(!first.has(key+'!'+y))first.set(key+'!'+y,c.v)
+if(heads.get(key).y===y)heads.get(key)[x]=display(c)
+if(!first.has(key+'!'+y))first.set(key+'!'+y,display(c))
 c.col=heads.get(key).y===y?'제목 행':heads.get(key)[x]??'—'
 c.row=first.get(key+'!'+y)
 if(c.f?.replace(/"(?:[^"]|"")*"/g,'').includes('#REF!'))c.err=true
@@ -45,7 +1276,9 @@ if(c.refs.some(r=>!keys.has(r.s)))c.warn='참조한 시트를 찾을 수 없습�
 cells=data;names=sheets;selected=data[id];base=null;mode=page=0;$('q').value='';$('file').textContent='▦  '+name;$('msg').textContent=''
 returnTo=null;activeSheet='';indexBook();$('summary').textContent=sheets.length+'개 시트 · '+fmt(data.length)+'개 셀 · 수식 '+fmt(data.filter(tests[1]).length)+'개'
 $('issues').textContent='검토 '+notes.size+'곳'
-selectCell(selected||blank(names[0]||'빈 시트',1,1))
+externals=cells.filter(c=>c.external);$('outside').hidden=!externals.length;$('outside').textContent='현재파일이 아닌 다른파일을 참조하고 있습니다 · '+externals.length+'곳'
+for(let t of ['inspect','outside','issues','formulas','dups'])$(t).className='';original=!!layout[0];document.body?.classList.toggle('original',original);$('original').className=original?'on':''
+if(original)switchSheet(layout.initial||0);else selectCell(selected||blank(names[0]||'빈 시트',1,1),false,false)
 }
 let book,groups,problems,down,ranges,bySheet,point,anchor,prior,notes,preview,upstream,impact,equals,highlight,view,origins
 function col(x){return x>26?col(Math.floor((x-1)/26))+String.fromCharCode(65+(x-1)%26):String.fromCharCode(x+64)}
@@ -73,7 +1306,7 @@ return [...out]}
 function inputs(c){let out=new Map
 for(let r of c.refs){
 if((r.u-r.x+1)*(r.v-r.y+1)<=100){
-for(let y=r.y;y<=r.v;y++)for(let x=r.x;x<=r.u;x++){let d=at(namesByKey(r.s),x,y);out.set(uid(d),d)}
+for(let y=r.y;y<=r.v;y++)for(let x=r.x;x<=r.u;x++){let d=at(namesByKey(r.s),x,y);if(visibleCell(d)&&names.includes(d.s))out.set(uid(d),d)}
 }else for(let d of bySheet.get(r.s)||[])if(d.x>=r.x&&d.x<=r.u&&d.y>=r.y&&d.y<=r.v)out.set(uid(d),d)
 }return [...out.values()]}
 function namesByKey(k){return names.find(n=>n.toLowerCase()===k)||k}
@@ -89,7 +1322,7 @@ function run(c){
 if(--budget<0||active.has(uid(c))||c.err)throw Error()
 if(change&&uid(change)===uid(c))return value
 if(memo.has(c))return memo.get(c)
-if(c.empty)return 0
+if(c.external||!visibleCell(c))throw Error();if(c.empty)return 0
 if(c.f==null){if(typeof c.v!=='number')throw Error();return c.v}
 active.add(uid(c))
 let f=c.f.trim(),tokens=[],i=0
@@ -102,7 +1335,7 @@ let r=rs[0],sum=0
 if((r.u-r.x+1)*(r.v-r.y+1)>budget)throw Error()
 for(let y=r.y;y<=r.v;y++)for(let x=r.x;x<=r.u;x++){
 let d=at(r.s,x,y)
-if(d.f!=null||d.err||typeof d.v==='number'||(change&&uid(d)===uid(change)))sum+=run(d)
+if(!visibleCell(d))throw Error();if(d.f!=null||d.err||typeof d.v==='number'||(change&&uid(d)===uid(change)))sum+=run(d)
 }
 tokens.push(sum)
 }else if((m=f.match(/^([+*/()-])/)))tokens.push(m[0])
@@ -126,7 +1359,7 @@ return f.replace(/(?<![\w.])(\$?[a-z]{1,3})(\$?)(\d+)(?![\w(])/gi,(_,l,lock,n)=>
 function audit(){
 let headers=new Map,words=new Map
 function flag(c,title,detail,fix,rank=2){
-let p={c,title,detail,fix,rank};problems.push(p);push(notes,uid(c),p)}
+if(c.external||!visibleCell(c))return;let p={c,title,detail,fix,rank};problems.push(p);push(notes,uid(c),p)}
 for(let c of cells){
 if(c.err)flag(c,'Excel 오류',({'#DIV/0!':'분모가 0이거나 비어 있는지 확인하세요.','#N/A':'조회값과 검색 범위를 확인하세요.','#VALUE!':'문자와 숫자의 형식을 확인하세요.'})[c.v]||'깨진 참조와 입력값을 확인하세요.',undefined,0)
 else if(c.warn)flag(c,'수식 확인',c.warn,undefined,5)
@@ -136,9 +1369,9 @@ let kind=/^(수량|판매수량|구매수량|개수|qty)$/i.test(t)?'qty':/^(단
 if(kind){let k=c.key+'!'+c.y;if(!headers.has(k))headers.set(k,{c});headers.get(k)[kind]=c.x}
 if(/[가-힣A-Za-z]/.test(t)&&!c.warn){let k=c.key+'!'+c.x;if(!words.has(k))words.set(k,new Map);push(words.get(k),c.v,c)}
 }
-if(c.f&&c.y<1048575){
+if(c.f&&!c.external&&c.y<1048575){
 let after=at(c.s,c.x,c.y+2),mid=at(c.s,c.x,c.y+1),expected=shift(c.f,1)
-if(expected&&after.f&&shift(after.f,-1)===expected&&mid.f!==expected&&expected!==c.f&&!mid.err){
+if(expected&&!after.external&&after.f&&shift(after.f,-1)===expected&&mid.f!==expected&&expected!==c.f&&!mid.err){
 let n=calc({...mid,empty:false,f:expected})
 flag(mid,mid.empty?'수식 누락':mid.f==null?'수식 대신 고정값':'수식 패턴 차이',c.a+'와 '+after.a+' 기준'+(n==null?'':' · 예상값 '+fmt(n)),'='+expected,1)
 }}
@@ -153,7 +1386,7 @@ let d=at(c.s,h.price,c.y),a=at(c.s,h.amount,c.y)
 if(typeof d.v!=='number'||a.err||a.warn)continue
 let n=Number((c.v*d.v).toPrecision(15))
 if(!Number.isFinite(n)||typeof a.v==='number'&&Math.abs(n-a.v)<0.000001)continue
-flag(a,a.empty?'금액 누락':'금액 불일치',c.a+' '+fmt(c.v)+' × '+d.a+' '+fmt(d.v)+' = '+fmt(n)+' · 현재 '+(a.empty?'빈칸':fmt(a.v)),a.empty?'='+c.a+'*'+d.a:String(n),1)
+flag(a,a.empty?'금액 누락':'금액 불일치',c.a+' '+display(c)+' × '+d.a+' '+display(d)+' = '+fmt(n)+' · 현재 '+(a.empty?'빈칸':display(a)),a.empty?'='+c.a+'*'+d.a:String(n),1)
 }}
 function variants(t){let a=[t];for(let i=0;i<t.length;i++)a.push(t.slice(0,i)+t.slice(i+1));return a}
 function close(a,b){if(a.length>b.length)return close(b,a);if(b.length-a.length>1)return false
@@ -175,7 +1408,12 @@ if(best)flag(list[0],'오타 의심','같은 열의 '+dict.get(best)[0].a+' 등 
 }}
 problems.sort((a,b)=>a.rank-b.rank)}
 let left=1,topRow=1,activeSheet='',targets=[],panelList=[],returnTo=null,fixes=[]
-function selectCell(c,remember=true){
+function selectCell(c,remember=true,popup=true){
+if(!visibleCell(c))return
+hideTip();selectionEnd=null
+if(popup)$('grid').focus?.({preventScroll:true})
+let m=layoutOf(c.s)?.merges.find(([x,y,u,v])=>c.x>=x&&c.x<=u&&c.y>=y&&c.y<=v)
+if(m&&!hidden(c.s,m[0],m[1]))c=at(c.s,m[0],m[1])
 if(remember&&selected&&uid(selected)!==uid(c)){prior.push(selected);if(prior.length>50)prior.shift()}
 selected=c;preview=null
 if(activeSheet!==c.s||c.x<left||c.x>=left+30||c.y<topRow||c.y>=topRow+100){
@@ -184,36 +1422,134 @@ activeSheet=c.s
 upstream=walk(c,inputs);impact=walk(c,children);equals=(c.err||c.warn&&c.v==='—'?[]:groups.get(valkey(c))||[]).filter(d=>uid(c)!==uid(d))
 highlight=new Map
 for(let [arr,k] of [[equals,'same'],[impact,'dst'],[upstream,'src'],[[c],'sel']])for(let d of arr)highlight.set(uid(d),k)
-$('addr').value=c.a;$('fx').textContent=c.f!=null?'='+c.f:c.v
-draw();viewCell()
+$('addr').value=c.a;$('fx').textContent=c.f!=null?'='+c.f:display(c)
+draw();if(!original)viewCell()
 let g=$('grid'),e=$('focusCell')
-if(e){if(e.offsetLeft<g.scrollLeft+50||e.offsetLeft+e.offsetWidth>g.scrollLeft+g.clientWidth)g.scrollLeft=Math.max(0,e.offsetLeft-90)
-if(e.offsetTop<g.scrollTop+33||e.offsetTop+32>g.scrollTop+g.clientHeight)g.scrollTop=Math.max(0,e.offsetTop-78)}
+if(popup&&e?.getBoundingClientRect){
+let r=e.getBoundingClientRect(),b=g.getBoundingClientRect()
+if(r.left<b.left+50||r.right>b.right-16)g.scrollLeft+=r.left-b.left-70
+if(r.top<b.top+32||r.bottom>b.bottom-16)g.scrollTop+=r.top-b.top-65}
+if(popup&&typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(()=>{if(selected===c)showTip()}))
 }
 function move(dx,dy){selectCell(at(activeSheet,Math.min(16384,Math.max(1,left+dx)),Math.min(1048576,Math.max(1,topRow+dy))))}
 function draw(){
-let end=Math.min(16384,left+29),last=Math.min(1048576,topRow+99),cols='<col style="width:53px">',head='<th>◩</th>',width=53,html=''
-for(let x=left;x<=end;x++){let w=x===1?154:116;for(let [min,[max,size]] of sizing[names.indexOf(activeSheet)]||[])if(x>=min&&x<=max)w=size;cols+='<col style="width:'+w+'px">';width+=w;head+='<th>'+col(x)+'</th>'}
-for(let y=topRow;y<=last;y++){
-html+='<tr><th>'+y+'</th>'
+let l=layoutOf(activeSheet),end=Math.min(16384,left+29),last=Math.min(1048576,topRow+99),cols='<col style="width:48px">',head='<th>◩</th>',width=48,html='',xs=[],ys=[],covered=new Set,spans=new Map
 for(let x=left;x<=end;x++){
-let c=at(activeSheet,x,y),k=uid(c),v=fmt(c.v)
-html+='<td style="'+(c.css||'')+'" '+(k===uid(selected)?'id=focusCell ':'')+'data-x='+x+' data-y='+y+' class="'+(typeof c.v==='number'?'num ':'')+(y===1?'heading ':'')+(notes.has(k)?'flag ':'')+(highlight.get(k)||'')+'">'+esc(String(v).slice(0,150))+'</td>'
+if(l?.hiddenX.has(x))continue
+let w=l?.colW||(x===1?154:116);for(let [min,[max,size]] of l||[])if(x>=min&&x<=max)w=size
+xs.push(x);cols+='<col style="width:'+w+'px">';width+=w;head+='<th>'+col(x)+'</th>'}
+for(let y=topRow;y<=last;y++)if(!l?.hiddenY.has(y))ys.push(y)
+for(let [x,y,u,v] of l?.merges||[]){
+if(x>end||u<left||y>last||v<topRow)continue
+let xx=xs.filter(n=>n>=x&&n<=u),yy=ys.filter(n=>n>=y&&n<=v)
+if(!xx.length||!yy.length)continue
+let first=xx[0]+','+yy[0]
+spans.set(first,' colspan="'+xx.length+'" rowspan="'+yy.length+'" ')
+for(let a of xx)for(let b of yy)if(a+','+b!==first)covered.add(a+','+b)}
+for(let y of ys){
+let height=l?.heights.get(y)||l?.rowH||32
+html+='<tr style="height:'+height+'px"><th>'+y+'</th>'
+for(let x of xs){
+let p=x+','+y;if(covered.has(p))continue
+let c=at(activeSheet,x,y),k=uid(c),v=showFx&&c.f?'='+c.f:display(c),chosen=k===uid(selected)
+let cls=original?(chosen?'sel':''):(notes.has(k)?'flag ':'')+(highlight.get(k)||'')
+if(selectionEnd&&x>=Math.min(selected.x,selectionEnd.x)&&x<=Math.max(selected.x,selectionEnd.x)&&y>=Math.min(selected.y,selectionEnd.y)&&y<=Math.max(selected.y,selectionEnd.y))cls+=' marked'
+html+='<td '+(spans.get(p)||'')+'style="'+(c.css||l?.blankStyles.get(c.a)||'')+'" '+(chosen?'id=focusCell ':'')+'data-x='+x+' data-y='+y+' class="'+(typeof c.v==='number'?'num ':'')+(!l&&y===1?'heading ':'')+cls+'">'+esc(v)+'</td>'
 }html+='</tr>'}
-$('grid').innerHTML='<table style="width:'+width+'px"><colgroup>'+cols+'</colgroup><thead><tr>'+head+'</tr></thead><tbody>'+html+'</tbody></table>'
-$('range').textContent=col(left)+topRow+' – '+col(end)+last
+$('grid').innerHTML='<table class="'+(l?'excel ':'')+(l?.grid===false?'noLines':'')+'" style="zoom:'+((l?.zoom||100)/100)+';width:'+width+'px"><colgroup>'+cols+'</colgroup><thead><tr>'+head+'</tr></thead><tbody>'+html+'</tbody></table>'
+$('range').textContent=col(left)+topRow+' – '+col(end)+last+' · '+(l?.zoom||100)+'%'
 $('sheets').innerHTML=names.map((n,i)=>'<button class="'+(n===activeSheet?'on':'')+'" onclick="switchSheet('+i+')">'+esc(n)+'</button>').join('')
-$('sheets').querySelector?.('.on')?.scrollIntoView({block:'nearest',inline:'nearest'})
+if(!original)$('sheets').querySelector?.('.on')?.scrollIntoView({block:'nearest',inline:'nearest'})
 }
-function switchSheet(i){selectCell(bySheet.get(names[i].toLowerCase())?.[0]||blank(names[i],1,1))}
-$('grid').onclick=e=>{let d=e.target.dataset;if(d.x)selectCell(at(activeSheet,+d.x,+d.y))}
-$('grid').onkeydown=e=>{let d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d){e.preventDefault();selectCell(at(activeSheet,Math.max(1,Math.min(16384,selected.x+d[0])),Math.max(1,Math.min(1048576,selected.y+d[1]))))}}
+function firstVisible(s,x,y){
+let l=layoutOf(s)
+while(l?.hiddenX.has(x)&&x<=16384)x++
+while(l?.hiddenY.has(y)&&y<=1048576)y++
+return at(s,Math.min(x,16384),Math.min(y,1048576))}
+function switchSheet(i){
+let s=names[i],l=layoutOf(s);if(!s)return
+if(!l)return selectCell(bySheet.get(s.toLowerCase())?.[0]||blank(s,1,1),true,false)
+let c=firstVisible(s,...l.cursor)
+activeSheet=s;[left,topRow]=l.origin
+if(c.x<left||c.x>=left+30||c.y<topRow||c.y>=topRow+100)c=firstVisible(s,left,topRow)
+$('grid').scrollTop=$('grid').scrollLeft=0;selectCell(c,false,false)}
+$('grid').onclick=e=>{let d=e.target.dataset;if(d.x){if(e.shiftKey){selectionEnd=at(activeSheet,+d.x,+d.y);draw();hideTip()}else selectCell(at(activeSheet,+d.x,+d.y))}}
+$('grid').onscroll=()=>hideTip()
+function hideTip(){$('tip').hidden=true}
+let tipLinks=[],floating=true
+function showTip(){
+let e=$('focusCell'),tip=$('tip'),c=selected
+if(!floating||!e?.getBoundingClientRect)return
+let src=upstream.filter(d=>upstream.via.get(d)===c),dst=impact.filter(d=>impact.via.get(d)===c)
+tipLinks=src.length?src:dst
+let caption=src.length?'참조하는 값':dst.length?'이 값을 사용하는 셀':c.f?'참조 수식':'입력값'
+let line=c.external?'외부 파일 참조 · '+c.external:caption
+tip.innerHTML='<button class=close onclick="hideTip()" aria-label="닫기">×</button><b>'+esc(c.a+' · '+line)+'</b>'+(c.f?'<code>'+esc('='+c.f)+'</code>':'')+tipLinks.slice(0,3).map((d,i)=>'<button class=ref onclick="selectCell(tipLinks['+i+'])">'+esc(where(d)+'  →  '+(d.empty?'빈칸':display(d)))+'</button>').join('')+(tipLinks.length>3?'<small>외 '+(tipLinks.length-3)+'곳</small>':'')+(!tipLinks.length?'<p>'+esc(String(display(c)).slice(0,120))+'</p>':'')+'<div class=row><small>영향 '+impact.length+' · 같은 값 '+equals.length+'</small><button onclick="modeView(false)">상세 보기 ↗</button></div>'
+tip.hidden=false
+let r=e.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight
+tip.style.left=Math.max(6,Math.min(innerWidth-w-8,r.right+w+12<innerWidth?r.right+9:r.left>w+9?r.left-w-9:r.left))+'px'
+tip.style.top=Math.max(6,Math.min(innerHeight-h-6,r.right+w+12>=innerWidth&&r.left<w+9?(r.bottom+h+8<innerHeight?r.bottom+8:r.top-h-8):r.top-4))+'px'
+}
+function toggleTips(){floating=!floating;$('tips').textContent=floating?'셀 팝업 켬':'셀 팝업 끔';if(!floating)hideTip();else showTip()}
+function externalMenu(){
+openPanel('outside');returnTo=externalMenu
+info('<h2>현재파일이 아닌 다른파일을 참조하고 있습니다</h2><p>외부 참조 '+externals.length+'곳 · 파일을 연결하거나 열지 않고 저장된 결과만 표시합니다.</p>'+list(externals,c=>link(c,c.external+' · ='+c.f,c.err?'오류':c.warn?'결과 확인':'외부')))
+}
+function changePanel(id){
+hideTip()
+if(original){original=false;document.body?.classList.remove('original');$('original').className='';$('original').setAttribute?.('aria-pressed','false');draw()}
+}
+function copySelected(e){
+let a=selected,b=selectionEnd||a
+if((Math.abs(a.x-b.x)+1)*(Math.abs(a.y-b.y)+1)>100000){$('msg').textContent='복사할 범위를 10만 셀 이하로 선택하세요.';e.preventDefault();return}
+let rows=[]
+for(let y=Math.min(a.y,b.y);y<=Math.max(a.y,b.y);y++){
+if(layoutOf(a.s)?.hiddenY.has(y))continue
+let row=[]
+for(let x=Math.min(a.x,b.x);x<=Math.max(a.x,b.x);x++)if(!hidden(a.s,x,y)){
+let d=at(a.s,x,y),v=String(showFx&&d.f?'='+d.f:display(d))
+row.push(/[\t\r\n"]/.test(v)?'"'+v.replaceAll('"','""')+'"':v)}
+rows.push(row.join('\t'))}
+e.clipboardData.setData('text/plain',rows.join('\r\n'));e.preventDefault()}
+document.oncopy=e=>{if(selected&&!e.target.closest('input,textarea')&&!window.getSelection().toString())copySelected(e)}
+document.onkeydown=e=>{
+let ctrl=e.ctrlKey||e.metaKey,key=e.key.toLowerCase(),s=activeSheet,l=layoutOf(s)
+if(key==='escape'){hideTip();selectionEnd=null;$('grid').focus();draw();return}
+if(ctrl&&['f','g'].includes(key)){e.preventDefault();let box=$(key==='f'?'q':'addr');box.focus();box.select();return}
+if(e.target.closest('input,textarea,select')||e.altKey||!selected)return
+if(e.target.closest('button')&&['enter',' '].includes(key))return
+if(ctrl&&e.code==='Backquote'){e.preventDefault();showFx=!showFx;draw();return}
+if(ctrl&&['pageup','pagedown'].includes(key)){e.preventDefault();switchSheet(names.indexOf(s)+(key==='pageup'?-1:1));return}
+let a=e.shiftKey&&selectionEnd||selected,x=a.x,y=a.y,dx=0,dy=0
+if(key==='home'){x=1;if(ctrl)y=1}
+else if(key==='end'&&ctrl){x=y=1;for(let d of bySheet.get(a.key)||[]){x=Math.max(d.x,x);y=Math.max(d.y,y)}}
+else if(key==='arrowleft'||key==='arrowright'||key==='tab')dx=key==='arrowleft'||key==='tab'&&e.shiftKey?-1:1
+else if(['arrowup','arrowdown','enter','pageup','pagedown'].includes(key))dy=key==='arrowup'||key==='pageup'||key==='enter'&&e.shiftKey?-1:1
+else return
+e.preventDefault()
+if(key.startsWith('page'))y+=dy*Math.max(1,Math.floor($('grid').clientHeight/(l?.rowH||32))-2)
+let merge=l?.merges.find(([a,b,u,v])=>x>=a&&x<=u&&y>=b&&y<=v)
+if(merge){if(dx>0)x=merge[2];if(dy>0)y=merge[3]}
+function step(){do{x+=dx;y+=dy}while(x>=1&&x<=16384&&y>=1&&y<=1048576&&hidden(s,x,y))}
+if(dx||dy)step()
+if(ctrl&&key.startsWith('arrow')){
+let filled=book.has(a.key+'!'+col(Math.max(1,x))+y)&&!a.empty
+if(!filled){
+let candidates=(bySheet.get(a.key)||[]).filter(d=>dx?d.y===y&&(d.x-x)*dx>=0:d.x===x&&(d.y-y)*dy>=0)
+if(candidates.length){let n=candidates.reduce((p,q)=>((q.x-p.x)*dx+(q.y-p.y)*dy<0?q:p));x=n.x;y=n.y}
+else if(dx)x=dx>0?16384:1;else y=dy>0?1048576:1
+}else while(x>=1&&y>=1&&x<=16384&&y<=1048576){let px=x,py=y;step();if(x<1||y<1||!book.has(a.key+'!'+col(x)+y)){x=px;y=py;break}}
+}
+let d=firstVisible(s,Math.max(1,Math.min(16384,x)),Math.max(1,Math.min(1048576,y)))
+if(e.shiftKey&&!['enter','tab'].includes(key)){selectionEnd=d;hideTip();draw();$('grid').querySelector('[data-x="'+d.x+'"][data-y="'+d.y+'"]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+else selectCell(d)
+}
 $('addr').onkeydown=e=>{if(e.key==='Enter'){let a=e.target.value.trim().toUpperCase();if(/^[A-Z]{1,3}[1-9]\d{0,6}$/.test(a)){let [x,y]=pos(a);if(x<=16384&&y<=1048576)return selectCell(at(activeSheet,x,y))}e.target.value=selected.a}}
 $('q').onkeydown=e=>{if(e.key==='Enter')findCells(false)}
-function openPanel(id){view=id;targets=[];panelList=[];fixes=[];for(let t of ['issues','inspect','dups','formulas'])$(t).className=t===id?'on':'';$('info').scrollTop=0}
+function openPanel(id){changePanel(id);view=id;targets=[];panelList=[];fixes=[];for(let t of ['issues','inspect','dups','formulas','outside'])$(t).className=t===id?'on':'';$('info').scrollTop=0}
 function jump(i){let d=targets[i];selectCell(d)}
 function link(c,detail='',badge=''){let i=targets.push(c)-1
-return '<button class=link onclick="jump('+i+')"><span>'+esc(badge)+'</span><b>'+esc(where(c))+'</b> · '+esc(c.empty?'빈칸':String(fmt(c.v)).slice(0,56))+(detail?'<br><small>'+esc(detail)+'</small>':'')+'</button>'}
+return '<button class=link onclick="jump('+i+')"><span>'+esc(badge)+'</span><b>'+esc(where(c))+'</b> · '+esc(c.empty?'빈칸':String(display(c)).slice(0,56))+(detail?'<br><small>'+esc(detail)+'</small>':'')+'</button>'}
 function list(arr,make,limit=30){let i=panelList.push({arr,make,limit})-1;return '<div class=list id="list'+i+'">'+chunk(i,0)+'</div>'}
 function chunk(i,offset){let {arr,make,limit}=panelList[i];return arr.slice(offset,offset+limit).map(make).join('')+(arr.length>offset+limit?'<button onclick="this.outerHTML=chunk('+i+','+(offset+limit)+')">더 보기 · '+(arr.length-offset-limit)+'</button>':'')}
 function info(html){$('info').innerHTML=html;if(matchMedia('(max-width:930px)').matches&&view!=='inspect')$('info').scrollIntoView({block:'nearest'})}
@@ -229,16 +1565,17 @@ let arr=[...groups.values()].filter(a=>a.length>1).sort((a,b)=>b.length-a.length
 info('<h2>같은 숫자와 이름 · '+arr.length+'그룹</h2><p>값을 누르면 같은 값이 있는 모든 위치를 확인할 수 있습니다. 일치만으로 출처를 판단하지 않습니다.</p>'+list(arr,a=>link(a[0],a.slice(0,4).map(where).join(' · '),a.length+'곳')))}
 function findCells(only){
 openPanel(only?'formulas':'search');returnTo=()=>findCells(only)
-let q=$('q').value.trim().toLowerCase(),arr=cells.filter(c=>only?c.f!=null:!q||[where(c),c.v,fmt(c.v),c.f,c.row,c.col].join(' ').toLowerCase().includes(q))
+let q=$('q').value.trim().toLowerCase(),arr=cells.filter(c=>only?c.f!=null:!q||[where(c),c.v,display(c),c.f,c.row,c.col].join(' ').toLowerCase().includes(q))
 info('<h2>'+(only?'전체 수식':'검색 결과')+' · '+arr.length+'</h2>'+list(arr,c=>link(c,c.f?'='+c.f:c.row+' / '+c.col)))}
 function simulate(){let t=$('trial').value.trim().replaceAll(',','');if(t===''||!Number.isFinite(+t))return $('trial').focus();preview=+t;viewCell()}
 function copyFix(btn,i){let text=fixes[i];navigator.clipboard.writeText(text).then(()=>btn.textContent='복사 완료').catch(()=>btn.textContent='위 내용을 직접 복사하세요')}
 function viewCell(){
 openPanel('inspect')
 let c=selected,src=upstream.filter(d=>upstream.via.get(d)===c),roots=upstream.filter(d=>d.f==null&&upstream.via.get(d)!==c),direct=impact.filter(d=>impact.via.get(d)===c),indirect=impact.filter(d=>impact.via.get(d)!==c)
-let html='<div class=row><h2>'+esc(where(c))+'</h2>'+(prior.length?'<button onclick="selectCell(prior.pop(),false)">↶ 이전 셀</button>':'')+(returnTo?'<button onclick="returnTo()">목록</button>':'')+'</div><div class=card><small>'+esc(c.empty?'빈 셀':c.row+' / '+c.col)+'</small><br><big>'+esc(c.empty?'빈칸':fmt(c.v))+'</big>'+(c.f!=null?'<code>='+esc(c.f||'공유 수식')+'</code>':'')+'</div>'
+let html='<div class=row><h2>'+esc(where(c))+'</h2>'+(prior.length?'<button onclick="selectCell(prior.pop(),false)">↶ 이전 셀</button>':'')+(returnTo?'<button onclick="returnTo()">목록</button>':'')+'</div><div class=card><small>'+esc(c.empty?'빈 셀':c.row+' / '+c.col)+'</small><br><big>'+esc(c.empty?'빈칸':display(c))+'</big>'+(c.f!=null?'<code>='+esc(c.f||'공유 수식')+'</code>':'')+'</div>'
 html+='<div class=row>'+[['출처',src.length,'origin'],['영향',impact.length,'effect'],['같은 값',equals.length,'equal']].map(([t,n,id])=>'<button onclick="document.getElementById(&quot;'+id+'&quot;).scrollIntoView({block:&quot;nearest&quot;})">'+t+' '+n+'</button>').join('')+'</div>'
 if(notes.has(uid(c))&&notes.size>1)html+='<button class="primary" onclick="nextIssue()">다음 검토 셀 →</button>'
+if(c.external)html+='<div class=card>외부 파일 참조 · '+esc(c.external)+'</div>'
 for(let p of notes.get(uid(c))||[]){
 html+='<div class=card><b class=warn>'+p.title+'</b><p>'+esc(p.detail)+'</p>'+(p.fix!=null?'<code>수정 후보 '+esc(p.fix)+'</code><button onclick="copyFix(this,'+(fixes.push(p.fix)-1)+')">후보 복사</button>':'')+'</div>'}
 if(upstream.partial||impact.partial)html+='<p class=warn>연결이 많아 일부 경로만 표시합니다.</p>'
@@ -250,17 +1587,20 @@ if(impact.length){
 html+='<p>다른 숫자를 넣었을 때의 예상 결과입니다. 원본은 유지됩니다.</p><div class=row><input id=trial aria-label="가정할 숫자" placeholder="새 숫자" value="'+(preview??'')+'"><button onclick="simulate()">변경 미리보기</button>'+(preview!=null?'<button onclick="preview=null;viewCell()">초기화</button>':'')+'</div>'
 html+=list(impact,d=>{
 let v=preview==null?null:calc(d,c,preview),via=impact.via.get(d)
-return link(d,(preview!=null?(v==null?'계산 미지원 · ': '→ '+fmt(v)+(v===d.v?' (동일)':'')+' · '):'')+(via===c?'':where(via)+' 경유 · ')+desc(d),via===c?'직접':'간접')},12)
+return link(d,(preview!=null?(v==null?'계산 미지원 · ': '→ '+display(d,v)+(v===d.v?' (동일)':'')+' · '):'')+(via===c?'':where(via)+' 경유 · ')+desc(d),via===c?'직접':'간접')},12)
 }else html+='<p>이 셀을 사용하는 수식을 찾지 못했습니다.</p>'
 html+='<h3 id=equal>같은 값 · 다른 '+equals.length+'곳</h3>'+(equals.length?list(equals,d=>link(d,desc(d),d.f!=null?'수식':'저장값')):'<p>같은 값이 있는 다른 셀이 없습니다.</p>')
-html+='<div class=row>'+(base?'<p>기준 '+esc(where(base)+' · '+fmt(base.v))+'<br>'+esc(typeof c.v==='number'&&typeof base.v==='number'?'차이 '+fmt(c.v-base.v):c.v===base.v?'같은 값':'다른 값')+' · '+(uses(c,base)||uses(base,c)?'직접 참조':'직접 참조 미확인')+'</p><button onclick="base=null;viewCell()">비교 해제</button>':'<button onclick="base=selected;viewCell()">이 셀을 기준으로 비교</button>')+'</div>'
+html+='<div class=row>'+(base?'<p>기준 '+esc(where(base)+' · '+display(base))+'<br>'+esc(typeof c.v==='number'&&typeof base.v==='number'?'차이 '+fmt(c.v-base.v):c.v===base.v?'같은 값':'다른 값')+' · '+(uses(c,base)||uses(base,c)?'직접 참조':'직접 참조 미확인')+'</p><button onclick="base=null;viewCell()">비교 해제</button>':'<button onclick="base=selected;viewCell()">이 셀을 기준으로 비교</button>')+'</div>'
 info(html)}
 function demo(){ticket++;let data=[]
 function add(s,rows){rows.forEach((row,i)=>row.forEach((v,j)=>data.push({s,a:'ABCDEF'[j]+(i+1),...Array.isArray(v)?{v:v[0],f:v[1],err:v[2]}:{v}})))}
 add('판매내역',[['상품','수량','단가','매출'],['노트',12,3500,[42000,'B2*C2']],['펜',20,1200,[24000,'B3*C3']],['파일',0,2000,[0,'B4*C4']],['합계',[32,'SUM(B2:B4)'],'—',[66000,'SUM(D2:D4)']]])
 add('요약',[['지표','값'],['총매출',[66000,'판매내역!D5']],['파일 평균 단가',['#DIV/0!','판매내역!D4/판매내역!B4',true]]])
 add('검토예시',[['상품','수량','단가','금액'],['노트',12,3500,[42000,'B2*C2']],['노트',4,3500,15000],['노투',2,3500,[7000,'B4*C4']],['노트',3,3500],['노트',5,3500,[17500,'B6*C6']]])
-start(data,['판매내역','요약','검토예시'],'예제 · 문구 판매현황.xlsx',7)}
+add('서식예시',[['날짜','월/일','문자 코드','외부 단가'],[46117,46117,'00042',[3500,"VLOOKUP(C2,'[상품목록.xlsx]단가표'!$A$2:$B$99,2,FALSE)"]]])
+Object.assign(data.at(-4),{loaded:true,pattern:'yyyy-mm-dd'});Object.assign(data.at(-3),{loaded:true,pattern:'mm/dd'})
+start(data,['판매내역','요약','검토예시','서식예시'],'예제 · 문구 판매현황.xlsx',7)}
+document.addEventListener?.('pointerdown',e=>{if(!e.target.closest('#grid,#tip'))hideTip()});document.onpointermove=e=>{if(document.body){document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px')}}
 demo()
 async function parse(file){
 if(!/\.xls[xm]$/i.test(file.name)||file.size>25e6)throw Error('25MB 이하의 XLSX 또는 XLSM 파일을 선택하세요.')
@@ -287,35 +1627,86 @@ return doc}
 let all=(o,k)=>Array.from(o.getElementsByTagNameNS('*',k)),attr=(o,k)=>o.getAttribute(k),rich=o=>all(o,'t').map(t=>t.textContent).join('')
 let shared=entries.has('xl/sharedStrings.xml')?all(await xml('xl/sharedStrings.xml'),'si').map(rich):[]
 let rel=new Map(all(await xml('xl/_rels/workbook.xml.rels'),'Relationship').map(t=>[attr(t,'Id'),attr(t,'Target')]))
-let data=[],sheets=[],styles=[],layout={}
+let data=[],sheets=[],styles=[],layout={},wb=await xml('xl/workbook.xml'),oldEpoch=['1','true'].includes(all(wb,'workbookPr')[0]?.getAttribute('date1904')),active=+all(wb,'workbookView')[0]?.getAttribute('activeTab')||0,initial=0
+let palette=['FFFFFF','000000','EEECE1','1F497D','4F81BD','C0504D','9BBB59','8064A2','4BACC6','F79646']
+if(entries.has('xl/theme/theme1.xml')){
+let scheme=all(await xml('xl/theme/theme1.xml'),'clrScheme')[0]
+if(scheme)['lt1','dk1','lt2','dk2','accent1','accent2','accent3','accent4','accent5','accent6'].forEach((key,i)=>{
+let n=all(scheme,key)[0];if(n)palette[i]=all(n,'srgbClr')[0]?.getAttribute('val')||all(n,'sysClr')[0]?.getAttribute('lastClr')||palette[i]})}
 if(entries.has('xl/styles.xml')){
-let doc=await xml('xl/styles.xml'),fills=all(doc,'fill'),fonts=all(doc,'font'),xf=all(doc,'cellXfs')[0]
-function color(t){let v=t?.getAttribute('rgb');return v&&/^(?:[a-f0-9]{2})?[a-f0-9]{6}$/i.test(v)?'#'+v.slice(-6):''}
+let doc=await xml('xl/styles.xml'),fills=all(doc,'fill'),fonts=all(doc,'font'),xf=all(doc,'cellXfs')[0],borders=all(doc,'border')
+let formats=new Map(all(doc,'numFmt').map(n=>[+attr(n,'numFmtId'),attr(n,'formatCode')]))
+function color(t){
+if(!t)return ''
+let v=attr(t,'rgb')||(attr(t,'theme')!=null?palette[+attr(t,'theme')]:null)
+if(!v||!/^(?:[a-f0-9]{2})?[a-f0-9]{6}$/i.test(v))return ''
+let tint=+attr(t,'tint')
+return '#'+v.slice(-6).replace(/../g,h=>{let n=parseInt(h,16);return Math.max(0,Math.min(255,Math.round(tint>0?n+(255-n)*tint:n*(1+tint)))).toString(16).padStart(2,'0')})}
 if(xf)styles=all(xf,'xf').map(t=>{
 let fill=fills[+attr(t,'fillId')],font=fonts[+attr(t,'fontId')],bg=fill&&color(all(fill,'fgColor')[0]),fg=font&&color(all(font,'color')[0])
-return (bg?'background:'+bg+';':'')+(fg?'color:'+fg+';':'')+(font&&all(font,'b').length?'font-weight:700;':'')})
+let css=(bg?'background:'+bg+';':'')+(fg?'color:'+fg+';':'')+(font&&all(font,'b').length?'font-weight:700;':'')
+if(font){
+let n=all(font,'name')[0]?.getAttribute('val'),size=+all(font,'sz')[0]?.getAttribute('val')
+if(n&&/^[\p{L}\d _-]+$/u.test(n))css+="font-family:'"+n+"',Arial,sans-serif;"
+if(size>0&&size<410)css+='font-size:'+size+'pt;'
+if(all(font,'i').length)css+='font-style:italic;'
+if(all(font,'u').length)css+='text-decoration:underline;'
 }
-for(let sh of all(await xml('xl/workbook.xml'),'sheet')){
+let a=all(t,'alignment')[0],h=a?.getAttribute('horizontal'),v=a?.getAttribute('vertical')
+if(['left','center','right','justify'].includes(h))css+='text-align:'+h+';'
+if(['top','center','bottom'].includes(v))css+='vertical-align:'+(v==='center'?'middle':v)+';'
+if(['1','true'].includes(a?.getAttribute('wrapText')))css+='white-space:pre-wrap;overflow-wrap:anywhere;'
+let b=borders[+attr(t,'borderId')]
+if(b)for(let side of ['left','right','top','bottom']){
+let edge=all(b,side)[0],type=edge?.getAttribute('style')
+if(type)css+='border-'+side+':'+(/thick|double/.test(type)?3:/medium/.test(type)?2:1)+'px '+(type==='double'?'double':type==='dotted'?'dotted':/dash/i.test(type)?'dashed':'solid')+' '+(color(all(edge,'color')[0])||'#111')+';'}
+let id=+attr(t,'numFmtId')||0
+return {css,pattern:formats.get(id)??builtins[id]??SSF._table[id]??id}})
+}
+layout.hiddenSheets=new Set;layout.links=Object.create(null)
+for(let [i,ref] of all(wb,'externalReference').entries()){
+let target=rel.get(attr(ref,'r:id')||Array.from(ref.attributes).find(a=>a.localName==='id')?.value)
+if(!target)continue
+let path=new URL(target,'https://local.invalid/xl/').pathname.slice(1).replace(/[^/]+$/,n=>'_rels/'+n+'.rels')
+if(entries.has(path)){let link=all(await xml(path),'Relationship').find(n=>attr(n,'TargetMode')==='External')
+if(link){let filename=attr(link,'Target').split(/[\\/]/).pop();try{filename=decodeURIComponent(filename)}catch{}layout.links[i+1]=filename}}}
+for(let [idx,sh] of all(wb,'sheet').entries()){
+if(['hidden','veryHidden'].includes(attr(sh,'state'))){layout.hiddenSheets.add(attr(sh,'name').toLowerCase());continue}
+if(idx===active)initial=sheets.length
 let s=attr(sh,'name'),target=rel.get(attr(sh,'r:id')||Array.from(sh.attributes).find(a=>a.localName==='id')?.value)
 if(!target)throw Error()
 if(target.includes('chartsheets/'))continue
 sheets.push(s)
 let doc=await xml(new URL(target,'https://local.invalid/xl/').pathname.slice(1))
 let widths=new Map;layout[sheets.length-1]=widths
-for(let coldef of all(doc,'col')){let w=+attr(coldef,'width');if(w>0)widths.set(+attr(coldef,'min'),[+attr(coldef,'max'),Math.min(420,Math.max(55,Math.round(w*8+8)))])}
+let sv=all(doc,'sheetView')[0],sf=all(doc,'sheetFormatPr')[0],pane=sv&&all(sv,'pane')[0]
+let start=sv?.getAttribute('topLeftCell')||'A1',cursor=sv&&all(sv,'selection').at(-1)?.getAttribute('activeCell')
+Object.assign(widths,{hiddenX:new Set,hiddenY:new Set,heights:new Map,blankStyles:new Map,merges:[],zoom:Math.min(400,Math.max(10,+sv?.getAttribute('zoomScale')||100)),grid:!['0','false'].includes(sv?.getAttribute('showGridLines')),origin:pos(start),cursor:pos(cursor||start),rowH:(+sf?.getAttribute('defaultRowHeight')||15)*4/3,colW:(+sf?.getAttribute('defaultColWidth')||9.14)*7})
+for(let coldef of all(doc,'col')){
+let w=+attr(coldef,'width'),lo=Math.max(1,+attr(coldef,'min')),hi=Math.min(16384,+attr(coldef,'max'))
+if(['1','true'].includes(attr(coldef,'hidden'))||attr(coldef,'width')==='0')for(let j=lo;j<=hi;j++)widths.hiddenX.add(j)
+if(w>0)widths.set(lo,[hi,Math.min(1800,Math.max(1,Math.round(w*7)))])}
+for(let row of all(doc,'row')){
+let y=+attr(row,'r')
+if(['1','true'].includes(attr(row,'hidden'))||attr(row,'ht')==='0')widths.hiddenY.add(y)
+if(+attr(row,'ht')>0)widths.heights.set(y,Math.min(550,+attr(row,'ht')*4/3))}
+for(let m of all(doc,'mergeCell')){let pair=attr(m,'ref').split(':');if(pair.length===2)widths.merges.push([...pos(pair[0]),...pos(pair[1])])}
 for(let cell of all(doc,'c')){
 let a=attr(cell,'r'),t=attr(cell,'t'),f=all(cell,'f')[0]?.textContent,v=all(cell,'v')[0]?.textContent
+let [cx,cy]=pos(a);if(widths.hiddenX.has(cx)||widths.hiddenY.has(cy))continue
+let style=styles[+attr(cell,'s')]||{}
 if(t==='inlineStr')v=rich(cell)
+if(v==null&&style.css)widths.blankStyles.set(a,style.css)
 if(v==null&&f==null)continue
 let warn=f===''?'공유 수식의 원본을 확인하세요.':(v==null||v==='')&&f!=null?'저장된 결과가 없습니다.':''
-if(v==null||v==='')v='—'
+if(v==null||v===''&&t!=='inlineStr'&&t!=='str')v='—'
 else if(t==='s')v=shared[+v]??''
 else if(t==='b')v=v==='1'?'TRUE':'FALSE'
 else if(!t||t==='n')v=Number(v)
-data.push({s,a,t,v,f,css:styles[+attr(cell,'s')]||'',err:t==='e',warn})
+data.push({s,a,t,v,f,...style,loaded:true,oldEpoch,err:t==='e',warn})
 if(data.length>100000)throw Error('데이터가 10만 셀을 초과합니다.')
 }}
-return [data,sheets,file.name,0,layout]}
+layout.initial=initial<sheets.length?initial:0;if(!sheets.length)throw Error('표시할 시트가 없습니다.');return [data,sheets,file.name,0,layout]}
 async function openFile(file){
 if(!file)return
 let id=++ticket;$('msg').textContent='분석 중…'

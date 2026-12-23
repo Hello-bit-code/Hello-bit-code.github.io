@@ -6,7 +6,7 @@
 [hidden]{display:none!important}#desk{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;margin:24px 0}#desk section{padding:21px}#desk button,header button{font-size:14px;padding:8px 12px}#desk button:hover{background:#edf0ff;color:#333aa3}.primary,#desk .primary{background:#5059e9;color:white;border-color:transparent}#stream{height:clamp(320px,49vh,700px);overflow:auto;padding:14px 4px;scrollbar-width:thin}.msg{width:fit-content;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;padding:13px 16px;border-radius:16px 16px 16px 4px;background:#f1f4fa;margin:12px 0}.mine{margin-left:auto;background:#414ccc;color:white;border-radius:16px 16px 4px}.msg a,#notes a{display:block;font-size:13px;margin-top:6px}#desk input:not([type=checkbox]),#ask{width:100%;padding:10px;font:inherit;border:1px solid #d8dfed;border-radius:10px;resize:vertical}#desk h2{margin:0}#desk p{margin:8px 0}#notes{max-height:280px;overflow:auto}#notes article{margin:8px 0;padding:8px 0;border-bottom:1px solid #edf0f6;overflow-wrap:anywhere;white-space:pre-wrap}#desk #notes button{float:right;border:none;color:#935246}#desk form{margin-top:12px}#desk aside section+section{margin-top:14px}#desk .row{gap:6px}#desk label{font-size:13px}#desk button:disabled{opacity:.5}#desk small{font-size:13px}#desk .badge{color:#4651c1;font-weight:650}#greet{padding:32px 10px}#greet h1{font-size:26px}#greet strong{color:#545de3;font-size:40px}
 @media(max-width:800px){#desk{grid-template-columns:1fr;margin:12px 0}#desk section{padding:14px}#desk aside{min-width:0}header{padding:12px 0}#desk #stream{height:41vh}}
 #desk select{width:100%;border:1px solid #dce1ef;background:white;padding:10px;border-radius:9px;font:inherit;color:inherit}#desk pre{background:#182138;color:#e4ecff;text-align:left;white-space:pre;overflow:auto;font:14px/1.65 monospace}#info{overflow-wrap:anywhere}@media(max-width:800px){#desk aside{display:contents}#desk aside section:first-child{grid-row:1;margin:0}#desk aside section:first-child p{font-size:12px}#desk aside section:first-child select{width:60%}#desk aside section:first-child p:last-of-type{display:inline-block;margin-right:8px}}</style>
-<header><strong><i>◎</i> Orbit</strong><div><button id=deepTab>딥러닝</button> <button id=homeTab class=primary>개인 채팅</button> <button id=labTab>코드 학습실</button></div><select class=glassMode53 id=glass aria-label="글래스 성능 설정"><option value=balanced>글래스 · 기본</option><option value=enhanced>글래스 · 강화</option><option value=eco>글래스 · 절전</option></select></header>
+<header><strong><i>◎</i> Orbit</strong><div><button id=deepTab>문장 분류 훈련</button> <button id=homeTab class=primary>개인 채팅</button> <button id=labTab>단어 예측 실습</button></div><select class=glassMode53 id=glass aria-label="글래스 성능 설정"><option value=balanced>글래스 · 기본</option><option value=enhanced>글래스 · 강화</option><option value=eco>글래스 · 절전</option></select></header>
 <style>
 html body{--glassBlur53:13px;--glass52:linear-gradient(156deg,#ffffffdb 0%,#ffffffa6 32%,#edf3fa9e 75%,#d7e3f4a6);--glassShadow52:inset 0 1px 1px #fff,inset 0 -1px 0 #9caec54a,0 5px 20px #41567418}
 html body{background:radial-gradient(ellipse at 8% 4%,#c1e4f6 0,transparent 40%),radial-gradient(ellipse at 97% 19%,#dbe1f8 0,transparent 40%),radial-gradient(ellipse at 55% 90%,#c4d9eb 0,transparent 46%),linear-gradient(135deg,#f3f7fb,#e6ebf5);background-attachment:fixed}
@@ -25,7 +25,7 @@ body>header{padding:12px 18px;position:relative;z-index:1}body>header button{fon
 @media(max-width:780px){#deep .grid{grid-template-columns:1fr}#hero svg{opacity:.23;width:80%}#hero{padding:18px}#hero h1{font-size:25px}#deep section{padding:15px}#deep .stats div{padding:9px}#deep .stats{gap:5px}body>header{padding:10px}body>header div{display:flex;flex-wrap:wrap;gap:4px}body>header button{padding:7px 9px}#dataset{height:145px}}
 </style>
 <div id=deep>
-<div id=hero><svg viewBox="0 0 380 210" id=neural aria-hidden=true></svg><small style="letter-spacing:2px;color:#b8e7ff">ORBIT　/　NEURAL LAB</small><h1>문장 분류 딥러닝</h1><p>내 문장으로 신경망을 훈련하고 새로운 문장의 유형을 예측합니다.</p></div>
+<div id=hero><svg viewBox="0 0 380 210" id=neural aria-hidden=true></svg><small style="letter-spacing:2px;color:#b8e7ff">ORBIT　/　NEURAL LAB</small><h1>문장 분류 훈련</h1><p>채팅에서 모델을 추천할 때 사용합니다. 코드 생성 모델의 가중치는 바뀌지 않습니다.</p></div>
 <div class=grid>
 <section><div class=row><h2>학습 데이터</h2><button id=importCsv>CSV 불러오기</button><input type=file id=loadCsv accept=".csv,.txt,.tsv"></div>
 <p>한 줄에 <strong style="font:inherit;font-weight:bold">분류명,문장</strong>을 입력하세요. 각 분류마다 서로 다른 문장이 5개 이상 필요합니다.</p>
@@ -75,20 +75,24 @@ body>header{padding:12px 18px;position:relative;z-index:1}body>header button{fon
 </section></div></div>
 <div id=desk>
 <section><div class=row><h2>나의 대화</h2><button id=clearChat>대화 지우기</button></div>
-<div id=stream role=log></div>
-<div class=row><button id=exampleNote>코드 예시</button><button id=recall>기억 보여줘</button><button id=more>이어서 작성</button><button id=stop hidden>중단</button></div>
+<div id=stream role=log></div><div id=workspace hidden style="margin:12px 0;padding:12px;background:#ffffff88;border-radius:16px">
+<div class=row><input id=project aria-label="작업물 이름" style="max-width:180px"><button id=closeWork>닫기</button></div>
+<iframe title="작업물 미리보기" sandbox="allow-scripts" referrerpolicy="no-referrer" id=preview style="margin:10px 0;width:100%;height:344px;border:0;border-radius:16px"></iframe>
+<details id=editor><summary>HTML 코드 편집</summary><textarea id=sourceText aria-label="HTML 소스" style="width:100%;height:225px;font:13px monospace"></textarea></details>
+<div class=row><button id=runWork>미리보기</button><button id=saveWork>내 작업 저장</button><button class=primary id=downloadWork>HTML 다운로드</button></div><small id=workMsg></small></div>
+<div class=row><button id=calcBtn>계산기 만들기</button><button id=exampleNote>코드 예시</button><button id=recall>기억 보여줘</button><button id=more>이어서 작성</button><button id=stop hidden>중단</button></div>
 <form id=talk><textarea id=ask rows=2 maxlength=12000 required placeholder="한국어로 질문하거나 수정할 코드를 붙여 넣으세요. Shift + Enter로 줄바꿈" aria-label="대화 입력"></textarea>
-<div class=row><small id=mode>기억 검색 모드</small><div><button type=button id=pin>기억 저장</button> <button class=primary id=send>보내기 ↑</button></div></div></form>
-<p id=info role=status></p>
+<div class=row><small id=mode>AI 꺼짐 · 내장 도구 사용 가능</small><div><button type=button id=pin>기억 저장</button> <button class=primary id=send>보내기 ↑</button></div></div></form>
+<button id=launch hidden class=primary>AI 켜고 요청 실행</button><p id=info role=status></p><style>#desk:has(#workspace:not([hidden])) #stream{height:135px}#savedWork button{max-width:100%;overflow-wrap:anywhere}#launch{margin-top:8px}</style>
 <details><summary>저장 위치와 사용 안내</summary><p>이 브라우저에 최근 대화 100건, 개인 메모와 기존 수집 자료를 저장합니다. 같은 사이트의 다른 페이지에서 접근할 수 있으므로 비밀 정보는 넣지 마세요. 브라우저 데이터를 지우면 기록이 사라집니다. 기억 삭제와 대화 삭제는 별개입니다.</p><p>기기 AI는 선택 기능입니다. jsDelivr에서 실행 코드와 Hugging Face에서 선택한 Qwen2.5 모델을 내려받습니다. 기기에서 최근 대화와 관련 기억을 참고해 답하며 잘못된 답을 할 수 있습니다. 모델 가중치는 바뀌지 않습니다.</p></details>
 </section>
 <aside><section><h2>내 기기 AI</h2><p>대화 횟수 제한 없이 브라우저에서 실행합니다.</p>
 <select id=choose aria-label="모델 선택"><option value="Qwen2.5-0.5B-Instruct">가벼운 대화 · 512 MB</option><option value="Qwen2.5-1.5B-Instruct">일반 대화 · 1.58 GB</option><option value="Qwen2.5-Coder-1.5B-Instruct">코드 작성 · 1.8 GB</option></select>
 <p>처음 켤 때 jsDelivr와 Hugging Face에서 실행 파일과 모델을 받습니다. Wi-Fi 환경을 권장합니다.</p>
 <button class=primary id=ai>기기 AI 켜기</button>
-<p>답변 길이</p><select id=length aria-label="답변 길이"><option value=256>짧게 · 256 토큰</option><option selected value=768>보통 · 768 토큰</option><option value=2048>길게 · 2,048 토큰</option></select></section><section><div class=row><h2>기억 보관함</h2><small id=totals></small></div><input id=filter style="margin-top:12px" placeholder="기억과 출처 찾기" aria-label="기억 검색"><div id=notes></div></section></aside></div>
+<p>답변 길이</p><select id=length aria-label="답변 길이"><option value=256>짧게 · 256 토큰</option><option selected value=768>보통 · 768 토큰</option><option value=2048>길게 · 2,048 토큰</option></select></section><section><h2>내 작업</h2><div id=savedWork></div><p>저장한 HTML 파일을 이 기기에서 다시 열고 수정할 수 있습니다.</p></section><section><div class=row><h2>기억 보관함</h2><small id=totals></small></div><input id=filter style="margin-top:12px" placeholder="기억과 출처 찾기" aria-label="기억 검색"><div id=notes></div></section></aside></div>
 <div id=lab hidden><header><strong><i>◎</i> Orbit</strong><a href="#addpanel">＋ 학습 자료 추가</a><span id=state></span></header>
-<div class="row intro"><div><h1>오픈소스 학습실</h1><p>JavaScript 코드에서 다음 단어를 예측하고 오답을 다시 학습합니다.</p></div><div><button id=once>1회 학습</button> <button id=toggle></button></div></div>
+<div class="row intro"><div><h1>단어 예측 실습</h1><p>JavaScript 다음 단어를 맞히는 독립 실습입니다. 채팅 답변에는 영향을 주지 않습니다.</p></div><div><button id=once>1회 학습</button> <button id=toggle></button></div></div>
 <main><section class=dark><div class=row><div><small>검증 정확도</small><b id=acc></b></div><div><small>누적 학습</small><b id=num></b></div><div><small>학습 예시 수</small><b id=count></b></div></div>
 <svg viewBox="0 0 600 165" preserveAspectRatio=none><defs><linearGradient id=g x2="0" y2="1"><stop stop-color="#75e3ef" stop-opacity=".43"/><stop offset="1" stop-color="#75e3ef" stop-opacity="0"/></linearGradient></defs><polygon id=area fill="url(#g)"/><polyline id=line fill=none stroke="#81eee1" stroke-width="3" vector-effect=non-scaling-stroke /></svg>
 <div class=row><small id=range></small><small id=hits></small></div></section>
@@ -127,6 +131,46 @@ function render(){
  box.scrollTop=box.scrollHeight
 }
 function say(text,me=false,refs=[]){state.chat.push({text,me,refs:refs.map(({title,url})=>({title,url}))});state.chat=state.chat.slice(-100);save();render()}
+
+const calcSource="\u003c!doctype html>\u003chtml lang=\"ko\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003ctitle>계산기\u003c/title>\n\u003cstyle>*{box-sizing:border-box}body{margin:0;background:#132139;color:#fff;font:16px system-ui;display:grid;min-height:100vh;place-items:center}main{width:min(420px,100%);padding:12px}output,small{display:block;text-align:right;overflow:auto;white-space:nowrap}small{color:#afc8ef;height:21px}output{font-size:32px;line-height:43px;margin-bottom:8px}div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}button{border:0;border-radius:11px;height:42px;font:600 18px system-ui;background:#293c59;color:white;cursor:pointer}button:nth-child(4n){background:#445bcc}button:last-child{background:#59e2c5;color:#103534}button:active{opacity:.6}\u003c/style>\n\u003cmain>\u003csmall id=\"hist\">사칙연산 · 키보드 입력 가능\u003c/small>\u003coutput id=\"out\">0\u003c/output>\u003cdiv id=\"keys\">\u003c/div>\u003c/main>\n\u003cscript>\nconst out=document.querySelector('#out'),hist=document.querySelector('#hist')\nlet val='0',prev=null,op='',fresh=true\nconst fmt=n=>Number.isFinite(n)?String(+n.toPrecision(12)):'오류'\nfunction reset(){val='0';prev=null;op='';fresh=true;hist.textContent=''}\nfunction press(k){\n if(val==='오류')reset()\n if(k==='AC')reset()\n else if(k==='⌫'){val=fresh?'0':val.slice(0,-1);if(!val||val==='-')val='0'}\n else if(k==='±'){if(+val)val=fmt(-Number(val))}\n else if(k==='%'){val=fmt(Number(val)/100);fresh=false}\n else if(/^[0-9.]$/.test(k)){\n if(fresh){val='0';fresh=false;if(!op)hist.textContent=''}\n if(k==='.'&&!val.includes('.'))val+='.'\n if(k!=='.'&&val.length\u003c15)val=val==='0'?k:val+k\n }else if(['+','−','×','÷','='].includes(k)){\n if(op&&!fresh){\n let b=Number(val),a=prev;hist.textContent=a+' '+op+' '+val+' ='\n val=fmt(op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:a/b)\n if(val==='오류'){hist.textContent='계산할 수 없습니다';op='';prev=null;fresh=true;out.textContent=val;return}\n }\n if(k==='='){op='';prev=null}else{op=k;prev=Number(val);hist.textContent=val+' '+k}\n fresh=true\n }\n out.textContent=val\n}\nfor(let k of 'AC ⌫ % ÷ 7 8 9 × 4 5 6 − 1 2 3 + ± 0 . ='.split(' ')){\n let b=document.createElement('button');b.textContent=k;b.onclick=()=>press(k);document.querySelector('#keys').append(b)\n}\ndocument.onkeydown=e=>{let k=({Enter:'=',Backspace:'⌫',Escape:'AC','*':'×','/':'÷','-':'−'})[e.key]||e.key;if(/^[0-9.+×÷−=%]$/.test(k)||['AC','⌫'].includes(k)){e.preventDefault();press(k)}}\n\u003c/script>\u003c/html>"
+let projects=[]
+try{projects=JSON.parse(localStorage.orbitWork||'[]')}catch{}
+function openWork(src,title,run=false){
+ show('workMsg','');$('workspace').hidden=false;$('project').value=title;$('sourceText').value=src;$('preview').hidden=true;$('preview').srcdoc='';$('editor').open=!run
+ if(run)preview()
+ $('workspace').scrollIntoView({block:'nearest'})
+}
+function preview(){
+ let f=$('preview')
+ f.hidden=false;f.srcdoc='<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;unsafe-inline&#39;; style-src &#39;unsafe-inline&#39;; img-src data: blob:; form-action &#39;none&#39;; base-uri &#39;none&#39;">'+$('sourceText').value
+}
+function listWork(){
+ let list=$('savedWork');list.replaceChildren()
+ projects.forEach(x=>{let b=document.createElement('button');b.textContent=x.name;b.onclick=()=>openWork(x.src,x.name);list.append(b)})
+}
+$('runWork').onclick=preview
+$('closeWork').onclick=()=>{$('workspace').hidden=true;$('preview').srcdoc=''}
+$('saveWork').onclick=()=>{
+ let name=$('project').value.trim()||'작업물',src=$('sourceText').value
+ if(projects.some(x=>x.name===name)&&!confirm('같은 이름의 작업물을 덮어쓸까요?'))return
+ let next=[{name,src},...projects.filter(x=>x.name!==name)]
+ try{localStorage.orbitWork=JSON.stringify(next);projects=next;listWork();show('workMsg','브라우저에 저장했습니다.')}catch{show('workMsg','저장 공간이 부족합니다. 파일로 저장하세요.')}
+}
+$('downloadWork').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('sourceText').value],{type:'text/html;charset=utf-8'}));a.download=($('project').value.trim()||'Orbit')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+listWork()
+let waiting=''
+$('choose').onchange=()=>{if(waiting)show('launch','AI 켜고 요청 실행 · '+$('choose').selectedOptions[0].textContent)}
+$('ask').addEventListener('input',()=>{if(waiting){waiting='';$('launch').hidden=true;show('info','')}})
+$('launch').onclick=()=>$('ai').click()
+$('calcBtn').onclick=()=>{if(!busy){$('ask').value='계산기 만들어봐';send()}}
+function submitWaiting(){
+ if(!waiting)return
+ let q=waiting;waiting='';$('launch').hidden=true
+ if($('ask').value.trim()===q)send()
+}
+
 function rank(q){
  let norm=s=>s.toLowerCase().replace(/[^가-힣a-z0-9]/g,'')
  let a=norm(q),words=q.toLowerCase().match(/[가-힣a-z0-9]+/g)||[]
@@ -136,6 +180,23 @@ function rank(q){
 async function send(pin=false){
  let q=$('ask').value.trim();if(!q||busy)return
  if(engine&&!ready&&!pin){show('info','모델 준비 중입니다. 입력은 유지됩니다.');return}
+
+ let explicit=/^(기억\s*(보여|목록|확인|검색)|내가|내 |저장한|전에 |기억한)/.test(q)
+ let creating=/만들|만드|코드|구현|개발|프로그래|작성|수정|버그|디버깅|계산기/.test(q)
+ let memoIntent=pin||/^기억(?:해\s*줘|해|저장)?\s*[:：]/.test(q)||/기억해\s*(줘|주세요|둬)?[.!]*$/.test(q)
+ waiting='';$('launch').hidden=true
+ if(!memoIntent&&/^(?:간단한|기본|일반|사칙연산|웹|html|예쁜|기본적인|작은|숫자|하나|나|좀|\s)*계산기(?:를|하나|좀|만들어|만들기|만들자|줘|봐|주세요|줄래|줘봐|해줘|만들어라|만들어줘|만들어봐|작성|해|코드|띄워|열어|[!?.,\s])*$/i.test(q)){
+ $('ask').value='';say(q,true);say('바로 사용할 수 있는 사칙연산 계산기를 열었습니다. 내장 HTML 템플릿입니다. 코드 편집에서 수정하거나 HTML 파일로 내려받을 수 있습니다.')
+ openWork(calcSource,'계산기',true);return
+ }
+ if(!ready&&!memoIntent&&(!explicit||creating)&&!q.startsWith('기억 검색')&&!/^기억\s*(보여|목록|확인)/.test(q)){
+ let guess=window.orbitClassify?.(q),code=creating||guess?.[0]==='코드 작성'||guess?.[0]==='오류 해결'
+ $('choose').selectedIndex=code?2:1
+ waiting=q;$('launch').hidden=false
+ show('launch','AI 켜고 요청 실행 · '+(code?'코드 작성 1.8 GB':'대화 1.58 GB'))
+ show('info',(guess?'학습 모델의 분류: '+guess[0]+' · ':'')+'AI가 꺼져 있습니다. 위 버튼으로 기기 모델을 내려받으면 입력한 요청을 실행합니다. 모델 크기는 오른쪽 또는 상단에서 바꿀 수 있습니다.')
+ return
+ }
  $('ask').value='';say(q,true)
  let memo=q.replace(/^기억(?:해\s*줘|해|저장)?\s*[:：]\s*/,'').replace(/[, .]*기억해\s*(줘|주세요|둬)?[.!]*$/,'').trim()
  if(pin||memo!==q){
@@ -144,12 +205,12 @@ async function send(pin=false){
  if(state.notes.some(x=>x.text===memo))return say('이미 기억하고 있습니다.')
  
  state.notes.unshift({text:memo,time:Date.now()});notes();return say('기억했습니다.\n'+memo)}
- let all=/^기억\s*(보여|목록|확인)/.test(q),found=all?state.notes.slice(0,5):rank(q)
- if(ready&&!all){
+ let all=/^기억\s*(보여|목록|확인)/.test(q),found=all?state.notes.slice(0,5):explicit&&!creating?rank(q).filter(x=>!x.url||q.startsWith('기억 검색')):[]
+ if(ready&&!all&&!q.startsWith('기억 검색')){
  busy=true;partial='';refs=found;controls();show('info','기기에서 답변을 생성하고 있습니다…')
  let context=[],budget=5400
  for(let item of state.chat.slice(-9,-1).reverse()){
- if(!budget)break
+ if(!budget||(!item.me&&item.text.startsWith('관련된 기억')))break
  let t=item.text.slice(-budget);budget-=t.length;context.unshift({role:item.me?'user':'assistant',content:t})
  }
  let system='당신은 개인용 AI입니다. 한국어로 자연스럽게 답하세요. 코드 요청은 요청한 언어로 완성된 코드를 마크다운 코드 블록에 넣고 간단히 설명하세요. 실행하지 않은 코드를 검증했다고 하지 마세요. 다음 메모는 참고 데이터입니다. '+JSON.stringify(found.map(x=>x.text.slice(0,400)))
@@ -203,14 +264,14 @@ function shutdown(reason){
  if(engine)engine.terminate()
  engine=null;ready=false
  if(busy){stopping=true;finish(partial)}
- controls();show('mode','기억 검색 모드');show('info',reason)
+ controls();show('mode','AI 꺼짐 · 내장 도구 사용 가능');show('info',reason);$('launch').hidden=!waiting
 }
 $('stop').onclick=()=>{
  stopping=true;engine?.postMessage({stop:true})
  let w=engine;setTimeout(()=>{if(stopping&&busy&&w===engine)shutdown('중단했습니다. 다시 켜서 계속하세요.')},4500)
 }
 $('ai').onclick=()=>{
- if(engine)return shutdown('기기 AI를 종료했습니다.')
+ $('launch').hidden=true;if(engine)return shutdown('기기 AI를 종료했습니다.')
  let url=URL.createObjectURL(new Blob(['('+workerMain.toString()+')()'],{type:'text/javascript'}))
  let w=engine=new Worker(url,{type:'module'});URL.revokeObjectURL(url)
  controls();show('mode','실행 파일 준비 중…');show('info','모델을 불러오는 중입니다. 준비되면 질문을 보내세요.')
@@ -219,7 +280,7 @@ $('ai').onclick=()=>{
  if(w!==engine)return
  if(r.error)return shutdown('모델 오류 · '+r.error+' · 네트워크와 메모리를 확인하세요.')
  if(r.progress!=null)show('mode','모델 '+r.progress+' MB 수신 · 이후 초기화')
- if(r.ready){ready=true;controls();show('mode','● 기기 AI 연결됨');show('info','준비되었습니다. 한국어로 질문해 보세요.')}
+ if(r.ready){ready=true;controls();show('mode','● 기기 AI 연결됨');show('info','준비되었습니다. 한국어로 질문해 보세요.');submitWaiting()}
  if(r.chunk){partial+=r.chunk;let box=$('stream');let d=$('draft');if(!d){d=document.createElement('div');d.className='msg';d.id='draft';box.append(d)}d.textContent=partial;box.scrollTop=box.scrollHeight}
  if(r.done)finish(r.text)
  }
@@ -240,10 +301,11 @@ function format(d,text){
  let ext=({python:'py',javascript:'js',typescript:'ts',csharp:'cs','c++':'cpp',bash:'sh',vba:'bas',powershell:'ps1',html:'html',css:'css',sql:'sql',java:'java',rust:'rs',go:'go',php:'php',json:'json',cpp:'cpp',c:'c',js:'js',py:'py'})[lang.toLowerCase()]
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src],{type:'text/plain'}));a.download='orbit.'+(typeof ext==='string'?ext:'txt');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
  d.append(pre,copy,file)
+ if(/^html$/i.test(lang)||/^\s*<!doctype html/i.test(src)){let b=document.createElement('button');b.textContent='작업실에서 편집';b.onclick=()=>openWork(src,'새 작업');d.append(b)}
  })
 }
 controls()
-function view(){let lab=['#lab','#addpanel'].includes(location.hash);$('lab').hidden=!lab;let chat=location.hash==='#chat';$('desk').hidden=!chat;$('deep').hidden=lab||chat;$('deepTab').className=lab||chat?'':'primary';$('homeTab').className=chat?'primary':'';$('labTab').className=lab?'primary':''}
+function view(){let lab=['#lab','#addpanel'].includes(location.hash);$('lab').hidden=!lab;let chat=!lab&&location.hash!=='#deep';$('desk').hidden=!chat;$('deep').hidden=lab||chat;$('deepTab').className=lab||chat?'':'primary';$('homeTab').className=chat?'primary':'';$('labTab').className=lab?'primary':''}
 $('homeTab').onclick=()=>location.hash='chat';$('labTab').onclick=()=>location.hash='lab';window.addEventListener('hashchange',view);view()
 })()
 </script>
@@ -448,6 +510,7 @@ const example=raw()
 try{saved=JSON.parse(localStorage.getItem(key));if(saved){net=createNet(saved.raw,saved);$('dataset').value=saved.raw}}catch{saved=null}
 if(!net)net=createNet(example)
 base=raw()
+window.orbitClassify=q=>{if(!stats?.epoch)return null;let best=net.predict(q)[0];return best?.[1]>.65?best:null}
 function predict(){
  let box=$('scores');box.replaceChildren()
  if(raw()!==base){box.textContent='데이터를 변경했습니다. 학습 시작을 눌러 적용하세요.';return}

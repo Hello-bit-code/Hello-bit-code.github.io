@@ -1,19 +1,23 @@
-<!doctype html><html lang="ko"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Cell Atlas · 엑셀 분석기</title>
+<!doctype html><html lang="ko"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>셀렌즈 · 엑셀 분석기</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;width:min(92%,1240px);font:15px Arial,"Noto Sans KR",sans-serif;color:#20212a;letter-spacing:-.035em;--v:#5946e8;--l:#e6e6ef}header,.row,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{height:76px;border-bottom:1px solid var(--l)}strong{font:bold 24px Arial;letter-spacing:-1.3px;margin-right:auto}button,input,select{font:inherit;color:inherit;padding:10px 16px;border-radius:24px;border:1px solid var(--l);background:white;max-width:100%}button,select,tr[data-i]{cursor:pointer}button:hover,select:hover{border-color:var(--v)}.primary,.on{background:#20212a;color:white}.intro{margin:42px 0 28px;justify-content:space-between;align-items:end}h1{font-size:clamp(36px,4vw,56px);margin:0 0 10px;letter-spacing:-.07em}p,small,footer,summary{line-height:1.65;color:#666978;margin:0}#file{background:#f6f6fa;border-radius:15px;padding:15px 20px;overflow-wrap:anywhere}b,em{color:var(--v);font-style:normal}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}.stats button{text-align:left;border-radius:18px;padding:20px;background:var(--c);border-color:transparent;font-weight:bold}.stats button:hover{border-color:var(--v)}.stats span{float:right;font-size:22px}.stats big{display:block;font-size:32px;margin-top:14px;font-weight:bold}nav{gap:6px;margin-bottom:16px;font-size:14px}input{background:#f5f5f8;border:0;border-radius:12px;width:260px;margin-left:auto;padding:13px}main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:18px;align-items:start}section,aside{border:1px solid var(--l);border-radius:18px;overflow:hidden}aside{padding:22px;overflow-wrap:anywhere}h2{margin:0 0 15px;font-size:21px}h3{font-size:14px;margin:21px 0 9px}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:14px}td,th{padding:14px 13px;border-bottom:1px solid #efeff5;max-width:195px;overflow:hidden;text-overflow:ellipsis}th{background:#f8f8fb;color:#686977;font-weight:500;position:sticky;top:0}td button{border:0;background:none;color:var(--v);padding:0;font-weight:bold}tr:hover,.sel{background:#f2efff}.sel{box-shadow:inset 3px 0 var(--v)}.bad{color:#ba3744}.box{background:#f6f5fc;border-radius:12px;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:210px;overflow:auto}.box big{font-weight:bold;font-size:24px}code{display:block;color:#523fce;margin-top:8px;white-space:pre-wrap}.link{margin:3px 4px 3px 0;font-size:13px;padding:8px 12px;overflow-wrap:anywhere}.pager{padding:12px;justify-content:space-between}button:disabled{opacity:.4;cursor:default}footer{justify-content:space-between;margin:24px 0;font-size:13px}summary{cursor:pointer}details{margin-bottom:30px}#msg{color:#ac3544}body.drag{outline:3px dashed var(--v)}
-@media(max-width:950px){main{grid-template-columns:100%}input{margin:0;width:100%}.stats{gap:8px}.stats button{padding:14px}aside{grid-row:1}}@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.stats big{font-size:24px;margin-top:6px}header button,nav button,select{font-size:13px;padding:9px}strong{font-size:19px}header{gap:6px}.intro{margin:25px 0 18px}header svg{width:26px}}
+*{box-sizing:border-box}body{margin:auto;max-width:1900px;padding:18px 2.4%;font:14px Arial,"Malgun Gothic",sans-serif;letter-spacing:-.035em;color:#172e46;background:radial-gradient(ellipse at 82% 30%,#96e5dc,transparent 44%),radial-gradient(ellipse at 18% 2%,#b2cafb,transparent 51%),linear-gradient(130deg,#e8f4ff,#d6e8fb 60%,#d6ceff);background-attachment:fixed;min-height:100vh}
+header,nav,.row,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{margin-bottom:18px}strong{font-size:22px;letter-spacing:-1px}header svg{width:38px}#file{margin-right:auto;max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#364e65}button,input,select,.glass{font:inherit;color:inherit;border:1px solid #ffffffda;background:linear-gradient(135deg,#ffffffa8,#ffffff52);border-radius:22px;box-shadow:inset 1px 2px 3px #ffffffa8,inset -2px -3px 6px #a3bbe325,0 8px 28px #32537b12;backdrop-filter:blur(19px) saturate(155%)}button,select,input{padding:9px 14px;cursor:pointer;max-width:100%;border-radius:18px;transition:.18s}input{background:#ffffffbd;cursor:text;min-width:0}button:hover{transform:translateY(-1px);background:#fff;color:#075b78}.primary,.on{background:linear-gradient(155deg,#167b89,#073d54);color:white;border-color:#438f9c;box-shadow:inset 0 2px 3px #ffffff55,0 4px 12px #164f6526}nav{padding:10px;margin-bottom:14px}#q{flex:1;min-width:170px}main{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:15px}section,aside{min-width:0;padding:12px;height:calc(100dvh - 213px);min-height:465px;display:flex;flex-direction:column;gap:10px}aside{overflow:auto;padding:16px}aside>*{flex-shrink:0}.bar{display:flex;align-items:center;background:#ffffffbd;border-radius:12px;gap:12px;padding:10px}#addr{width:75px;padding:3px 6px;border-radius:7px;text-align:center;font-weight:bold}#fx{white-space:nowrap;overflow:auto;flex:1}i{color:#127c87;font-weight:bold}#grid{flex:1;overflow:auto;background:#fffffff2;border-radius:12px;position:relative}table{border-spacing:0;table-layout:fixed;font-size:13px}td,th{height:32px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px;border-right:1px solid #dfe8ef;border-bottom:1px solid #dfe8ef}td{cursor:cell}th{background:#edf4f8;color:#537087;font-weight:500;position:sticky;left:0;z-index:1}thead th{top:0;z-index:2}thead th:first-child{z-index:3}.num{text-align:right;font-variant-numeric:tabular-nums}.heading{font-weight:bold;background:#e6f1f6}.src{background:#d8ecff!important}.dst{background:#eae3ff!important}.same{background:#c8f5ec!important}.flag{box-shadow:inset 0 -3px #ed8745}.src,.same,.dst{color:#102e46!important}.sel,td:hover{outline:2px solid #00836f;outline-offset:-2px;background:#e4fff7!important;color:#073d54!important}.sel{font-weight:bold}#sheets{flex-wrap:nowrap;overflow:auto;padding:2px}#sheets button{white-space:nowrap;padding:7px 13px}.legend{font-size:12px;color:#3e5670}.legend span{padding:4px 8px;border-radius:6px}h2,h3,p{margin:0;overflow-wrap:anywhere}h2{font-size:18px}h3{font-size:14px;margin-top:6px}p,small,footer,details{color:#425b71;line-height:1.6}small{font-size:12px}b{color:#07665f}.warn,#msg{color:#a44014}.card,.link{display:block;padding:12px;border-radius:14px;background:#ffffffb8;overflow-wrap:anywhere;line-height:1.55}.link{text-align:left;width:100%;padding:9px 12px;box-shadow:none;backdrop-filter:none;margin:4px 0}.link span{float:right;color:#18786e}big{font-weight:bold;font-size:24px}code{display:block;white-space:pre-wrap;color:#265c99;overflow-wrap:anywhere}.list{max-height:245px;overflow:auto}footer{justify-content:space-between;margin:10px 0;font-size:12px}details{font-size:13px}summary{cursor:pointer}.drag{outline:4px dashed teal}.row input{flex:1;width:90px}#hit:empty,#msg:empty{display:none}
+@media(max-width:930px){main{grid-template-columns:100%}section{height:53dvh;min-height:320px}aside{height:auto;min-height:0;max-height:65dvh}#file{order:5;max-width:95vw;width:100%}strong{margin-right:auto}button,select{padding:8px 10px;font-size:13px}nav{gap:5px}#q{flex-basis:70%}body{padding:12px}header{margin-bottom:8px}nav{margin-bottom:8px}}
 </style>
-<header><svg width="34" viewBox="0 0 34 34" fill="#5946e8"><rect width="15" height="15" rx="4"/><rect y="19" width="15" height="15" rx="4"/><rect x="19" y="19" width="15" height="15" rx="4"/><circle cx="26" cy="8" r="7" fill="#ae9aff"/></svg><strong>Cell Atlas</strong><button onclick="demo()">예제 보기</button><button class="primary" onclick="$('pick').click()">↑ 파일 열기</button><input hidden type=file id=pick accept=".xlsx,.xlsm"></header>
-<div class="row intro"><div><h1>엑셀 분석기</h1><p>셀을 선택해 계산에 쓰인 값과 결과가 사용된 곳을 확인하세요.</p></div><button id=file onclick="$('pick').click()"></button></div>
-<p role=status id=msg></p><div class=stats id=stats></div>
-<nav><select id=sheet aria-label="시트"></select><div class=row id=tabs></div><input type=search id=q placeholder="⌕  항목, 셀 주소, 값, 수식 검색" aria-label="검색"></nav>
-<main><section><div style="overflow:auto;max-height:560px"><table><thead><tr><th>셀</th><th>시트</th><th>행 항목</th><th>열 항목</th><th>값</th><th>유형</th></tr></thead><tbody id=rows></tbody></table></div><div class="row pager"><button id=prev>← 이전</button><small id=count></small><button id=next>다음 →</button></div></section><aside id=info></aside></main>
-<footer><span>이 브라우저에서만 분석합니다. 파일을 끌어다 놓으세요. · XLSX / XLSM</span><span>Cell Atlas 1.0</span></footer>
-<details><summary>분석 기준과 지원 범위</summary><p>각 시트 첫 데이터 행과 각 행 첫 입력값을 항목명으로 추정합니다. 값은 저장된 원시 값이며 날짜는 일련번호로 보일 수 있습니다. 수식과 매크로를 실행하지 않아 저장된 결과가 없거나 오래된 경우 Excel에서 재계산 후 저장해 주세요. 오류는 저장된 오류 코드와 수식의 깨진 참조를 검사합니다. 확인 대상은 결과 미저장, 참조 시트 누락, 공유 수식 생략 등입니다. 업무상 잘못된 숫자는 자동 판정하지 않습니다.</p><p>직접 연결된 A1 주소 및 사각 범위를 추적합니다. 빈 셀은 목록에서 제외합니다. 이름 정의, 표 참조, 외부 연결, 전체 열·행, 3차원 참조, 동적 참조 및 공유 수식은 연결이 누락되거나 부정확할 수 있습니다. 숫자 비교는 선택값에서 기준값을 뺍니다. 암호화 파일과 구형 XLS는 지원하지 않습니다. 파일 25MB, 읽는 XML 합계 60MB, 데이터 10만 셀 이내에서 사용하세요.</p></details>
+<header><svg viewBox="0 0 40 40" fill="none" stroke="#09576a" stroke-width="4" stroke-linecap="round"><circle cx="17" cy="17" r="13" fill="#ffffff75"/><path d="M27 27L36 36M11 20l5-6 4 4 4-6"/></svg><strong>셀렌즈</strong><span id=file></span><button onclick="demo()">예제 보기</button><button class=primary onclick="$('pick').click()">↑ 파일 열기</button><input hidden type=file id=pick accept=".xlsx,.xlsm"></header>
+<p id=msg role=status></p>
+<nav class=glass><button id=inspect onclick="viewCell()">셀 분석</button><button id=issues onclick="showIssues()"></button><button id=dups onclick="duplicates()">같은 값</button><button id=formulas onclick="findCells(true)">ƒx 수식</button><input id=q type=search placeholder="전체 시트에서 값 · 이름 · 수식 검색" aria-label="검색"><button onclick="findCells(false)">검색</button></nav>
+<main><section class=glass><div class=bar><input id=addr aria-label="셀 주소 입력 후 Enter"><i>ƒx</i><div id=fx></div></div>
+<div id=grid tabindex=0></div><div class=row id=sheets></div><div class="row legend"><span class=src>출처</span><span class=dst>변경 영향</span><span class=same>같은 값</span><span class=flag>검토</span><small id=range></small><button onclick="move(-30,0)">←</button><button onclick="move(30,0)">→</button><button onclick="move(0,-100)">↑</button><button onclick="move(0,100)">↓</button></div></section>
+<aside class=glass id=info></aside></main>
+<footer><span>기기 안에서만 분석 · 원본 유지 · XLSX / XLSM 파일을 끌어다 놓으세요.</span><span id=summary></span></footer>
+<details><summary>검사 원리 및 한계 · v2.0</summary><p>첫 데이터 행과 각 행 첫 값을 제목으로 추정합니다. 기본 격자에서 100행 × 30열 단위로 이동하며 주소창에 B150처럼 입력할 수 있습니다. 일부 서식·병합·숨김·날짜 표시가 Excel과 다를 수 있습니다. 숨긴 데이터도 분석합니다. 25MB, XML 합계 60MB, 데이터 10만 셀까지 지원합니다.</p>
+<p>저장된 수식 결과를 읽습니다. 숫자 가정 계산은 일반 셀 참조, 사칙연산, 괄호와 단순 SUM 범위만 지원합니다. 참조 경로는 변경 가능성을 뜻하며 실제 결과는 Excel 재계산으로 확인하세요. 이름 정의, 외부 파일, 표·전체 열, 공유·동적 참조는 누락되거나 부정확할 수 있습니다. 직접 입력과 붙여넣기는 구별할 수 없습니다.</p>
+<p>같은 값은 자료형과 원본 값이 같은 셀입니다. 오타는 같은 열의 반복 표기와 유사한 한글·영문 및 공백을 비교합니다. 금액은 수량×단가, 수식은 위아래 패턴과 비교합니다. 할인·세금·반올림·동명이인 등 예외가 있어 검토 후 수정하세요. 자동 검사로 모든 업무 오류를 찾을 수는 없습니다.</p></details>
 <script>
 'use strict'
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),fmt=x=>typeof x==='number'?x.toLocaleString('ko-KR',{maximumSignificantDigits:15}):x
-let cells=[],names=[],mode=0,page=0,selected,base,filtered=[],ticket=0
+let cells=[],names=[],mode=0,page=0,selected,base,ticket=0
 const labels=['전체','수식','오류','확인 필요'],tests=[()=>true,c=>c.f!=null,c=>c.err,c=>c.warn&&!c.err]
 function pos(a){let [,l,r]=a.match(/^([A-Z]+)(\d+)$/);return [Array.from(l).reduce((v,x)=>v*26+x.charCodeAt()-64,0),+r]}
 function refs(f,s){
@@ -24,7 +28,9 @@ if(Math.max(x,u)>16384||Math.max(y,v)>1048576)continue
 out.push({s:(m[1]?.replaceAll("''","'")||m[2]||s).toLowerCase(),x:Math.min(x,u),u:Math.max(x,u),y:Math.min(y,v),v:Math.max(y,v),label:m[0]})
 }return out}
 function uses(c,d){return c.refs.some(r=>r.s===d.key&&d.x>=r.x&&d.x<=r.u&&d.y>=r.y&&d.y<=r.v)}
-function start(data,sheets,name,id=0){
+let sizing={}
+function start(data,sheets,name,id=0,layout={}){
+sizing=layout
 let heads=new Map,first=new Map,keys=new Set(sheets.map(s=>s.toLowerCase()))
 data.forEach((c,i)=>{let [x,y]=pos(c.a),key=c.s.toLowerCase()
 Object.assign(c,{i,x,y,key,refs:refs(c.f||'',c.s)})
@@ -37,34 +43,224 @@ if(c.f?.replace(/"(?:[^"]|"")*"/g,'').includes('#REF!'))c.err=true
 if(c.refs.some(r=>!keys.has(r.s)))c.warn='참조한 시트를 찾을 수 없습니다.'
 })
 cells=data;names=sheets;selected=data[id];base=null;mode=page=0;$('q').value='';$('file').textContent='▦  '+name;$('msg').textContent=''
-$('sheet').innerHTML='<option value="">전체 시트</option>'+names.map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join('')
-$('stats').innerHTML=['데이터 셀','수식 셀','오류','확인 필요'].map((t,i)=>'<button style="--c:'+['#eeeaff','#e2f6ee','#ffe9eb','#fff2d9'][i]+'" onclick="choose('+i+',true)"><span>'+['▦','ƒx','⊗','△'][i]+'</span>'+t+'<big>'+fmt(cells.filter(tests[i]).length)+'</big></button>').join('')
-filter(false)}
-function choose(i,reset){mode=i;if(reset){$('sheet').value=$('q').value=''}filter()}
-function filter(auto=true){
-let s=$('sheet').value,q=$('q').value.trim().toLowerCase()
-filtered=cells.filter(c=>(s===''||c.s===names[s])&&tests[mode](c)&&(!q||[c.s+'!'+c.a,c.row,c.col,c.v,fmt(c.v),c.f].join(' ').toLowerCase().includes(q)))
-page=0;if(auto)selected=filtered[0];else if(selected)page=Math.floor(selected.i/50)
-$('tabs').innerHTML=labels.map((l,i)=>'<button class="'+(mode===i?'on':'')+'" onclick="choose('+i+')">'+l+'</button>').join('')
-render()}
-function go(i,jump=false){selected=cells[i];if(jump){mode=0;$('sheet').value=$('q').value='';filter(false);page=Math.floor(i/50)}render();if(matchMedia('(max-width:950px)').matches)$('info').scrollIntoView({block:'nearest'})}
-function render(){
-let k=page*50,n=filtered.length
-$('rows').innerHTML=filtered.slice(k,k+50).map(c=>'<tr data-i="'+c.i+'" class="'+(c===selected?'sel':'')+'" onclick="go('+c.i+')"><td><button>'+c.a+'</button></td>'+[c.s,c.row,c.col,fmt(c.v)].map(t=>'<td>'+esc(t)+'</td>').join('')+'<td class="'+(c.err?'bad':'')+'">'+(c.err?'오류':c.warn?'확인 필요':c.f!=null?'수식':'입력')+'</td></tr>').join('')||'<tr><td colspan="6">일치하는 셀이 없습니다.</td></tr>'
-$('prev').disabled=!page;$('next').disabled=k+50>=n;$('count').textContent=(n?k+1:0)+'–'+Math.min(k+50,n)+' / '+fmt(n)
-let c=selected,el=$('info')
-if(!c){el.textContent='표시할 셀이 없습니다.';return}
-let src=cells.filter(d=>uses(c,d)),dst=cells.filter(d=>uses(d,c))
-let links=arr=>arr.length?'<div style="max-height:175px;overflow:auto">'+arr.map(d=>'<button class=link onclick="go('+d.i+',true)">'+esc(d.s+'!'+d.a+' · '+String(fmt(d.v)).slice(0,32))+'</button>').join('')+'</div>':'<p>확인된 연결 없음</p>'
-let note={'#DIV/0!':'분모가 0이거나 비어 있는지 확인하세요.','#N/A':'조회값과 검색 범위를 확인하세요.','#VALUE!':'숫자와 문자 형식을 확인하세요.','#REF!':'삭제되거나 이동한 참조를 확인하세요.'}[c.v]
-el.innerHTML='<h2>'+esc(c.s)+' <b>· '+c.a+'</b></h2><div class=box><small>'+esc(c.row+' / '+c.col)+'</small><br><big>'+esc(fmt(c.v))+'</big>'+(c.f!=null?'<code>='+esc(c.f||'공유 수식 생략')+'</code>':'')+'</div>'+(c.err||c.warn?'<p class=bad>'+esc(c.err?(note||'수식과 원본 참조를 확인하세요.'):c.warn)+'</p>':'')+'<h3>계산에 쓰인 셀 · '+src.length+'</h3>'+(c.refs.length?'<p>'+esc(c.refs.map(r=>r.label).join(', '))+'</p>':'')+links(src)+'<h3>이 값을 사용하는 셀 · '+dst.length+'</h3>'+links(dst)+'<hr style="border:0;border-top:1px solid #eee;margin:18px 0">'+(base?'<p>비교 기준 '+esc(base.s+'!'+base.a+' · '+fmt(base.v))+'</p><b>'+(base===c?'비교할 다른 셀을 선택하세요':(uses(c,base)?'기준값을 참조함':uses(base,c)?'기준 셀에서 사용됨':'직접 참조 미확인')+' · '+(typeof c.v==='number'&&typeof base.v==='number'?'차이 '+fmt(c.v-base.v):c.v===base.v?'같은 값':'다른 값'))+'</b><br><button class=link onclick="base=null;render()">비교 해제</button>':'<button class=primary onclick="base=selected;render()">이 셀을 기준으로 비교</button>')
+returnTo=null;activeSheet='';indexBook();$('summary').textContent=sheets.length+'개 시트 · '+fmt(data.length)+'개 셀 · 수식 '+fmt(data.filter(tests[1]).length)+'개'
+$('issues').textContent='검토 '+notes.size+'곳'
+selectCell(selected||blank(names[0]||'빈 시트',1,1))
 }
-$('prev').onclick=()=>{page--;selected=filtered[page*50];render();$('rows').closest('div').scrollTop=0};$('next').onclick=()=>{page++;selected=filtered[page*50];render();$('rows').closest('div').scrollTop=0};$('q').oninput=$('sheet').onchange=()=>filter()
+let book,groups,problems,down,ranges,bySheet,point,anchor,prior,notes,preview,upstream,impact,equals,highlight,view,origins
+function col(x){return x>26?col(Math.floor((x-1)/26))+String.fromCharCode(65+(x-1)%26):String.fromCharCode(x+64)}
+function uid(c){return c.key+'!'+c.a}
+function where(c){return c.s+'!'+c.a}
+function blank(s,x,y){return {s,key:s.toLowerCase(),x,y,a:col(x)+y,v:'',refs:[],empty:true}}
+function at(s,x,y){return book.get(s.toLowerCase()+'!'+col(x)+y)||blank(s,x,y)}
+function valkey(c){return typeof c.v+'|'+(c.t==='b'?'bool':'')+c.v}
+function push(map,k,v){if(!map.has(k))map.set(k,[]);map.get(k).push(v)}
+function indexBook(){
+book=new Map;groups=new Map;down=new Map;ranges=new Map;bySheet=new Map;problems=[];notes=new Map;prior=[];highlight=new Map
+for(let c of cells){
+book.set(uid(c),c);push(bySheet,c.key,c)
+if(!c.err&&c.v!==''&&!(c.warn&&c.v==='—'))push(groups,valkey(c),c)
+for(let r of c.refs){
+if((r.u-r.x+1)*(r.v-r.y+1)<=24){
+for(let y=r.y;y<=r.v;y++)for(let x=r.x;x<=r.u;x++)push(down,r.s+'!'+col(x)+y,c)
+}else push(ranges,r.s,{c,r})
+}}
+audit()
+}
+function children(c){let out=new Set(down.get(uid(c))||[])
+for(let {c:d,r} of ranges.get(c.key)||[])if(c.x>=r.x&&c.x<=r.u&&c.y>=r.y&&c.y<=r.v)out.add(d)
+return [...out]}
+function inputs(c){let out=new Map
+for(let r of c.refs){
+if((r.u-r.x+1)*(r.v-r.y+1)<=100){
+for(let y=r.y;y<=r.v;y++)for(let x=r.x;x<=r.u;x++){let d=at(namesByKey(r.s),x,y);out.set(uid(d),d)}
+}else for(let d of bySheet.get(r.s)||[])if(d.x>=r.x&&d.x<=r.u&&d.y>=r.y&&d.y<=r.v)out.set(uid(d),d)
+}return [...out.values()]}
+function namesByKey(k){return names.find(n=>n.toLowerCase()===k)||k}
+function walk(c,next){let seen=new Set([uid(c)]),queue=[c],result=[],via=new Map,work=0
+for(let i=0;i<queue.length;i++){
+let d=queue[i];work+=next===children?(ranges.get(d.key)?.length||0)+1:d.refs.reduce((n,r)=>n+Math.min((r.u-r.x+1)*(r.v-r.y+1),100001),1)
+if(work>1500000||result.length>10000){result.partial=true;break}
+for(let e of next(d))if(!seen.has(uid(e))){seen.add(uid(e));queue.push(e);via.set(e,d);result.push(e)}
+}result.via=via;return result}
+function calc(root,change,value){
+let memo=new Map,active=new Set,budget=15000
+function run(c){
+if(--budget<0||active.has(uid(c))||c.err)throw Error()
+if(change&&uid(change)===uid(c))return value
+if(memo.has(c))return memo.get(c)
+if(c.empty)return 0
+if(c.f==null){if(typeof c.v!=='number')throw Error();return c.v}
+active.add(uid(c))
+let f=c.f.trim(),tokens=[],i=0
+while(f){
+let m=f.match(/^SUM\(\s*([^()]+?)\s*\)/i)
+if(m){
+let rs=refs(m[1],c.s)
+if(rs.length!==1||rs[0].label!==m[1]||!bySheet.has(rs[0].s))throw Error()
+let r=rs[0],sum=0
+if((r.u-r.x+1)*(r.v-r.y+1)>budget)throw Error()
+for(let y=r.y;y<=r.v;y++)for(let x=r.x;x<=r.u;x++){
+let d=at(r.s,x,y)
+if(d.f!=null||d.err||typeof d.v==='number'||(change&&uid(d)===uid(change)))sum+=run(d)
+}
+tokens.push(sum)
+}else if((m=f.match(/^([+*/()-])/)))tokens.push(m[0])
+else if((m=f.match(/^(?:(?:'(?:[^']|'')+'|[\p{L}\d_.]+)!)?\$?[a-z]{1,3}\$?\d+/iu))){
+let r=refs(m[0],c.s)[0];if(!r||!bySheet.has(r.s))throw Error()
+tokens.push(run(at(r.s,r.x,r.y)))
+}else if((m=f.match(/^(?:\d+(?:\.\d*)?|\.\d+)/)))tokens.push(+m[0])
+else throw Error()
+f=f.slice(m[0].length).trimStart()
+}
+function atom(){let t=tokens[i++];if(t==='('){let n=expr();if(tokens[i++]!==')')throw Error();return n}
+if(t==='-')return -atom();if(t==='+')return atom();if(typeof t!=='number')throw Error();return t}
+function term(){let n=atom();while(['*','/'].includes(tokens[i]))n=tokens[i++]==='*'?n*atom():n/atom();return n}
+function expr(){let n=term();while(['+','-'].includes(tokens[i]))n=tokens[i++]==='+'?n+term():n-term();return n}
+let n=expr();if(i!==tokens.length||!Number.isFinite(n))throw Error()
+memo.set(c,n);active.delete(uid(c));return n}
+try{return run(root)}catch{return null}}
+function shift(f,delta){
+if(!f||/["!\[\]]/.test(f))return ''
+return f.replace(/(?<![\w.])(\$?[a-z]{1,3})(\$?)(\d+)(?![\w(])/gi,(_,l,lock,n)=>l+lock+(lock?n:+n+delta))}
+function audit(){
+let headers=new Map,words=new Map
+function flag(c,title,detail,fix,rank=2){
+let p={c,title,detail,fix,rank};problems.push(p);push(notes,uid(c),p)}
+for(let c of cells){
+if(c.err)flag(c,'Excel 오류',({'#DIV/0!':'분모가 0이거나 비어 있는지 확인하세요.','#N/A':'조회값과 검색 범위를 확인하세요.','#VALUE!':'문자와 숫자의 형식을 확인하세요.'})[c.v]||'깨진 참조와 입력값을 확인하세요.',undefined,0)
+else if(c.warn)flag(c,'수식 확인',c.warn,undefined,5)
+if(typeof c.v==='string'&&!c.f&&!c.err&&c.v.length<=60){
+let t=c.v.replace(/\s/g,'').replace(/\(.*?\)/g,'')
+let kind=/^(수량|판매수량|구매수량|개수|qty)$/i.test(t)?'qty':/^(단가|판매단가|구매단가|unitprice)$/i.test(t)?'price':/^(금액|합계금액|판매금액|공급가액|매출|매출액|총금액|amount)$/i.test(t)?'amount':''
+if(kind){let k=c.key+'!'+c.y;if(!headers.has(k))headers.set(k,{c});headers.get(k)[kind]=c.x}
+if(/[가-힣A-Za-z]/.test(t)&&!c.warn){let k=c.key+'!'+c.x;if(!words.has(k))words.set(k,new Map);push(words.get(k),c.v,c)}
+}
+if(c.f&&c.y<1048575){
+let after=at(c.s,c.x,c.y+2),mid=at(c.s,c.x,c.y+1),expected=shift(c.f,1)
+if(expected&&after.f&&shift(after.f,-1)===expected&&mid.f!==expected&&expected!==c.f&&!mid.err){
+let n=calc({...mid,empty:false,f:expected})
+flag(mid,mid.empty?'수식 누락':mid.f==null?'수식 대신 고정값':'수식 패턴 차이',c.a+'와 '+after.a+' 기준'+(n==null?'':' · 예상값 '+fmt(n)),'='+expected,1)
+}}
+}
+let sections=new Map
+for(let h of headers.values())if(h.qty&&h.price&&h.amount)push(sections,h.c.key,h)
+for(let [k,hs] of sections){let i=-1
+for(let c of bySheet.get(k)){
+while(i+1<hs.length&&hs[i+1].c.y<c.y)i++
+let h=hs[i];if(!h||c.x!==h.qty||typeof c.v!=='number')continue
+let d=at(c.s,h.price,c.y),a=at(c.s,h.amount,c.y)
+if(typeof d.v!=='number'||a.err||a.warn)continue
+let n=Number((c.v*d.v).toPrecision(15))
+if(!Number.isFinite(n)||typeof a.v==='number'&&Math.abs(n-a.v)<0.000001)continue
+flag(a,a.empty?'금액 누락':'금액 불일치',c.a+' '+fmt(c.v)+' × '+d.a+' '+fmt(d.v)+' = '+fmt(n)+' · 현재 '+(a.empty?'빈칸':fmt(a.v)),a.empty?'='+c.a+'*'+d.a:String(n),1)
+}}
+function variants(t){let a=[t];for(let i=0;i<t.length;i++)a.push(t.slice(0,i)+t.slice(i+1));return a}
+function close(a,b){if(a.length>b.length)return close(b,a);if(b.length-a.length>1)return false
+let i=0;while(i<a.length&&a[i]===b[i])i++
+return a.slice(i+(a.length===b.length?1:0))===b.slice(i+1)}
+for(let dict of words.values()){
+let frequent=new Map
+for(let [word,list] of dict)if(list.length>=2&&word.length<=25)for(let v of variants(word))push(frequent,v,word)
+for(let [word,list] of dict){
+let clean=word.trim().replace(/\s+/g,' ')
+if(clean!==word){for(let c of list)flag(c,'공백 확인','앞뒤 또는 연속 공백이 있습니다.',clean,3);continue}
+if(list.length!==1||word.length<2||word.length>25||/\d/.test(word))continue
+let best
+for(let v of variants(word))for(let candidate of (frequent.get(v)||[]).slice(0,30)){
+if(!close(word,candidate)||/\d/.test(candidate))continue
+if(!best||dict.get(candidate).length>dict.get(best).length)best=candidate
+}
+if(best)flag(list[0],'오타 의심','같은 열의 '+dict.get(best)[0].a+' 등 '+dict.get(best).length+'곳에서 유사 표기 사용',best,4)
+}}
+problems.sort((a,b)=>a.rank-b.rank)}
+let left=1,topRow=1,activeSheet='',targets=[],panelList=[],returnTo=null,fixes=[]
+function selectCell(c,remember=true){
+if(remember&&selected&&uid(selected)!==uid(c)){prior.push(selected);if(prior.length>50)prior.shift()}
+selected=c;preview=null
+if(activeSheet!==c.s||c.x<left||c.x>=left+30||c.y<topRow||c.y>=topRow+100){
+left=Math.floor((c.x-1)/30)*30+1;topRow=Math.floor((c.y-1)/100)*100+1}
+activeSheet=c.s
+upstream=walk(c,inputs);impact=walk(c,children);equals=(c.err||c.warn&&c.v==='—'?[]:groups.get(valkey(c))||[]).filter(d=>uid(c)!==uid(d))
+highlight=new Map
+for(let [arr,k] of [[equals,'same'],[impact,'dst'],[upstream,'src'],[[c],'sel']])for(let d of arr)highlight.set(uid(d),k)
+$('addr').value=c.a;$('fx').textContent=c.f!=null?'='+c.f:c.v
+draw();viewCell()
+let g=$('grid'),e=$('focusCell')
+if(e){if(e.offsetLeft<g.scrollLeft+50||e.offsetLeft+e.offsetWidth>g.scrollLeft+g.clientWidth)g.scrollLeft=Math.max(0,e.offsetLeft-90)
+if(e.offsetTop<g.scrollTop+33||e.offsetTop+32>g.scrollTop+g.clientHeight)g.scrollTop=Math.max(0,e.offsetTop-78)}
+}
+function move(dx,dy){selectCell(at(activeSheet,Math.min(16384,Math.max(1,left+dx)),Math.min(1048576,Math.max(1,topRow+dy))))}
+function draw(){
+let end=Math.min(16384,left+29),last=Math.min(1048576,topRow+99),cols='<col style="width:53px">',head='<th>◩</th>',width=53,html=''
+for(let x=left;x<=end;x++){let w=x===1?154:116;for(let [min,[max,size]] of sizing[names.indexOf(activeSheet)]||[])if(x>=min&&x<=max)w=size;cols+='<col style="width:'+w+'px">';width+=w;head+='<th>'+col(x)+'</th>'}
+for(let y=topRow;y<=last;y++){
+html+='<tr><th>'+y+'</th>'
+for(let x=left;x<=end;x++){
+let c=at(activeSheet,x,y),k=uid(c),v=fmt(c.v)
+html+='<td style="'+(c.css||'')+'" '+(k===uid(selected)?'id=focusCell ':'')+'data-x='+x+' data-y='+y+' class="'+(typeof c.v==='number'?'num ':'')+(y===1?'heading ':'')+(notes.has(k)?'flag ':'')+(highlight.get(k)||'')+'">'+esc(String(v).slice(0,150))+'</td>'
+}html+='</tr>'}
+$('grid').innerHTML='<table style="width:'+width+'px"><colgroup>'+cols+'</colgroup><thead><tr>'+head+'</tr></thead><tbody>'+html+'</tbody></table>'
+$('range').textContent=col(left)+topRow+' – '+col(end)+last
+$('sheets').innerHTML=names.map((n,i)=>'<button class="'+(n===activeSheet?'on':'')+'" onclick="switchSheet('+i+')">'+esc(n)+'</button>').join('')
+$('sheets').querySelector?.('.on')?.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function switchSheet(i){selectCell(bySheet.get(names[i].toLowerCase())?.[0]||blank(names[i],1,1))}
+$('grid').onclick=e=>{let d=e.target.dataset;if(d.x)selectCell(at(activeSheet,+d.x,+d.y))}
+$('grid').onkeydown=e=>{let d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d){e.preventDefault();selectCell(at(activeSheet,Math.max(1,Math.min(16384,selected.x+d[0])),Math.max(1,Math.min(1048576,selected.y+d[1]))))}}
+$('addr').onkeydown=e=>{if(e.key==='Enter'){let a=e.target.value.trim().toUpperCase();if(/^[A-Z]{1,3}[1-9]\d{0,6}$/.test(a)){let [x,y]=pos(a);if(x<=16384&&y<=1048576)return selectCell(at(activeSheet,x,y))}e.target.value=selected.a}}
+$('q').onkeydown=e=>{if(e.key==='Enter')findCells(false)}
+function openPanel(id){view=id;targets=[];panelList=[];fixes=[];for(let t of ['issues','inspect','dups','formulas'])$(t).className=t===id?'on':'';$('info').scrollTop=0}
+function jump(i){let d=targets[i];selectCell(d)}
+function link(c,detail='',badge=''){let i=targets.push(c)-1
+return '<button class=link onclick="jump('+i+')"><span>'+esc(badge)+'</span><b>'+esc(where(c))+'</b> · '+esc(c.empty?'빈칸':String(fmt(c.v)).slice(0,56))+(detail?'<br><small>'+esc(detail)+'</small>':'')+'</button>'}
+function list(arr,make,limit=30){let i=panelList.push({arr,make,limit})-1;return '<div class=list id="list'+i+'">'+chunk(i,0)+'</div>'}
+function chunk(i,offset){let {arr,make,limit}=panelList[i];return arr.slice(offset,offset+limit).map(make).join('')+(arr.length>offset+limit?'<button onclick="this.outerHTML=chunk('+i+','+(offset+limit)+')">더 보기 · '+(arr.length-offset-limit)+'</button>':'')}
+function info(html){$('info').innerHTML=html;if(matchMedia('(max-width:930px)').matches&&view!=='inspect')$('info').scrollIntoView({block:'nearest'})}
+function nextIssue(){let arr=[...new Set(problems.map(p=>uid(p.c)))];selectCell(notes.get(arr[(arr.indexOf(uid(selected))+1)%arr.length])[0].c)}
+function showIssues(kind=''){
+openPanel('issues');returnTo=()=>showIssues(kind)
+let arr=[...new Map(problems.filter(p=>!kind||p.title===kind).map(p=>[uid(p.c),p])).values()]
+info('<h2>검토할 항목 · '+arr.length+'</h2><select aria-label="검토 유형" onchange="showIssues(this.value)"><option value="">전체 유형</option>'+[...new Set(problems.map(p=>p.title))].map(t=>'<option '+(kind===t?'selected':'')+'>'+t+'</option>').join('')+'</select><p>항목을 누르면 원본 위치와 수정 후보가 표시됩니다.</p>'+(arr.length?list(arr,p=>link(p.c,notes.get(uid(p.c)).map(n=>n.title).join(' · ')+' — '+p.detail+(p.fix!=null?' → '+p.fix:''),'검토')):'<div class=card>현재 검사 기준에서 발견된 항목이 없습니다.</div>'))
+}
+function duplicates(){
+openPanel('dups');returnTo=duplicates
+let arr=[...groups.values()].filter(a=>a.length>1).sort((a,b)=>b.length-a.length)
+info('<h2>같은 숫자와 이름 · '+arr.length+'그룹</h2><p>값을 누르면 같은 값이 있는 모든 위치를 확인할 수 있습니다. 일치만으로 출처를 판단하지 않습니다.</p>'+list(arr,a=>link(a[0],a.slice(0,4).map(where).join(' · '),a.length+'곳')))}
+function findCells(only){
+openPanel(only?'formulas':'search');returnTo=()=>findCells(only)
+let q=$('q').value.trim().toLowerCase(),arr=cells.filter(c=>only?c.f!=null:!q||[where(c),c.v,fmt(c.v),c.f,c.row,c.col].join(' ').toLowerCase().includes(q))
+info('<h2>'+(only?'전체 수식':'검색 결과')+' · '+arr.length+'</h2>'+list(arr,c=>link(c,c.f?'='+c.f:c.row+' / '+c.col)))}
+function simulate(){let t=$('trial').value.trim().replaceAll(',','');if(t===''||!Number.isFinite(+t))return $('trial').focus();preview=+t;viewCell()}
+function copyFix(btn,i){let text=fixes[i];navigator.clipboard.writeText(text).then(()=>btn.textContent='복사 완료').catch(()=>btn.textContent='위 내용을 직접 복사하세요')}
+function viewCell(){
+openPanel('inspect')
+let c=selected,src=upstream.filter(d=>upstream.via.get(d)===c),roots=upstream.filter(d=>d.f==null&&upstream.via.get(d)!==c),direct=impact.filter(d=>impact.via.get(d)===c),indirect=impact.filter(d=>impact.via.get(d)!==c)
+let html='<div class=row><h2>'+esc(where(c))+'</h2>'+(prior.length?'<button onclick="selectCell(prior.pop(),false)">↶ 이전 셀</button>':'')+(returnTo?'<button onclick="returnTo()">목록</button>':'')+'</div><div class=card><small>'+esc(c.empty?'빈 셀':c.row+' / '+c.col)+'</small><br><big>'+esc(c.empty?'빈칸':fmt(c.v))+'</big>'+(c.f!=null?'<code>='+esc(c.f||'공유 수식')+'</code>':'')+'</div>'
+html+='<div class=row>'+[['출처',src.length,'origin'],['영향',impact.length,'effect'],['같은 값',equals.length,'equal']].map(([t,n,id])=>'<button onclick="document.getElementById(&quot;'+id+'&quot;).scrollIntoView({block:&quot;nearest&quot;})">'+t+' '+n+'</button>').join('')+'</div>'
+if(notes.has(uid(c))&&notes.size>1)html+='<button class="primary" onclick="nextIssue()">다음 검토 셀 →</button>'
+for(let p of notes.get(uid(c))||[]){
+html+='<div class=card><b class=warn>'+p.title+'</b><p>'+esc(p.detail)+'</p>'+(p.fix!=null?'<code>수정 후보 '+esc(p.fix)+'</code><button onclick="copyFix(this,'+(fixes.push(p.fix)-1)+')">후보 복사</button>':'')+'</div>'}
+if(upstream.partial||impact.partial)html+='<p class=warn>연결이 많아 일부 경로만 표시합니다.</p>'
+function desc(d){return d.f?'='+d.f:d.empty?'빈칸':d.row+' / '+d.col}
+html+='<h3 id=origin>값의 출처 · '+src.length+'</h3>'+(c.f==null?'<p>'+(c.empty?'값이 없습니다.':'수식 없이 저장된 값입니다. 입력·복사 이전의 출처는 알 수 없습니다.')+'</p>':'<p>'+esc(c.refs.map(r=>r.label).join(', ')||'추적 가능한 셀 참조가 없습니다.')+'</p>'+list(src,d=>link(d,desc(d))))
+if(roots.length)html+='<h3>더 거슬러 올라간 입력값 · '+roots.length+'</h3>'+list(roots,d=>link(d,where(upstream.via.get(d))+' 계산에 사용'))
+html+='<h3 id=effect>변경 영향 · 직접 '+direct.length+' / 간접 '+indirect.length+'</h3>'
+if(impact.length){
+html+='<p>다른 숫자를 넣었을 때의 예상 결과입니다. 원본은 유지됩니다.</p><div class=row><input id=trial aria-label="가정할 숫자" placeholder="새 숫자" value="'+(preview??'')+'"><button onclick="simulate()">변경 미리보기</button>'+(preview!=null?'<button onclick="preview=null;viewCell()">초기화</button>':'')+'</div>'
+html+=list(impact,d=>{
+let v=preview==null?null:calc(d,c,preview),via=impact.via.get(d)
+return link(d,(preview!=null?(v==null?'계산 미지원 · ': '→ '+fmt(v)+(v===d.v?' (동일)':'')+' · '):'')+(via===c?'':where(via)+' 경유 · ')+desc(d),via===c?'직접':'간접')},12)
+}else html+='<p>이 셀을 사용하는 수식을 찾지 못했습니다.</p>'
+html+='<h3 id=equal>같은 값 · 다른 '+equals.length+'곳</h3>'+(equals.length?list(equals,d=>link(d,desc(d),d.f!=null?'수식':'저장값')):'<p>같은 값이 있는 다른 셀이 없습니다.</p>')
+html+='<div class=row>'+(base?'<p>기준 '+esc(where(base)+' · '+fmt(base.v))+'<br>'+esc(typeof c.v==='number'&&typeof base.v==='number'?'차이 '+fmt(c.v-base.v):c.v===base.v?'같은 값':'다른 값')+' · '+(uses(c,base)||uses(base,c)?'직접 참조':'직접 참조 미확인')+'</p><button onclick="base=null;viewCell()">비교 해제</button>':'<button onclick="base=selected;viewCell()">이 셀을 기준으로 비교</button>')+'</div>'
+info(html)}
 function demo(){ticket++;let data=[]
 function add(s,rows){rows.forEach((row,i)=>row.forEach((v,j)=>data.push({s,a:'ABCDEF'[j]+(i+1),...Array.isArray(v)?{v:v[0],f:v[1],err:v[2]}:{v}})))}
 add('판매내역',[['상품','수량','단가','매출'],['노트',12,3500,[42000,'B2*C2']],['펜',20,1200,[24000,'B3*C3']],['파일',0,2000,[0,'B4*C4']],['합계',[32,'SUM(B2:B4)'],'—',[66000,'SUM(D2:D4)']]])
 add('요약',[['지표','값'],['총매출',[66000,'판매내역!D5']],['파일 평균 단가',['#DIV/0!','판매내역!D4/판매내역!B4',true]]])
-start(data,['판매내역','요약'],'예제 · 문구 판매현황.xlsx',7)}
+add('검토예시',[['상품','수량','단가','금액'],['노트',12,3500,[42000,'B2*C2']],['노트',4,3500,15000],['노투',2,3500,[7000,'B4*C4']],['노트',3,3500],['노트',5,3500,[17500,'B6*C6']]])
+start(data,['판매내역','요약','검토예시'],'예제 · 문구 판매현황.xlsx',7)}
 demo()
 async function parse(file){
 if(!/\.xls[xm]$/i.test(file.name)||file.size>25e6)throw Error('25MB 이하의 XLSX 또는 XLSM 파일을 선택하세요.')
@@ -91,13 +287,22 @@ return doc}
 let all=(o,k)=>Array.from(o.getElementsByTagNameNS('*',k)),attr=(o,k)=>o.getAttribute(k),rich=o=>all(o,'t').map(t=>t.textContent).join('')
 let shared=entries.has('xl/sharedStrings.xml')?all(await xml('xl/sharedStrings.xml'),'si').map(rich):[]
 let rel=new Map(all(await xml('xl/_rels/workbook.xml.rels'),'Relationship').map(t=>[attr(t,'Id'),attr(t,'Target')]))
-let data=[],sheets=[]
+let data=[],sheets=[],styles=[],layout={}
+if(entries.has('xl/styles.xml')){
+let doc=await xml('xl/styles.xml'),fills=all(doc,'fill'),fonts=all(doc,'font'),xf=all(doc,'cellXfs')[0]
+function color(t){let v=t?.getAttribute('rgb');return v&&/^(?:[a-f0-9]{2})?[a-f0-9]{6}$/i.test(v)?'#'+v.slice(-6):''}
+if(xf)styles=all(xf,'xf').map(t=>{
+let fill=fills[+attr(t,'fillId')],font=fonts[+attr(t,'fontId')],bg=fill&&color(all(fill,'fgColor')[0]),fg=font&&color(all(font,'color')[0])
+return (bg?'background:'+bg+';':'')+(fg?'color:'+fg+';':'')+(font&&all(font,'b').length?'font-weight:700;':'')})
+}
 for(let sh of all(await xml('xl/workbook.xml'),'sheet')){
 let s=attr(sh,'name'),target=rel.get(attr(sh,'r:id')||Array.from(sh.attributes).find(a=>a.localName==='id')?.value)
 if(!target)throw Error()
 if(target.includes('chartsheets/'))continue
 sheets.push(s)
 let doc=await xml(new URL(target,'https://local.invalid/xl/').pathname.slice(1))
+let widths=new Map;layout[sheets.length-1]=widths
+for(let coldef of all(doc,'col')){let w=+attr(coldef,'width');if(w>0)widths.set(+attr(coldef,'min'),[+attr(coldef,'max'),Math.min(420,Math.max(55,Math.round(w*8+8)))])}
 for(let cell of all(doc,'c')){
 let a=attr(cell,'r'),t=attr(cell,'t'),f=all(cell,'f')[0]?.textContent,v=all(cell,'v')[0]?.textContent
 if(t==='inlineStr')v=rich(cell)
@@ -107,10 +312,10 @@ if(v==null||v==='')v='—'
 else if(t==='s')v=shared[+v]??''
 else if(t==='b')v=v==='1'?'TRUE':'FALSE'
 else if(!t||t==='n')v=Number(v)
-data.push({s,a,t,v,f,err:t==='e',warn})
+data.push({s,a,t,v,f,css:styles[+attr(cell,'s')]||'',err:t==='e',warn})
 if(data.length>100000)throw Error('데이터가 10만 셀을 초과합니다.')
 }}
-return [data,sheets,file.name]}
+return [data,sheets,file.name,0,layout]}
 async function openFile(file){
 if(!file)return
 let id=++ticket;$('msg').textContent='분석 중…'

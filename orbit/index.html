@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Orbit · 개인 채팅과 학습실</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Orbit · 딥러닝 스튜디오</title>
 <style>
 *{box-sizing:border-box}body{background:#f4f6fa;color:#172339;margin:auto;width:min(1100px,92%);font:15px/1.6 system-ui,sans-serif;letter-spacing:-.35px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{padding:20px 0;border-bottom:1px solid #dae1ec}strong{font:bold 24px Arial}strong i{color:#5160ef}small,p,summary{color:#627089;font-size:14px}button,input{font:inherit;border-radius:10px;padding:10px 17px;border:1px solid #dae1ec;background:white;color:inherit}button,summary{cursor:pointer}button:hover{border-color:#5565ff}#toggle{background:#5059e9;color:white;border:none;font-weight:bold}h1{letter-spacing:-1.7px;margin:0;font-size:31px}h2{margin:0 0 15px;font-size:18px}.intro{margin:32px 0 24px}p{margin:4px 0}main{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}section{background:white;border:1px solid #e0e5f0;border-radius:20px;padding:24px;min-width:0}.dark{background:radial-gradient(circle at 85% 18%,#32387b,transparent 48%),#111933;color:white}.dark small{color:#b7c3e5}b{font-size:36px;letter-spacing:-1px;display:block}svg{width:100%;height:165px;margin-top:24px;overflow:visible;background:repeating-linear-gradient(#ffffff19 0 1px,transparent 1px 25%)}a{color:#3443bc;text-decoration:none;font-weight:600}article{margin-top:19px}progress{width:100%;accent-color:#5562ed;height:12px}code,pre{white-space:pre-wrap;overflow-wrap:anywhere;display:block;background:#f0f3fa;border-radius:10px;padding:14px;margin:12px 0}summary{padding:8px 0}details{margin-top:12px}#state{color:#146957;background:#dcf5ed;padding:6px 14px;border-radius:30px}footer{padding:22px 0 40px}input{max-width:100%}#log div{padding:9px 0;border-bottom:1px solid #edf0f6;font-size:14px}@media(max-width:760px){main{grid-template-columns:1fr}section{padding:19px}b{font-size:28px}.intro{margin:20px 0}}
 </style>
@@ -6,7 +6,73 @@
 [hidden]{display:none!important}#desk{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;margin:24px 0}#desk section{padding:21px}#desk button,header button{font-size:14px;padding:8px 12px}#desk button:hover{background:#edf0ff;color:#333aa3}.primary,#desk .primary{background:#5059e9;color:white;border-color:transparent}#stream{height:clamp(320px,49vh,700px);overflow:auto;padding:14px 4px;scrollbar-width:thin}.msg{width:fit-content;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;padding:13px 16px;border-radius:16px 16px 16px 4px;background:#f1f4fa;margin:12px 0}.mine{margin-left:auto;background:#414ccc;color:white;border-radius:16px 16px 4px}.msg a,#notes a{display:block;font-size:13px;margin-top:6px}#desk input:not([type=checkbox]),#ask{width:100%;padding:10px;font:inherit;border:1px solid #d8dfed;border-radius:10px;resize:vertical}#desk h2{margin:0}#desk p{margin:8px 0}#notes{max-height:280px;overflow:auto}#notes article{margin:8px 0;padding:8px 0;border-bottom:1px solid #edf0f6;overflow-wrap:anywhere;white-space:pre-wrap}#desk #notes button{float:right;border:none;color:#935246}#desk form{margin-top:12px}#desk aside section+section{margin-top:14px}#desk .row{gap:6px}#desk label{font-size:13px}#desk button:disabled{opacity:.5}#desk small{font-size:13px}#desk .badge{color:#4651c1;font-weight:650}#greet{padding:32px 10px}#greet h1{font-size:26px}#greet strong{color:#545de3;font-size:40px}
 @media(max-width:800px){#desk{grid-template-columns:1fr;margin:12px 0}#desk section{padding:14px}#desk aside{min-width:0}header{padding:12px 0}#desk #stream{height:41vh}}
 #desk select{width:100%;border:1px solid #dce1ef;background:white;padding:10px;border-radius:9px;font:inherit;color:inherit}#desk pre{background:#182138;color:#e4ecff;text-align:left;white-space:pre;overflow:auto;font:14px/1.65 monospace}#info{overflow-wrap:anywhere}@media(max-width:800px){#desk aside{display:contents}#desk aside section:first-child{grid-row:1;margin:0}#desk aside section:first-child p{font-size:12px}#desk aside section:first-child select{width:60%}#desk aside section:first-child p:last-of-type{display:inline-block;margin-right:8px}}</style>
-<header><strong><i>◎</i> Orbit</strong><div><button id=homeTab class=primary>개인 채팅</button> <button id=labTab>코드 학습실</button></div></header>
+<header><strong><i>◎</i> Orbit</strong><div><button id=deepTab>딥러닝</button> <button id=homeTab class=primary>개인 채팅</button> <button id=labTab>코드 학습실</button></div><select class=glassMode53 id=glass aria-label="글래스 성능 설정"><option value=balanced>글래스 · 기본</option><option value=enhanced>글래스 · 강화</option><option value=eco>글래스 · 절전</option></select></header>
+<style>
+html body{--glassBlur53:13px;--glass52:linear-gradient(156deg,#ffffffdb 0%,#ffffffa6 32%,#edf3fa9e 75%,#d7e3f4a6);--glassShadow52:inset 0 1px 1px #fff,inset 0 -1px 0 #9caec54a,0 5px 20px #41567418}
+html body{background:radial-gradient(ellipse at 8% 4%,#c1e4f6 0,transparent 40%),radial-gradient(ellipse at 97% 19%,#dbe1f8 0,transparent 40%),radial-gradient(ellipse at 55% 90%,#c4d9eb 0,transparent 46%),linear-gradient(135deg,#f3f7fb,#e6ebf5);background-attachment:fixed}
+html body #hero{background:linear-gradient(125deg,#173253ef,#426182ec 50%,#6776a7db)}
+html[data-glass53=enhanced] body{--glassBlur53:22px;--glass52:linear-gradient(150deg,#ffffffa0,#ffffff4e 35%,#d7e9f67a);--glassShadow52:inset 0 2px 2px #fff,inset 0 -2px 3px #9aafc96b,0 8px 28px #5271952c}
+html[data-glass53=enhanced] body :is(header,#desk .dbar,#desk #paintBar50,#desk #mode51,#tools){background:radial-gradient(ellipse at var(--shineX53,45%) 0%,#ffffffee,transparent 55%),var(--glass52)}
+html[data-glass53=eco] body{--glass52:#f1f5fa;--glassBlur53:0px;--glassShadow52:inset 0 1px 0 #fff,0 2px 5px #526c8518}
+html body .glassMode53{font-size:12px!important;max-width:150px;min-height:29px;padding:5px 9px!important}
+@media(max-width:800px){html body{--glassBlur53:8px}html[data-glass53=enhanced] body{--glassBlur53:13px}}
+@media(prefers-reduced-transparency:reduce){html body{--glass52:#f3f6fb;--glassBlur53:0px}}
+
+html body{width:min(1180px,94%);min-height:100vh;padding:16px 0 40px;color:#193350}
+body>header,#deep section,#desk section,#lab section:not(.dark){background:var(--glass52);box-shadow:var(--glassShadow52);backdrop-filter:blur(var(--glassBlur53)) saturate(135%);border:1px solid #ffffffcd;border-radius:22px}
+body>header{padding:12px 18px;position:relative;z-index:1}body>header button{font-size:14px;padding:9px 14px}button{transition:transform .2s,background .2s;box-shadow:inset 0 1px 1px #ffffffaa,0 2px 5px #53658215}button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:default}select,#deep input,#deep textarea{font:inherit;padding:9px 12px;background:#ffffffbb;border:1px solid #c7d5e5;border-radius:12px;color:#193350;max-width:100%}
+#hero{padding:26px 30px;margin:18px 0;border-radius:24px;position:relative;color:white;overflow:hidden;isolation:isolate}#hero p{color:#e0eefc}#hero svg{width:40%;position:absolute;right:0;top:-25px;z-index:-1;background:none;margin:0;height:200px}#deep .grid{display:grid;grid-template-columns:minmax(305px,.84fr) minmax(0,1.45fr);gap:16px}#deep section{padding:22px}#deep h2{font-size:18px;margin:0}#deep label{font-size:13px;font-weight:650}#dataset{width:100%;height:213px;resize:vertical;white-space:pre;font:13px/1.8 monospace!important}#deep button{font-size:14px;padding:9px 13px}#deep p{margin:10px 0}#deep .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}#deep b{font:600 clamp(21px,2.5vw,34px) system-ui;font-variant-numeric:tabular-nums}#deep .stats div{padding:13px;background:#ffffff92;border-radius:16px}#deep small{font-size:13px}#deep .stats small{display:block}#deep canvas{width:100%;height:170px}#deep #probe{width:100%;margin:10px 0}#scores div{display:grid;grid-template-columns:minmax(70px,1fr) 2fr 64px;align-items:center;gap:12px;overflow-wrap:anywhere;font-size:14px;margin:6px 0}#scores progress{height:16px}#deep #go{flex:1}#deep .params{margin:14px 0;display:flex;gap:12px}#deep .params label{flex:1}#deep .params input,#deep .params select{width:100%;margin-top:5px}#deep #hint{color:#354ca1;overflow-wrap:anywhere}#deep hr{border:0;border-top:1px solid #cad7e5;margin:16px 0}#deep #bad{white-space:pre-wrap;overflow-wrap:anywhere}#deep #loss{font-size:13px}#deep #loadCsv{display:none}
+@media(max-width:780px){#deep .grid{grid-template-columns:1fr}#hero svg{opacity:.23;width:80%}#hero{padding:18px}#hero h1{font-size:25px}#deep section{padding:15px}#deep .stats div{padding:9px}#deep .stats{gap:5px}body>header{padding:10px}body>header div{display:flex;flex-wrap:wrap;gap:4px}body>header button{padding:7px 9px}#dataset{height:145px}}
+</style>
+<div id=deep>
+<div id=hero><svg viewBox="0 0 380 210" id=neural aria-hidden=true></svg><small style="letter-spacing:2px;color:#b8e7ff">ORBIT　/　NEURAL LAB</small><h1>문장 분류 딥러닝</h1><p>내 문장으로 신경망을 훈련하고 새로운 문장의 유형을 예측합니다.</p></div>
+<div class=grid>
+<section><div class=row><h2>학습 데이터</h2><button id=importCsv>CSV 불러오기</button><input type=file id=loadCsv accept=".csv,.txt,.tsv"></div>
+<p>한 줄에 <strong style="font:inherit;font-weight:bold">분류명,문장</strong>을 입력하세요. 각 분류마다 서로 다른 문장이 5개 이상 필요합니다.</p>
+<textarea id=dataset aria-label="분류별 학습 문장" spellcheck=false>코드 작성,파이썬으로 파일을 읽는 코드를 작성해 줘
+코드 작성,엑셀 자동화 함수를 만들어 줘
+코드 작성,자바스크립트로 계산기 코드를 구현해 줘
+코드 작성,웹페이지 버튼을 만드는 코드 작성
+코드 작성,문자열을 정렬하는 파이썬 함수 구현
+코드 작성,파일 이름 변경 프로그램 만들어 줘
+코드 작성,엑셀 합계 계산 코드 작성해 줘
+코드 작성,로그인 화면을 만드는 코드가 필요해
+코드 작성,파이썬으로 덧셈 함수를 만들어 줘
+코드 작성,엑셀 파일 읽는 코드 작성
+오류 해결,파일이 열리지 않는 오류를 해결해 줘
+오류 해결,버튼이 작동하지 않아 원인이 뭘까
+오류 해결,오류 메시지가 떠서 수정이 필요해
+오류 해결,프로그램 실행 실패 원인 분석
+오류 해결,에러가 나는 부분을 고쳐 줘
+오류 해결,실행 중 멈추는 문제 해결
+오류 해결,로그인 실패 오류를 수정해 줘
+오류 해결,서버 연결 오류 원인 찾아 줘
+오류 해결,프로그램 오류 해결 방법이 궁금해
+오류 해결,저장 버튼 작동 실패 원인 분석
+일상 대화,오늘 기분이 너무 좋아
+일상 대화,안녕 오늘 하루 어땠어
+일상 대화,주말에 뭐 하고 놀까
+일상 대화,저녁 메뉴 좀 추천해 줘
+일상 대화,오늘은 피곤해서 쉬고 싶어
+일상 대화,반가워 잘 지냈어
+일상 대화,오늘 점심 뭐 먹을까
+일상 대화,주말 여행지 추천해 줘
+일상 대화,오늘 저녁은 뭐 먹을까
+일상 대화,주말에 볼 영화 추천해 줘</textarea>
+<div class=row><small id=split></small><button id=sampleData>예제 복원</button></div>
+<div class=params><label>추가 학습 횟수<input id=epochs type=number min=1 max=10000 value=50></label><label>학습률<select id=rate><option>0.005</option><option>0.01</option><option selected>0.05</option><option>0.1</option></select></label></div>
+<div class=row><button id=go class=primary>▶ 학습 시작</button><button id=pause disabled>일시 정지</button><button id=fresh>초기화</button></div>
+<p id=hint role=status></p>
+<details><summary>내 데이터 형식과 학습 방식</summary><p>UTF-8 CSV 또는 탭 구분 파일을 사용하세요. 분류명에 쉼표와 줄바꿈은 넣을 수 없습니다. 중복 문장은 한 번만 사용합니다. 분류 2~30개, 문장당 500자, 총 5,000문장까지 가능합니다.</p><p>분류별 마지막 약 20%는 검증에만 사용합니다. 나머지 전체를 한 번 학습하면 1회입니다. 글자와 두 글자 조합을 입력으로 사용하며, 은닉층 32개와 16개 뉴런을 거쳐 분류합니다. 역전파로 가중치를 갱신합니다.</p><p>모델과 자료는 현재 브라우저에 저장됩니다. 채팅용 AI와는 별도입니다. 브라우저 저장 공간을 지우면 사라집니다.</p></details>
+</section>
+<section><div class=row><h2>학습 결과</h2><small id=arch></small></div>
+<div class=stats><div><small>누적 학습</small><b id=rounds></b></div><div><small>훈련 정확도</small><b id=trainAcc></b></div><div><small>검증 정확도</small><b id=valAcc></b></div></div>
+<div class=row><small><span style="color:#504bda">● 훈련</span>　<span style="color:#007f75">● 검증</span></small><small id=loss></small></div>
+<canvas id=plot aria-label="학습 회차별 훈련 및 검증 정확도"></canvas>
+<details><summary id=verify></summary><p id=bad></p></details><hr>
+<h2>새 문장 예측</h2><input id=probe value="파이썬으로 계산기 만들어 줘" aria-label="예측 문장" maxlength=500>
+<div id=scores></div><small>모델의 분류 점수입니다. 검증 문장이 적으면 실제 성능과 차이가 클 수 있습니다.</small>
+</section></div></div>
 <div id=desk>
 <section><div class=row><h2>나의 대화</h2><button id=clearChat>대화 지우기</button></div>
 <div id=stream role=log></div>
@@ -177,7 +243,7 @@ function format(d,text){
  })
 }
 controls()
-function view(){let lab=['#lab','#addpanel'].includes(location.hash);$('lab').hidden=!lab;$('desk').hidden=lab;$('homeTab').className=lab?'':'primary';$('labTab').className=lab?'primary':''}
+function view(){let lab=['#lab','#addpanel'].includes(location.hash);$('lab').hidden=!lab;let chat=location.hash==='#chat';$('desk').hidden=!chat;$('deep').hidden=lab||chat;$('deepTab').className=lab||chat?'':'primary';$('homeTab').className=chat?'primary':'';$('labTab').className=lab?'primary':''}
 $('homeTab').onclick=()=>location.hash='chat';$('labTab').onclick=()=>location.hash='lab';window.addEventListener('hashchange',view);view()
 })()
 </script>
@@ -276,4 +342,176 @@ el('toggle').onclick=()=>{running=!running;draw()}
 el('once').onclick=()=>{running=false;step();draw()}
 el('query').oninput=()=>{put('compare','');predict()}
 draw();setInterval(()=>{if(running&&!el("lab").hidden){step();draw()}},2000)
+</script><script>(()=>{
+function createNet(raw,saved){
+ const groups=new Map(),seen=new Map()
+ for(let line of raw.split(/\r?\n/)){
+ if(!line.trim())continue
+ let match=line.match(/^([^,\t]+)[,\t](.+)$/)
+ if(!match)throw Error('각 줄에 분류명,문장을 입력하세요.')
+ let label=match[1].trim().replace(/^"|"$/g,''),text=match[2].trim().replace(/^"|"$/g,'').replace(/""/g,'"')
+ if(!groups.size&&/^(label|분류명|분류)$/i.test(label)&&/^(text|문장)$/i.test(text))continue
+ let key=text.toLowerCase().replace(/\s+/g,'')
+ if(!key||!label||label.length>32||text.length>500)throw Error('분류명은 1~32자, 문장은 1~500자로 입력하세요.')
+ if(seen.has(key)){if(seen.get(key)!==label)throw Error('같은 문장에 서로 다른 분류명이 있습니다.');continue}
+ seen.set(key,label)
+ if(!groups.has(label))groups.set(label,[])
+ groups.get(label).push(text)
+ }
+ let labels=[...groups.keys()],K=labels.length
+ if(K<2||K>30||seen.size>5000)throw Error('분류 2~30개, 전체 5,000문장 이내로 입력하세요.')
+ let seed=saved?.seed||2341
+ function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+ let train=[],test=[]
+ const terms=text=>{
+ let chars=text.toLowerCase().replace(/[^가-힣a-z0-9ㄱ-ㅎㅏ-ㅣ+#]/g,'')
+ return [...new Set([...chars,...Array.from(chars,(_,i)=>chars.slice(i,i+2))])]
+ }
+ let freq=new Map()
+ groups.forEach((arr,label)=>{
+ if(arr.length<5)throw Error(label+' 분류에 서로 다른 문장 5개 이상이 필요합니다.')
+ let n=Math.round(arr.length/5)
+ arr.forEach((text,i)=>{
+ let words=terms(text)
+ if(!words.length)throw Error('한글, 영문 또는 숫자가 있는 문장을 입력하세요.')
+ if(i<arr.length-n)for(let t of words)freq.set(t,(freq.get(t)||0)+1)
+ ;(i<arr.length-n?train:test).push({text,y:labels.indexOf(label),words})
+ })
+ })
+ const vocab=new Map([...freq].sort((a,b)=>b[1]-a[1]).slice(0,2048).map(([t],i)=>[t,i]))
+ function encode(words){return words.map(t=>vocab.get(t)).filter(i=>i!==undefined)}
+ for(let item of [...train,...test])item.x=encode(item.words)
+ let N=vocab.size,H=32,J=16
+ let init=(n,k)=>Array.from({length:n},()=>rand()*k*2-k)
+ let [A,B,C,b,c,d]=saved?.params||[init(N*H,.3),init(H*J,.32),init(J*K,.4),Array(H).fill(0),Array(J).fill(0),Array(K).fill(0)]
+ let h=new Float64Array(H),g=new Float64Array(J),p=new Float64Array(K),dh=new Float64Array(H),dg=new Float64Array(J)
+ function forward(x){
+ let scale=1/Math.sqrt(x.length||1);h.set(b);g.set(c);p.set(d)
+ for(let i of x)for(let j=0;j<H;j++)h[j]+=A[i*H+j]*scale
+ for(let j=0;j<H;j++){
+ h[j]=Math.tanh(h[j])
+ for(let k=0;k<J;k++)g[k]+=B[j*J+k]*h[j]
+ }
+ for(let k=0;k<J;k++){
+ g[k]=Math.tanh(g[k])
+ for(let l=0;l<K;l++)p[l]+=C[k*K+l]*g[k]
+ }
+ let max=Math.max(...p),sum=0
+ for(let l=0;l<K;l++){p[l]=Math.exp(p[l]-max);sum+=p[l]}
+ for(let l=0;l<K;l++)p[l]/=sum
+ return p.indexOf(Math.max(...p))
+ }
+ function update({x,y},lr){
+ forward(x);dh.fill(0);dg.fill(0)
+ for(let l=0;l<K;l++){
+ let e=(p[l]-(l===y?1:0))*lr;d[l]-=e
+ for(let k=0;k<J;k++){dg[k]+=C[k*K+l]*e;C[k*K+l]-=e*g[k]}
+ }
+ for(let k=0;k<J;k++){
+ let e=dg[k]*(1-g[k]**2);c[k]-=e
+ for(let j=0;j<H;j++){dh[j]+=B[j*J+k]*e;B[j*J+k]-=e*h[j]}
+ }
+ for(let j=0;j<H;j++){
+ let e=dh[j]*(1-h[j]**2);b[j]-=e;e/=Math.sqrt(x.length||1)
+ for(let i of x)A[i*H+j]-=e
+ }
+ }
+ let epoch=saved?.epoch||0,history=saved?.history||[],order=train.map((_,i)=>i)
+ function evalSet(set){
+ let hits=0,loss=0,errors=[]
+ for(let row of set){let a=forward(row.x);if(a===row.y)hits++;else if(set===test)errors.push([row.text,labels[row.y],labels[a]])
+ loss-=Math.log(Math.max(1e-12,p[row.y]))}
+ return {hits,loss:loss/set.length,acc:hits/set.length,errors}
+ }
+ function evaluate(){
+ let tr=evalSet(train),v=evalSet(test)
+ if(history.at(-1)?.[0]!==epoch)history.push([epoch,tr.acc,v.acc,tr.loss,v.loss])
+ if(history.length>2000)history.splice(1,1)
+ return {tr,v,epoch,history}
+ }
+ function run(lr){
+ for(let i=0;i<order.length;i++)order[i]=i
+ for(let i=order.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ for(let i of order)update(train[i],lr)
+ epoch++
+ }
+ function predict(text){
+ let x=encode(terms(text));if(!x.length)return []
+ forward(x);return labels.map((l,i)=>[l,p[i]]).sort((a,b)=>b[1]-a[1])
+ }
+ return {run,evaluate,predict,train,test,labels,N,dump:()=>({raw,epoch,history,seed,params:[A,B,C,b,c,d]})}
+}
+
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,raw=()=>$('dataset').value.trim(),pct=x=>(x*100).toFixed(1)+'%',key='orbitDeep1'
+let net,base,running=false,remaining=0,saved,stats
+const example=raw()
+try{saved=JSON.parse(localStorage.getItem(key));if(saved){net=createNet(saved.raw,saved);$('dataset').value=saved.raw}}catch{saved=null}
+if(!net)net=createNet(example)
+base=raw()
+function predict(){
+ let box=$('scores');box.replaceChildren()
+ if(raw()!==base){box.textContent='데이터를 변경했습니다. 학습 시작을 눌러 적용하세요.';return}
+ let guesses=net.predict($('probe').value)
+ if(!guesses.length)box.textContent='훈련 자료에 등장한 단어를 포함해 입력하세요.'
+ for(let [l,x] of guesses){let row=document.createElement('div'),p=document.createElement('progress');p.max=1;p.value=x;row.append(l,p,pct(x));box.append(row)}
+}
+function graph(){
+ if($('deep').hidden)return
+ let cv=$('plot'),W=cv.clientWidth;if(!W)return
+ cv.width=W*2;cv.height=340;let c=cv.getContext('2d');c.scale(2,2);c.font='11px system-ui';c.fillStyle='#516781'
+ for(let k=0;k<=4;k++){let y=12+32*k;c.fillText(100-25*k+'%',1,y+4);c.fillStyle='#b3c5d880';c.fillRect(38,y,W-49,1);c.fillStyle='#516781'}
+ c.fillText('0회',36,161);if(stats.epoch)c.fillText(stats.epoch+'회',W-52,161)
+ for(let k of [1,2]){c.beginPath();c.lineWidth=2.5;c.strokeStyle=k===1?'#504bda':'#00887a'
+ let x,y;for(let item of stats.history){x=39+item[0]/(stats.epoch||1)*(W-52);y=140-128*item[k];c.lineTo(x,y)}
+ c.stroke();c.beginPath();c.arc(x,y,4,0,Math.PI*2);c.fillStyle=c.strokeStyle;c.fill()}
+}
+function render(){
+ stats=net.evaluate();let {epoch,tr,v}=stats
+ put('rounds',epoch+'회');put('trainAcc',pct(tr.acc));put('valAcc',pct(v.acc));put('loss','검증 손실 '+v.loss.toFixed(4))
+ put('arch',net.N+' → 32 → 16 → '+net.labels.length)
+ put('split','훈련 '+net.train.length+'개 · 검증 '+net.test.length+'개')
+ put('verify','검증 '+v.hits+' / '+net.test.length+' 정답 · 오답 보기')
+ put('bad',v.errors.map(([t,y,a])=>t+'\n정답 '+y+' · 예측 '+a).join('\n\n')||'검증 문장을 모두 맞혔습니다.')
+ graph();predict()
+}
+function toggle(on){running=on;for(let id of ['go','fresh','dataset','sampleData','importCsv','epochs','rate'])$(id).disabled=on;$('pause').disabled=!on}
+function finish(msg){
+ toggle(false);render()
+ try{localStorage.setItem(key,JSON.stringify(net.dump()));put('hint',msg+' · 이 브라우저에 저장됨')}catch{put('hint',msg+' · 저장 공간 부족으로 이번 탭에서만 유지됩니다.')}
+}
+let timer
+function frame(){
+ if(!running)return
+ let start=performance.now(),n=0
+ do{net.run(Number($('rate').value));remaining--;n++}while(remaining&&n<Math.max(1,Math.ceil(Number($('epochs').value)/100))&&performance.now()-start<27)
+ if(!remaining)return finish('학습 완료')
+ render();put('hint','학습 중 · '+remaining+'회 남음');timer=setTimeout(frame,28)
+}
+function reset(force){
+ if(!force&&base===raw())return true
+ let candidate=createNet(raw())
+ if(stats.epoch&&!confirm('기존 분류 모델을 새 가중치로 교체할까요? 채팅 기록은 유지됩니다.'))return false
+ net=candidate;base=raw();return true
+}
+$('go').onclick=()=>{try{let n=Number($('epochs').value);if(!Number.isInteger(n)||n<1||n>10000)throw Error('한 번에 1~10,000회로 설정하세요. 이어서 계속 학습할 수 있습니다.')
+ if(!reset(false))return;remaining=n;toggle(true);frame()}catch(e){toggle(false);put('hint',e.message)}}
+$('pause').onclick=()=>{clearTimeout(timer);finish('학습 정지 · 다시 시작하면 현재 가중치에서 이어집니다.')}
+$('fresh').onclick=()=>{try{if(reset(true))finish('가중치 초기화 완료')}catch(e){put('hint',e.message)}}
+$('probe').oninput=predict
+$('dataset').oninput=()=>{predict();put('hint',raw()===base?'현재 자료와 같습니다.':'변경 전 모델의 결과입니다. 학습 시작을 누르면 새 자료로 훈련합니다.')}
+$('sampleData').onclick=()=>{if(raw()!==example&&confirm('입력창을 예제로 교체할까요?')){$('dataset').value=example;$('dataset').oninput()}}
+$('importCsv').onclick=()=>$('loadCsv').click()
+$('loadCsv').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{if(f.size>8000000)throw Error('8 MB 이하 파일을 선택하세요.');let data=await f.text();createNet(data);if(running)return;$('dataset').value=data;$('dataset').oninput()}catch(err){put('hint',err.message)}}
+window.addEventListener('resize',graph);window.addEventListener('hashchange',()=>requestAnimationFrame(graph))
+$('deepTab').onclick=()=>location.hash='deep'
+$('glass').onchange=()=>{document.documentElement.dataset.glass53=$('glass').value;try{localStorage.setItem('orbitGlass',$('glass').value)}catch{}}
+try{$('glass').value=localStorage.getItem('orbitGlass')||'balanced'}catch{}$('glass').onchange()
+document.addEventListener('pointermove',e=>{if($('glass').value==='enhanced'){let a=document.querySelector('header'),r=a.getBoundingClientRect();a.style.setProperty('--shineX53',(e.clientX-r.left)/r.width*100+'%')}})
+let art='',prev=[]
+for(let [i,n] of [4,7,6,3].entries()){let next=[]
+for(let j=0;j<n;j++){let x=55+i*88,y=105+(j-(n-1)/2)*25;next.push([x,y])
+for(let [a,b] of prev)art+='<path d="M'+a+' '+b+'L'+x+' '+y+'" stroke="#a7efff" opacity=".24"/>'
+art+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(i===3?'#83f7db':'#deeeff')+'"/>'}prev=next}
+$('neural').innerHTML=art;render();put('hint',stats.epoch?'저장된 모델을 복원했습니다.':'예제 30문장이 준비되었습니다. 학습 시작을 눌러 보세요.')
+})()
 </script></html>

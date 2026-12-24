@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Prism · 센서 모니터</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px Arial,"Noto Sans KR",sans-serif;letter-spacing:-.025em;--ink:#172746;--dim:#536989;--line:#ffffffcb;--glass:#ffffff86;--blue:#305af5;--base:#eaf2ff;background:var(--base)}
+body.night{--base:#0b1428;--ink:#eef8ff;--dim:#b1c5e6;--line:#c2deff38;--glass:#162442ba;--blue:#83d6ff;color-scheme:dark}
+#sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 8% 68%,#60e9ff80,transparent 50%),radial-gradient(ellipse at 87% 36%,#ac9afb8a,transparent 53%),linear-gradient(140deg,#fff9,transparent 60%)}.night #sky{opacity:.35}
+#sky svg{width:100%;height:100%}
+main{max-width:1110px;margin:auto;padding:26px 25px 134px}
+header,.row,button,nav,.title,.group{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--line);background:var(--glass);border-radius:22px;padding:11px 16px;cursor:pointer;font-weight:600;max-width:100%}
+button{justify-content:center;transition:.2s;font-size:14px}button:hover{box-shadow:0 5px 20px #336bbb26;transform:translateY(-1px)}button:active{transform:scale(.96)}
+svg{display:block;flex:none}header b{font-size:26px;letter-spacing:-1.3px}.logo{border-radius:15px;border:1px solid white;background:linear-gradient(140deg,white,#a6eeff,#aea0ff);box-shadow:0 5px 14px #5077cb38,inset 1px 2px 5px white}
+h1{font-size:32px;letter-spacing:-1.6px;margin:0 0 9px}h2{margin:5px 0;font-size:20px}p,small,.muted{color:var(--dim);line-height:1.6;margin:0;font-size:13px}
+.hero{margin:40px 0 22px;align-items:flex-end}.dot{display:inline-block;width:8px;height:8px;background:#00b58c;box-shadow:0 0 0 4px #08bea41a;border-radius:50%;margin:0 8px 1px 4px}
+.glass,nav,article{border:1px solid var(--line);background:linear-gradient(135deg,var(--glass),transparent 80%),var(--glass);backdrop-filter:blur(24px);box-shadow:inset 0 1px 2px var(--line),0 12px 32px #355b9914,0 2px 5px #355b990b;border-radius:29px}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+article{padding:20px;min-width:0;position:relative;cursor:pointer;transition:box-shadow .2s}article:hover{box-shadow:0 12px 36px #4976c631,inset 0 0 0 1px var(--line)}
+.title{font-weight:700;min-width:0}.title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ico{background:var(--glass);border-radius:14px;padding:9px;color:var(--c);border:1px solid var(--line);box-shadow:0 4px 12px #416bb416}
+.more{background:none;border:none;padding:8px;color:var(--dim)}
+.plot{height:155px;position:relative;margin:8px 0}.plot svg{width:100%;height:100%;overflow:visible}.num{position:absolute;left:0;top:8px;font-weight:700;font-size:39px;letter-spacing:-1.7px;font-variant-numeric:tabular-nums}.num i{font-size:16px;font-style:normal;margin-left:5px;letter-spacing:0;color:var(--dim)}
+.dial .num{top:54%;left:50%;transform:translate(-50%,-50%);white-space:nowrap}.foot{font-size:12px;color:var(--dim);min-height:20px;overflow-wrap:anywhere}.foot strong{color:var(--c)}
+nav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:7px;border-radius:48px;gap:4px;background:var(--glass);z-index:3;box-shadow:0 12px 44px #29488833,inset 0 1px 3px var(--line)}
+nav button{border:0;background:none;color:var(--dim);white-space:nowrap;padding:14px 24px;border-radius:35px}
+.on{background:linear-gradient(155deg,#fff,#dbf9ff 65%,#adf1ff);box-shadow:inset 0 2px 4px white,0 4px 13px #2c8bd538;color:#194ebf}
+.primary{background:var(--blue);color:var(--base);border:0}.list{padding:19px 23px;margin-bottom:14px;overflow-wrap:anywhere}.entry{padding:14px 0;border-bottom:1px solid #8595b42c;line-height:1.6}.entry:last-child{border:0}.entry b{display:block}.entry output{color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
+dialog{border:1px solid var(--line);border-radius:28px;background:var(--base);color:inherit;padding:24px;width:min(92%,420px);max-height:88vh}dialog::backdrop{background:#081d414a;backdrop-filter:blur(6px)}
+label{display:block;color:var(--dim);font-size:13px;margin:17px 0}select,input{display:block;width:100%;border-radius:14px;margin-top:5px;color:var(--ink);font-size:15px}option{background:var(--base)}
+.wrap{flex-wrap:wrap}.wide{width:100%}#preview{max-width:340px;margin:16px auto}.night select{background:#23365a}
+@media(max-width:830px){#grid{grid-template-columns:repeat(2,1fr);gap:13px}}
+@media(max-width:570px){main{padding:18px 12px 115px}#grid{gap:10px}article{padding:12px;border-radius:21px}.title{gap:5px;font-size:13px}.ico{padding:6px;border-radius:10px}.ico svg{width:17px;height:17px}.more{padding:3px}.plot{height:118px}.num{font-size:26px}.num i{font-size:12px;margin-left:2px}.foot{font-size:10px}nav{width:94%;bottom:14px;justify-content:space-between}nav button{flex:1;flex-direction:column;font-size:11px;padding:9px 3px;gap:4px}.hero{margin:30px 0 17px}h1{font-size:24px}.hero p{font-size:11px}button{padding:10px 12px;font-size:13px}.list{padding:15px}header b{font-size:22px}.logo{width:40px;height:40px}.group{gap:6px}.edit{flex-wrap:wrap}.edit button{padding:7px}}
+.dial .num{text-align:center;font-size:30px}.dial .num i{display:block;font-size:12px;margin:1px 0}@media(max-width:570px){.dial .num{font-size:21px}}
+</style>
+<div id="sky"><svg viewBox="0 0 1400 900" preserveAspectRatio="none"><defs><linearGradient id="wave" x2=".25" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".3" stop-color="#87daff" stop-opacity=".5"/><stop offset="1" stop-color="#7564fe" stop-opacity="0"/></linearGradient></defs><path d="M-100 390 Q440 950 917 382 T1600 130V900H0Z" fill="url(#wave)"/><path d="M-20 720 C400 180 700 1010 1460 165V940H0Z" fill="url(#wave)" stroke="#ffffff90" stroke-width="3"/></svg></div>
+<main><header><div class="group"><svg class="logo" width="46" height="46" viewBox="0 0 108 108"><defs><linearGradient id="p"><stop stop-color="#00cce9"/><stop offset=".6" stop-color="#3159ef"/><stop offset="1" stop-color="#975aff"/></linearGradient></defs><path fill="url(#p)" stroke="white" stroke-width="3" d="M54 18L87 73Q91 81 81 81H27Q17 81 21 73Z"/><path fill="#fff7" d="M54 18V60L21 77Z"/><path fill="#baf6ff9c" d="M54 60L85 78H23Z"/></svg><b>Prism</b></div><div class="group"><button id="theme" aria-label="테마 변경"></button><button id="mode"></button></div></header>
+<div class="row hero"><div><h1 id="heading"></h1><p id="sub"></p></div><button id="action"></button></div><section id="view"></section></main>
+<nav></nav><dialog id="box"></dialog>
+<script>
+const $=s=>document.querySelector(s),native=window.Prism, demo=!native,config=native&&native.widgetId()>0;
+const paths=['M2 12h5l3-8 4 16 3-8h5','M4 4h16v16H4z M8 8h8v8H8z M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3M20 9h3m-3 6h3','M2 7h18v10H2z M23 11v2M12 9l-3 3h4l-3 3','M10 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M13 9v9','M2 12l10-8 10 8-10 8z M2 17l10 6 10-6','M3 4l9 3 9-3v16l-9 3-9-3zM12 7v16','M3 4h18v13H3z M8 21h8m-4-4v4','M12 2l3 8 7 2-7 3-3 7-3-7-7-3 7-2z','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M4 5h16M4 12h16M4 19h16M8 3v4m8 3v4M8 17v4','M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13M9 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0','M3 4h18v16H3zM3 11h18M11 11v9','M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12','M12 3v18M3 12h18','M4 7h16M4 17h16M9 4v6m6 4v6','M4 12h1m6 0h1m6 0h1'];
+function icon(i){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(i==15?3:1.8)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'}
+const palette=['#3369f4','#8056ee','#009f85','#e67b24','#058ec0','#bc4db8'],types=['그래프','노브','막대'],colors=['블루','바이올렛','민트','오렌지','시안','핑크'],icons=['파형','칩','배터리','온도','레이어','폴드','화면','별'];
+const defs={
+fps:['앱 FPS','FPS',120,0,0,0,'화면 프레임'],cpu:['CPU 클럭','GHz',4,1,1,1,'최고 코어'],battery:['배터리','%',100,2,2,2,'잔량'],temp:['배터리 온도','°C',50,0,3,3,'배터리'],tilt:['기울기','°',180,1,4,4,'수평 기준'],fold:['폴드 각도','°',180,1,5,5,'힌지 센서'],ram:['메모리','%',100,2,0,1,'RAM 사용률'],gpu:['GPU 클럭','MHz',1200,0,1,6,'그래픽'],hz:['주사율','Hz',144,2,4,6,'디스플레이'],current:['배터리 전류','mA',5000,0,2,2,'순간 전류'],volt:['배터리 전압','V',5,1,0,2,'전압'],light:['조도','lx',1000,0,3,7,'주변 밝기'],pressure:['기압','hPa',1100,0,4,0,'대기압'],storage:['저장 공간','%',100,2,1,4,'데이터 영역']};
+const keys=Object.keys(defs),tabs=['대시보드','센서','기기 정보','위젯'],esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function read(k,d){try{return JSON.parse(localStorage.getItem('prism1'+k))??d}catch{return d}}
+function save(k,v){try{localStorage.setItem('prism1'+k,JSON.stringify(v))}catch{}}
+let order=read('order',keys.slice(0,6)),prefs=read('prefs',{}),night=read('night',false),tab=config?3:0,editing=false,paused=false,hot=false,t=0,hist={},data={v:{},info:{},sensors:[]},widget=config?JSON.parse(native.settings()):read('widget',['battery',1,2,2,0]);
+function style(k){return prefs[k]||defs[k].slice(3,6)}
+function sample(){
+ t+=.18;let w=Math.sin(t),b=Math.sin(t*2.6),a=Math.cos(t*.5);
+ return {name:'Prism Fold',v:{fps:Math.round(115+3*w+2*b),cpu:2.4+.48*b+.22*w,battery:82,temp:hot?46+w:34+1.8*w+b,tilt:24+14*a,fold:116+36*w,ram:62+3*b,gpu:540+95*b,hz:120,current:-620+210*w,volt:4.1,light:320+50*w,pressure:1013+a,storage:58},info:{'모델':'Prism Fold · 예시','CPU':'8 cores · arm64-v8a','GPU':'Demo GPU · OpenGL ES 3.2','RAM':'12 GB','배터리 상태':'양호 · 방전 중','충전 사이클':'162회','화면':'2208 × 1840 · 120 Hz'},location:'37.56650, 126.97800 · 예시 좌표',sensors:[['가속도계','X '+w.toFixed(2)+' · Y '+b.toFixed(2)+' · Z 9.76 m/s²'],['자이로스코프','0.04 · 0.01 · '+a.toFixed(2)+' rad/s'],['힌지 각도',(116+36*w).toFixed(1)+'°'],['조도',(320+50*w).toFixed(0)+' lx'],['기압',(1013+a).toFixed(1)+' hPa'],['근접 센서','5 cm']]}}
+function chart(k,s,id){
+ let [name,u,max]=defs[k],[type,c,i]=s,v=data.v[k],ok=Number.isFinite(v),r=ok?Math.min(1,Math.abs(v)/max):0;
+ let alert=ok&&(k=='temp'?v>=43:k=='battery'?v<15:['cpu','gpu','ram','storage','current'].includes(k)&&r>=.9);
+ let color=alert?'#ed415c':k=='temp'&&v>=38?'#ee8a18':palette[c],a=hist[k]||[],svg='',val=ok?+v.toFixed(['cpu','volt'].includes(k)?2:['temp','tilt','fold'].includes(k)?1:0):'—';
+ if(type==1){
+ let arc='M89 126A62 62 0 1 1 191 126';
+ svg='<g fill="none" stroke-linecap="round"><path d="'+arc+'" stroke="#8295bf33" stroke-width="13"/><path d="'+arc+'" pathLength="100" stroke="'+color+'" stroke-width="13" stroke-dasharray="'+r*100+' 100"/><path d="M102 117A46 46 0 1 1 178 117" stroke="#8190ae99" stroke-width="4" stroke-dasharray="1 7"/></g>';
+ }else if(type==2){
+ for(let j=0;j<32;j++)svg+='<rect x="'+(j*8.8)+'" y="77" width="6" height="62" rx="3" fill="'+(j<Math.round(32*r)?color:'#8192ac33')+'" opacity="'+(.58+j/77)+'"/>';
+ }else{
+ let pts=a.map((n,j)=>[280-(a.length-1-j)*7,142-78*Math.min(1,Math.abs(n)/max)]),p=pts[pts.length-1];
+ svg='<path stroke="#9badcf55" stroke-dasharray="3 5" d="M0 80h280M0 112h280M0 144h280"/>';
+ if(p&&ok)svg+='<defs><linearGradient id="g'+id+'" x2="0" y2="1"><stop stop-color="'+color+'" stop-opacity=".34"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><path d="M'+pts.join(' L')+'V154H'+pts[0][0]+'Z" fill="url(#g'+id+')"/><polyline points="'+pts.join(' ')+'" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" fill="none"/><circle cx="280" cy="'+p[1]+'" r="5" fill="'+color+'" stroke="white" stroke-width="2"/>';
+ }
+ return '<div class="plot '+(type==1?'dial':'')+'"><svg viewBox="'+(type==1?'57 0 166 155':'0 0 280 155')+'" preserveAspectRatio="'+(type==1?'xMidYMid meet':'none')+'">'+svg+'</svg><div class="num" '+(alert?'style="color:'+color+'"':'')+'>'+val+'<i>'+u+'</i></div></div><div class="row foot"><span>'+(!ok?'미지원 · 대기':alert?'주의 구간':defs[k][6])+'</span><strong style="--c:'+color+'">'+(ok?(type==0?'최근 '+a.length+'회':Math.round(r*100)+'%'):'—')+'</strong></div>'
+}
+function card(k,s,id){
+ return '<article tabindex="0" role="button" aria-label="'+defs[k][0]+' 편집" onkeydown="if(event.key===\'Enter\')this.click()" onclick="'+(id=='preview'?'document.querySelector(\'#metric\').focus()':'custom(\''+k+'\')')+'"><div class="row"><div class="title"><div class="ico" style="--c:'+palette[s[1]]+'">'+icon(s[2])+'</div><span>'+defs[k][0]+'</span></div>'+icon(15)+'</div><div id="c'+id+'"></div>'+(editing?'<div class="row edit" onclick="event.stopPropagation()"><button data-j="-1">←</button><button data-j="1">→</button><button data-j="0">숨김</button></div>':'')+'</article>'
+}
+function options(label,id,arr,v){return '<label>'+label+'<select id="'+id+'">'+arr.map((n,j)=>'<option value="'+j+'" '+(v==j?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'}
+function controls(s){return options('표시 방식','type',types,s[0])+options('강조색','color',colors,s[1])+options('아이콘','symbol',icons,s[2])}
+function selected(){return ['type','color','symbol'].map(x=>+$('#'+x).value)}
+function modal(title,html){$('#box').innerHTML='<div class="row"><h2>'+title+'</h2><button onclick="this.closest(\'dialog\').close()">닫기</button></div>'+html;$('#box').showModal()}
+function custom(k){modal(defs[k][0],controls(style(k))+'<button id="apply" class="wide primary">적용</button>');$('#apply').onclick=()=>{prefs[k]=selected();save('prefs',prefs);$('#box').close();render()}}
+function add(){modal('카드 선택','<div class="group wrap" style="margin-top:18px">'+keys.map(k=>'<button data-key="'+k+'" class="'+(order.includes(k)?'on':'')+'">'+defs[k][0]+'</button>').join('')+'</div>');document.querySelectorAll('[data-key]').forEach(el=>el.onclick=()=>{let k=el.dataset.key;order=order.includes(k)?order.filter(x=>x!=k):[...order,k];el.classList.toggle('on');save('order',order);render()})}
+function entries(rows){return rows.map(([k,v])=>'<div class="entry"><b>'+esc(k)+'</b><output>'+esc(v)+'</output></div>').join('')}
+function draw(){
+ if(tab==0)order.forEach(k=>$('#c'+k).innerHTML=chart(k,style(k),k));
+ if(tab==1){$('#loc').textContent=data.location||'위치 꺼짐';let term=$('#search').value.toLowerCase();$('#sensors').innerHTML=entries(data.sensors.filter(x=>x[0].toLowerCase().includes(term)))||'표시할 센서가 없습니다.'}
+ if(tab==2)$('#info').innerHTML=entries(Object.entries(data.info));
+ if(tab==3)$('#cpreview').innerHTML=chart(widget[0],widget.slice(1),'preview')
+}
+function render(){
+ document.body.className=night?'night':'';
+ $('#theme').innerHTML=icon(night?7:12);$('#mode').innerHTML=demo?(paused?'▷ 재생':'Ⅱ 일시정지'):'권한 설정';
+ $('nav').style.display=config?'none':'flex';
+ $('nav').innerHTML=tabs.map((n,j)=>'<button class="'+(j==tab?'on':'')+'" onclick="go('+j+')">'+icon([8,0,1,11][j])+n+'</button>').join('');
+ $('#heading').textContent=tabs[tab];$('#sub').innerHTML='<span class="dot"></span>'+esc(data.name||'Android')+' · '+(demo?'샘플 데이터':'기기 측정');
+ let btn=$('#action'),v=$('#view');btn.style.display=tab==0?'flex':'none';btn.innerHTML=icon(14)+(editing?'완료':'편집');btn.onclick=()=>{editing=!editing;render()};
+ if(tab==0){
+ v.innerHTML=(editing||!order.length?'<div class="group wrap" style="margin-bottom:14px"><button onclick="add()">＋ 카드 선택</button><button onclick="order=keys.slice();save(\'order\',order);render()">전체 표시</button><small>화살표로 순서를 바꾸세요.</small></div>':'')+'<div id="grid">'+order.map(k=>card(k,style(k),k)).join('')+'</div><div class="row wrap" style="margin-top:20px"><p>카드를 눌러 그래프와 아이콘을 바꿔 보세요.</p>'+(demo?'<button id="heat">'+(hot?'일반 온도':'고온 시뮬레이션')+'</button>':'')+'</div>';
+ document.querySelectorAll('#grid article').forEach((el,j)=>el.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{let d=+b.dataset.j;if(!d)order.splice(j,1);else if(order[j+d])[order[j],order[j+d]]=[order[j+d],order[j]];save('order',order);render()}));
+ if(demo)$('#heat').onclick=()=>{hot=!hot;data=sample();render()}
+ }else if(tab==1){
+ v.innerHTML='<div class="list glass"><h2>위치</h2><div class="entry" id="loc"></div>'+(demo?'':'<button onclick="Prism.gps()">위치 측정 켜기 / 끄기</button>')+'</div><div class="list glass"><h2>센서 목록 · '+data.sensors.length+'</h2><input id="search" placeholder="센서명 또는 유형 검색"><div id="sensors"></div></div>';$('#search').oninput=draw
+ }else if(tab==2)v.innerHTML='<div class="glass list" id="info"></div>';
+ else{
+ v.innerHTML='<div class="glass list" style="max-width:540px;margin:auto"><div id="preview"></div><p>홈 화면 위젯 미리보기 · 실제 위젯에는 측정 시각이 표시됩니다.</p>'+options('측정 항목','metric',keys.map(k=>defs[k][0]),keys.indexOf(widget[0]))+controls(widget.slice(1))+options('배경','bg',['글래스','미드나이트'],widget[4])+'<button id="pin" class="primary wide">'+(demo?'샘플 설정 저장':config?'위젯 적용':'홈 화면에 추가')+'</button><p id="feedback" style="margin-top:12px">센서와 FPS는 앱에서 마지막으로 측정한 값입니다.</p></div>';
+ function preview(){let k=widget[0];$('#preview').className=widget[4]?'night':'';$('#preview').innerHTML=card(k,widget.slice(1),'preview');$('#preview article').style.cssText='background-color:var(--base);color:var(--ink)';draw()}
+ v.querySelectorAll('select').forEach(el=>el.onchange=()=>{widget=[keys[$('#metric').value],...selected(),+$('#bg').value];preview()});preview();
+ $('#pin').onclick=()=>{save('widget',widget);$('#feedback').textContent=demo?'이 브라우저에 저장했습니다.':native.pin(JSON.stringify(widget))}
+ }
+ draw()
+}
+function go(j){tab=j;editing=false;render();scrollTo(0,0)}
+$('#theme').onclick=()=>{night=!night;save('night',night);render()};
+$('#mode').onclick=()=>{if(demo){paused=!paused;render()}else modal('선택 권한','<p>위치는 센서 탭에서 별도로 켤 수 있습니다.</p><br><div class="group wrap"><button onclick="Prism.allow(0)">걸음 수</button><button onclick="Prism.allow(1)">신체 센서</button><button onclick="Prism.allow(2)">앱 설정</button></div>')};
+function tick(){if(paused)return;data=demo?sample():JSON.parse(native.snapshot());for(let k of keys)if(Number.isFinite(data.v[k])){let a=hist[k]||(hist[k]=[]);a.push(data.v[k]);if(a.length>41)a.shift()}}
+if(demo)for(let n=0;n<40;n++)tick();tick();render();setInterval(()=>{tick();draw()},600);
+</script></html>

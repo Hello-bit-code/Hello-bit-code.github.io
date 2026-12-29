@@ -1,0 +1,113 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>현장위치 · 가상 현장 체험</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#17263f;font:15px/1.5 system-ui,sans-serif;letter-spacing:-.035em}button,input{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer;background:white;border:1px solid #dce2ed;border-radius:10px;padding:9px 14px;font-weight:650;transition:background .15s}button:hover{background:#edf2ff}button:focus-visible{outline:3px solid #6a95ff}button:disabled{cursor:default;color:#757e8f}header,.row,nav,footer,button.person,.brand{display:flex;align-items:center;gap:10px}header{background:#fff;border-bottom:1px solid #dee4ef;padding:15px max(4%,(100% - 1350px)/2);justify-content:space-between}.brand{font-weight:850;font-size:21px;letter-spacing:-.06em}.brand svg{width:33px;height:33px}em{font-style:normal;color:#315bb9;background:#ecf1ff;font-weight:700;font-size:12px;padding:4px 8px;border-radius:6px;letter-spacing:0}nav{background:#edf1f6;gap:0;padding:4px;border-radius:12px}nav button{background:none;border:none;padding:7px 16px;color:#64728a;font-size:14px}nav .on{background:white;color:#235ada;box-shadow:0 1px 5px #1e355d20}main{max-width:1400px;width:94%;margin:24px auto}h1,h2,p{margin:0}h1{font-size:25px;letter-spacing:-.065em}h2{font-size:18px}.push{margin-left:auto}small,p,footer{font-size:13px;color:#5c6d85}section,aside{border-radius:18px;border:1px solid #dae1ec;background:#fff;overflow:hidden;min-width:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin:18px 0 12px}.bar{padding:16px 18px}.bar button{padding:7px 11px;font-size:13px}.light{color:#007657;background:#dcf6eb}.blue{background:#2758d9;color:white;border-color:#2758d9}.blue:hover{background:#1143bf}.code{font-variant-numeric:tabular-nums;letter-spacing:2px;color:#2456cb;font-size:20px}#stage{background:#edf2f7;position:relative;overflow:hidden;height:clamp(400px,58vh,740px);touch-action:none;cursor:grab;border-block:1px solid #dbe4ef}#scene{position:absolute;transform-origin:0 0;width:900px;height:620px}#art{display:block;width:100%;height:100%}#points{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;width:17px;height:17px;border:3px solid white;background:var(--color);box-shadow:0 0 0 7px #135bde20,0 2px 5px #0b376150;pointer-events:auto}.pin span{position:absolute;white-space:nowrap;left:50%;bottom:20px;transform:translateX(-50%);padding:4px 9px;background:var(--color);border-radius:7px;box-shadow:0 2px 6px #182a4636;font-size:13px;color:white;line-height:1.4}.pin span:after{content:"";position:absolute;top:100%;left:calc(50% - 5px);border:5px solid transparent;border-top-color:var(--color)}.pin.chosen{z-index:2;outline:2px solid var(--color);outline-offset:6px}.pin:hover{background:var(--color)}#tools{position:absolute;bottom:14px;right:14px;display:grid;gap:4px}#tools button{width:40px;height:40px;padding:0;font-size:22px;box-shadow:0 2px 5px #19325c08}#scale{position:absolute;bottom:16px;left:16px;background:#ffffffdb;border-radius:6px;padding:4px 9px;display:flex;align-items:center;gap:8px;font-size:12px}#size{height:6px;border:solid #374d6a;border-width:0 1px 2px}#detail{padding:16px 18px;min-height:78px}#detail p{margin-top:4px}.badge{flex-shrink:0;background:#e8efff;color:#2657d4;font-weight:800;display:grid;place-items:center;width:39px;height:39px;border-radius:13px}.person{width:100%;text-align:left;border:1px solid transparent;padding:12px 10px;background:none}.person.sel{background:#f1f5ff;border-color:#c4d5ff}.person small{display:block;font-size:12px}.person .push{font-size:12px;font-weight:600}.green{color:#008265}.orange{color:#ad580c}aside{padding:18px}.sub{padding:12px 0;line-height:1.65}#request{background:#f1f5ff;border:1px solid #d8e4ff;margin:14px 0;border-radius:13px;padding:14px}#request p{margin:4px 0 11px}#request button{padding:7px 12px;font-size:14px}#request .row{justify-content:space-between}#people{max-height:54vh;overflow:auto;margin-top:7px}#request input{border:1px solid #a4b7d9;border-radius:10px;padding:9px 11px;max-width:100%;width:100%;margin-bottom:10px}footer{padding:0 2px;gap:6px;flex-wrap:wrap}footer button{font-size:13px;background:transparent}.off{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:12px}#stage{height:55vw;min-height:320px}#people{max-height:none}.person{padding:9px 8px}}@media(max-width:540px){header{padding:12px;gap:4px}.brand{font-size:18px;gap:6px}.brand svg{width:27px}nav button{padding:6px 10px;font-size:13px}main{margin:15px auto}.layout{margin:12px 0}h1{font-size:20px}h2{font-size:16px}.bar,#detail,aside{padding:12px}.bar{gap:6px}.code{font-size:16px}.pin span{font-size:11px;bottom:17px;padding:3px 6px}.pin{width:14px;height:14px;border-width:2px}#tools{right:7px;bottom:8px}#tools button{width:32px;height:32px;font-size:18px}#scale{bottom:8px;left:7px;font-size:10px}.bar button{font-size:12px;padding:6px 8px}footer{font-size:12px}.extra{display:none}#detail{min-height:70px}#detail p{font-size:12px}}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2358dc"/><path stroke="#fff" fill="none" stroke-width="2" d="M18 5v7m0 12v7M5 18h7m12 0h7M8 18a10 10 0 1 0 20 0a10 10 0 1 0-20 0"/><circle cx="18" cy="18" r="3" fill="#fff"/></svg>현장위치<em>체험판</em></div><nav><button class="on" id="admin">관리자</button><button id="worker">작업자</button></nav></header>
+<main>
+<div class="row"><div><h1>한빛 신축 현장</h1><p>가상 현장 · GPS 사용 안 함</p></div><div class="push"><small>샘플 현장 번호</small><div class="code">582391</div></div></div>
+<div class="layout">
+<section><div class="bar row"><h2>1층 배치도</h2><em id="tag" class="light">모의 이동</em><button class="push" id="pause">일시정지</button><button id="fit">전체 보기</button></div>
+<div id="stage"><div id="scene">
+<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="가상 도면, 북쪽 두 개 동과 남쪽 자재동, 현장 사무실, 정문">
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#d6e0ea" fill="none"/></pattern>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#9daec0"/></pattern>
+<pattern id="park" width="32" height="50" patternUnits="userSpaceOnUse"><path d="M0 0v49" stroke="white" stroke-width="3"/></pattern>
+<g id="tree"><circle r="11" fill="#cde5d2" stroke="#96bda3"/><path d="M-6 0H6M0-6V6" stroke="#8ab79a"/></g>
+<g id="stair" stroke="#8195aa" stroke-width="1"><rect width="42" height="44" fill="white"/><path d="M0 5H42M0 10H42M0 15H42M0 20H42M0 25H42M0 30H42M0 35H42M0 40H42"/></g>
+<g id="building"><rect x="5" y="6" width="300" height="168" fill="#b5c5d5"/><rect width="300" height="168" stroke="#516a87" stroke-width="3" fill="#fbfdff"/><path d="M0 64H80V0M80 64H130V0M172 0V64H300M232 0V64M0 110H65V168M65 110H130V168M172 168V110H300M232 110V168" stroke="#849ab1" stroke-width="2" fill="none"/><path d="M0 86H300M150 0V168" stroke-dasharray="7 3" stroke="#b8c8db"/><use href="#stair" x="3" y="117"/><use href="#stair" x="254" y="3"/><g fill="#516a87"><rect width="7" height="7"/><rect x="76" y="60" width="7" height="7"/><rect x="228" y="60" width="7" height="7"/><rect x="228" y="106" width="7" height="7"/><rect x="60" y="106" width="7" height="7"/></g><path d="M16 64h24m58 0h17m78 0h18m50 0h25M80 110h23m86 0h19m39 0h23M130 168h42" stroke="#fff" stroke-width="5"/></g>
+</defs>
+<rect width="900" height="620" fill="#ecf2f7"/><rect width="900" height="620" fill="url(#grid)"/>
+<path d="M56 38H835L867 71V565H55Z" fill="#e3efe7" stroke="#91a5b9" stroke-width="1.8" stroke-dasharray="9 4"/>
+<path d="M457 609V295M100 295H820M456 506H805V295" fill="none" stroke="#cbd6df" stroke-width="65" stroke-linejoin="round"/>
+<path d="M457 609V295M100 295H820M456 506H805V295" fill="none" stroke="white" stroke-width="2" stroke-dasharray="15 11"/>
+<use href="#building" x="103" y="73"/><use href="#building" x="505" y="73"/>
+<g fill="#526981" text-anchor="middle" font-size="20" font-weight="700"><text x="253" y="166">101동</text><text x="655" y="166">102동</text></g>
+<rect x="101" y="350" width="298" height="173" fill="#fff8ec" stroke="#967f5a" stroke-width="2"/>
+<g fill="url(#hatch)" stroke="#a99573"><rect x="120" y="370" width="100" height="40"/><rect x="120" y="458" width="100" height="45"/><rect x="280" y="370" width="100" height="40"/><rect x="280" y="458" width="100" height="45"/></g>
+<rect x="515" y="350" width="236" height="100" fill="#f9fbff" stroke="#516a87" stroke-width="2"/><path d="M570 350V450M697 350V450M697 400H751M515 400H570" stroke="#91a6b7" fill="none" stroke-width="2"/>
+<g fill="#4d647c" font-size="19" font-weight="700" text-anchor="middle"><text x="250" y="443">자재동</text><text x="631" y="408">현장 사무실</text><text x="455" y="598">정문</text><text x="617" y="302" font-size="15">현장 진입로</text></g>
+<g id="trees"></g><g stroke="#8b9cb0" fill="none"><path d="M102 56H805M102 49v14M403 49v14M505 49v14M805 49v14M85 73V247M79 73h12M79 247h12M85 350V523M79 350h12M79 523h12"/></g>
+<g fill="#6d7f95" font-size="12" text-anchor="middle"><text x="253" y="52">30,000</text><text x="655" y="52">30,000</text><text x="456" y="52">10,200</text><text x="72" y="170" transform="rotate(-90 72 170)">17,400</text></g>
+<g transform="translate(862 35)"><text y="-14" text-anchor="middle" font-weight="800" fill="#263956">N</text><path d="M0-6L10 21L0 14L-10 21Z" fill="#344d71"/><path d="M0-6V14L-10 21Z" fill="#7296bf"/></g>
+</svg></div>
+<div id="points"></div><div id="tools"><button id="plus" aria-label="확대">+</button><button id="minus" aria-label="축소">−</button></div><div id="scale"><span id="size"></span>10 m</div></div>
+<div id="detail" class="row"></div></section>
+<aside><div class="row"><h2 id="heading">현장 인원</h2><em class="push" id="count"></em></div><div id="request"></div><div id="people"></div></aside>
+</div>
+<footer>모든 이름과 위치는 가상입니다.<span class="extra">실제 현장에 연결되지 않습니다.</span><button class="push" id="reset">처음부터</button></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),area=$('stage')
+for(let i=0;i<16;i++)$('trees').insertAdjacentHTML('beforeend','<use href="#tree" x="'+(i<8?120+i*37:518+(i-8)*37)+'" y="544"/>')
+const names=['김민수','이서연','박준호','정다은','오지훈','한유진']
+const paths=[[[150,148],[208,148],[208,210]],[[570,193],[620,193],[620,217]],[[150,437],[220,437]],[[610,426],[668,426]],[[458,342],[458,435]],[[330,206],[330,150]]]
+const zones=['101동','102동','자재동','현장 사무실','진입로','101동']
+let role=0,state=1,chosen=-1,paused=false,t=0,last=0,k=1,x=0,y=0,base=1,follow=false
+function position(i){
+ const path=paths[i],u=(1-Math.cos(t*(.21+i*.02)+i*2))*.5*(path.length-1),a=Math.min(path.length-2,Math.floor(u)),f=u-a
+ return path[a].map((v,j)=>v+(path[a+1][j]-v)*f)
+}
+function ids(){return role?(state===2?[5]:[]):[0,1,2,3,4,...(state===2?[5]:[])]}
+function color(i){return i===5?'#00836b':i===chosen?'#163ca6':'#275ede'}
+function fit(){base=Math.min(area.clientWidth/900,area.clientHeight/620);k=base;x=(area.clientWidth-900*k)/2;y=(area.clientHeight-620*k)/2;follow=false;paint()}
+function zoom(f,u=area.clientWidth/2,v=area.clientHeight/2){
+ let a=Math.min(base*5,Math.max(base,k*f));x=u-(u-x)*a/k;y=v-(v-y)*a/k;k=a;paint()
+}
+function paint(){
+ if(follow&&chosen>=0){let [px,py]=position(chosen);x=area.clientWidth/2-px*k;y=area.clientHeight/2-py*k}
+ x=Math.min(Math.max(area.clientWidth-900*k,0),Math.max(Math.min(area.clientWidth-900*k,0),x))
+ y=Math.min(Math.max(area.clientHeight-620*k,0),Math.max(Math.min(area.clientHeight-620*k,0),y))
+ $('scene').style.transform='translate('+x+'px,'+y+'px) scale('+k+')'
+ $('size').style.width=100*k+'px'
+ for(const i of ids()){
+  const p=$('m'+i);if(!p)continue
+  const [px,py]=position(i);p.style.left=(x+px*k)+'px';p.style.top=(y+py*k)+'px'
+  p.style.setProperty('--color',color(i));p.classList.toggle('chosen',chosen===i)
+ }
+}
+function focusPerson(i){
+ chosen=i;follow=true;k=Math.max(k,base*1.85);render()
+ if(innerWidth<900)area.scrollIntoView({behavior:'smooth',block:'center'})
+}
+function switchView(r){role=r;chosen=-1;render();fit()}
+function decide(n){state=n;chosen=-1;render();fit()}
+function render(){
+ $('admin').className=role?'':'on';$('worker').className=role?'on':''
+ $('heading').textContent=role?'내 위치 공유':'현장 인원'
+ $('count').textContent=role?'한유진':ids().length+'명 접속'
+ $('points').innerHTML=ids().map(i=>'<button class="pin" id="m'+i+'" onclick="focusPerson('+i+')" aria-label="'+names[i]+' 위치"><span>'+(role?'나 · ':'')+names[i]+'</span></button>').join('')
+ $('people').innerHTML=role?'<p class="sub">작업자 화면에는 본인 위치만 표시됩니다. 관리자 화면으로 전환하면 같은 현장의 전체 인원을 확인할 수 있습니다.</p>':ids().map(i=>'<button class="person '+(chosen===i?'sel':'')+'" onclick="focusPerson('+i+')"><span class="badge">'+names[i][0]+'</span><span>'+names[i]+'<small>'+zones[i]+' · ±'+(3+i%3)+' m</small></span><span class="push green">● 수신 중</span></button>').join('')
+ const request=$('request')
+ if(role){
+  request.innerHTML=state===2?'<b>위치 공유 중</b><p>관리자가 내 위치를 보고 있습니다.</p><button onclick="decide(0)">공유 중지</button>':state===1?'<b>승인 대기 · 확인번호 7241</b><p>관리자에게 확인번호를 알려 주세요.</p><div class="row"><button onclick="decide(0)">취소</button><button class="blue" onclick="switchView(0)">관리자로 승인하기</button></div>':'<b>샘플 현장 참여</b><p>위에 표시된 6자리 번호를 입력하세요.</p><input id="join" inputmode="numeric" maxlength="6" placeholder="현장 번호"><button class="blue" id="apply">참여 요청</button><p id="error"></p>'
+  if($('apply'))$('apply').onclick=()=>{if($('join').value==='582391')decide(1);else $('error').textContent='샘플 번호 582391을 입력하세요.'}
+ }else{
+  request.innerHTML=state===1?'<div class="row"><b>승인 요청 · 한유진</b><em>1명</em></div><p>확인번호 7241이 일치하면 승인하세요.</p><div class="row"><button onclick="decide(0)">거절</button><button class="blue" id="approve" onclick="decide(2)">참여 승인</button></div>':state===2?'<b>한유진 님이 참여했습니다.</b><p>작업자 화면에서 내 위치를 확인해 보세요.</p><div class="row"><button onclick="decide(0)">해제</button><button class="blue" onclick="switchView(1)">작업자 보기</button></div>':'<b>승인 대기 없음</b><p>작업자 화면에서 참여 요청을 보낼 수 있습니다.</p><button onclick="switchView(1)">작업자 보기</button>'
+ }
+ $('detail').innerHTML=chosen<0?'<span class="badge">◎</span><div><strong>'+(role&&state!==2?'승인 후 위치가 표시됩니다':'이름표를 눌러 위치 확인')+'</strong><p>도면을 드래그하거나 두 손가락으로 확대해 보세요.</p></div>':'<span class="badge">'+names[chosen][0]+'</span><div><strong>'+names[chosen]+' · '+zones[chosen]+'</strong><p>모의 위치 · 오차 ±'+(3+chosen%3)+' m</p></div><button class="push" onclick="chosen=-1;render();fit()">선택 해제</button>'
+ $('tag').textContent=paused?'일시정지':'모의 이동';$('pause').textContent=paused?'재생':'일시정지';paint()
+}
+$('admin').onclick=()=>switchView(0);$('worker').onclick=()=>switchView(1)
+$('pause').onclick=()=>{paused=!paused;$('tag').textContent=paused?'일시정지':'모의 이동';$('pause').textContent=paused?'재생':'일시정지'}
+$('reset').onclick=()=>{state=1;t=0;paused=false;switchView(0)}
+$('plus').onclick=()=>zoom(1.4);$('minus').onclick=()=>zoom(1/1.4);$('fit').onclick=()=>{chosen=-1;render();fit()}
+let pointers=new Map(),dist=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
+area.onpointerdown=e=>{if(e.target.closest('button'))return;area.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})}
+area.onpointermove=e=>{
+ const old=pointers.get(e.pointerId);if(!old)return
+ follow=false;const d=pointers.size===2?dist():0
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(d){const r=area.getBoundingClientRect(),[a,b]=[...pointers.values()];zoom(dist()/d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top)}
+ else{x+=e.clientX-old.x;y+=e.clientY-old.y;paint()}
+}
+area.onlostpointercapture=area.onpointercancel=area.onpointerup=e=>pointers.delete(e.pointerId)
+area.onwheel=e=>{e.preventDefault();follow=false;const r=area.getBoundingClientRect();zoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)}
+function step(now){if(last&&!paused)t+=Math.min(now-last,100)/1000;last=now;if(!paused)paint();requestAnimationFrame(step)}
+new ResizeObserver(fit).observe(area);render();fit();requestAnimationFrame(step)
+</script></body></html>

@@ -207,13 +207,13 @@ window.FieldLive=(()=>{
   if(web&&credentials||!web&&(session||lan))return msg('기존 팀 연결을 먼저 종료하세요.')
   if(!web&&!person)return profile(true)
   if(!web&&admin&&!adminAllowed())return
-  const intro=admin?'<p>설정 파일로 배포한 관리자 연결 정보를 입력하세요. 같은 키를 사용한 관리자 기기는 기존 현장에 함께 접속합니다.</p><input id="fkey" type="password" autocomplete="off" placeholder="관리자 연결 정보"><p>작업자 이름과 요청 화면의 확인번호를 대조한 뒤 승인하세요. 도면은 기기에서만 열립니다.</p>'+btn('현장 개설 · 접속','start(true)','go'):
-   '<p>첫 참여 시 관리자가 보낸 초대 정보를 붙여넣으세요. 다음부터 같은 서버라면 6자리만 입력하세요.</p><input id="fcode" maxlength="180" placeholder="초대 정보 또는 6자리 번호">'+
+  const intro=admin?'<p>배포할 때 만든 관리자 연결 정보를 입력하세요. 같은 키를 사용한 관리자 기기는 기존 현장에 함께 접속합니다.</p><input id="fkey" type="password" autocomplete="off" placeholder="관리자 연결 정보"><p>작업자 이름과 요청 화면의 확인번호를 대조한 뒤 승인하세요. 도면은 기기에서만 열립니다.</p>'+btn('현장 개설 · 접속','start(true)','go'):
+   '<p>6자리 현장 번호를 입력하세요. 기본 서버가 등록되지 않았다면 관리자가 보낸 초대 정보 전체를 붙여넣으세요.</p><input id="fcode" maxlength="180" placeholder="초대 정보 또는 6자리 번호">'+
    (web?'<input id="fname" maxlength="16" placeholder="이름 또는 별명">':'')+
    '<p>승인 후 이름, GPS 좌표·오차, 측정 경과 시간, 열린 도면의 식별값과 페이지를 Cloudflare를 통해 관리자에게만 공유합니다. 도면 파일은 전송하지 않습니다. '+(web?'위치를 보내는 동안 이 탭을 열어 두세요.':'화면을 꺼도 전송을 시도합니다.')+'</p>'+btn('참여 정보 확인','start(false)','go')
   dlg(admin?'인터넷 현장 관리':'현장 참여',intro)
  }
- function start(admin){
+ async function start(admin){
   if(s)return
   if(admin&&!web&&!adminAllowed())return
   let host,code,key,name
@@ -222,9 +222,19 @@ window.FieldLive=(()=>{
    if(!hostRE.test(host)||!/^([a-f0-9]{64})$/.test(key)||a.length!==2)return errField('관리자 연결 정보 전체를 확인하세요.')
    get('fkey').value=''
   }else{
-   const a=get('fcode').value.trim().split('|');host=a.length===1?lastHost:a[0];code=a.at(-1)
+   const field=get('fcode'),value=field.value.trim(),a=value.split('|');host=a[0];code=a.at(-1)
+   if(a.length===1&&/^\d{6}$/.test(code)){
+    errField('현장 서버 확인 중…')
+    host=lastHost
+    try{
+     const r=await fetch('https://hello-bit-code.github.io/sitepoint-admin/server.txt',{credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(6000)})
+     if(r.ok){const address=(await r.text()).trim();if(hostRE.test(address))host=address}
+    }catch{}
+    if(s||get('fcode')!==field||field.value.trim()!==value||!get(web?'modal':'sheet').open)return
+    errField('')
+   }
    name=web?get('fname').value.trim():person
-   if(!hostRE.test(host)||!/^\d{6}$/.test(code)||a.length>2||!name)return errField('처음에는 초대 정보 전체와 이름이 필요합니다.')
+   if(!hostRE.test(host)||!/^\d{6}$/.test(code)||a.length>2||!name)return errField('이름과 번호를 확인하세요. 서버가 미등록이면 초대 정보 전체를 입력하세요.')
    if(!confirm(host+' · '+code+'\n관리자가 보낸 주소와 일치합니까? 승인 후 위치 공유에 동의하시면 확인을 누르세요.'))return
    if(!web&&!active)$('gps').click()
    if(!web&&!active)return errField('GPS를 켜세요.')
@@ -379,7 +389,7 @@ window.FieldLive=(()=>{
  }
  function leave(){if(!s?.admin)send({op:'leave'});finish()}
  function end(){if(s?.ready&&confirm('모든 작업자의 위치 공유를 종료할까요?'))send({op:'end'})}
- if(web)get('fieldWeb').onclick=()=>s?panel():dlg('인터넷 현장',btn('관리자 · 개설 및 접속','menu(true)','go')+btn('작업자 · 참여','menu(false)')+'<p>100명용 중계 서버를 처음 사용하려면 현장 관리자가 무료 배포 설정을 완료해야 합니다.</p>')
+ if(web)get('fieldWeb').onclick=()=>s?panel():dlg('인터넷 현장',btn('관리자 · 개설 및 접속','menu(true)','go')+btn('작업자 · 참여','menu(false)')+'<p><a href="./setup.html" rel="noopener" target="_blank">처음 사용하시나요? 스마트폰으로 서버 설정하기 ↗</a></p>')
  setInterval(tick,1000)
  return {groups,menu,panel,copy,focus,action,end,leave,start,tick,rosterWeb,running:()=>!!s,admin:()=>!!s?.admin,redraw:()=>{if(s?.admin)paint()}}
 })()

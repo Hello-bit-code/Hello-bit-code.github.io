@@ -3,8 +3,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'">
 <title>현장위치 · 가상 현장 체험</title><link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#17263f;font:15px/1.5 system-ui,sans-serif;letter-spacing:-.035em}button,input{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer;background:white;border:1px solid #dce2ed;border-radius:10px;padding:9px 14px;font-weight:650;transition:background .15s}button:hover{background:#edf2ff}button:focus-visible{outline:3px solid #6a95ff}button:disabled{cursor:default;color:#757e8f}header,.row,nav,footer,button.person,.brand{display:flex;align-items:center;gap:10px}header{background:#fff;border-bottom:1px solid #dee4ef;padding:15px max(4%,(100% - 1350px)/2);justify-content:space-between}.brand{font-weight:850;font-size:21px;letter-spacing:-.06em}.brand svg{width:33px;height:33px}em{font-style:normal;color:#315bb9;background:#ecf1ff;font-weight:700;font-size:12px;padding:4px 8px;border-radius:6px;letter-spacing:0}nav{background:#edf1f6;gap:0;padding:4px;border-radius:12px}nav button{background:none;border:none;padding:7px 16px;color:#64728a;font-size:14px}nav .on{background:white;color:#235ada;box-shadow:0 1px 5px #1e355d20}main{max-width:1400px;width:94%;margin:24px auto}h1,h2,p{margin:0}h1{font-size:25px;letter-spacing:-.065em}h2{font-size:18px}.push{margin-left:auto}small,p,footer{font-size:13px;color:#5c6d85}section,aside{border-radius:18px;border:1px solid #dae1ec;background:#fff;overflow:hidden;min-width:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin:18px 0 12px}.bar{padding:16px 18px}.bar button{padding:7px 11px;font-size:13px}.light{color:#007657;background:#dcf6eb}.blue{background:#2758d9;color:white;border-color:#2758d9}.blue:hover{background:#1143bf}.code{font-variant-numeric:tabular-nums;letter-spacing:2px;color:#2456cb;font-size:20px}#stage{background:#edf2f7;position:relative;overflow:hidden;height:clamp(400px,58vh,740px);touch-action:none;cursor:grab;border-block:1px solid #dbe4ef}#scene{position:absolute;transform-origin:0 0;width:900px;height:620px}#art{display:block;width:100%;height:100%}#points{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;width:17px;height:17px;border:3px solid white;background:var(--color);box-shadow:0 0 0 7px #135bde20,0 2px 5px #0b376150;pointer-events:auto}.pin span{position:absolute;white-space:nowrap;left:50%;bottom:20px;transform:translateX(-50%);padding:4px 9px;background:var(--color);border-radius:7px;box-shadow:0 2px 6px #182a4636;font-size:13px;color:white;line-height:1.4}.pin span:after{content:"";position:absolute;top:100%;left:calc(50% - 5px);border:5px solid transparent;border-top-color:var(--color)}.pin.chosen{z-index:2;outline:2px solid var(--color);outline-offset:6px}.pin:hover{background:var(--color)}#tools{position:absolute;bottom:14px;right:14px;display:grid;gap:4px}#tools button{width:40px;height:40px;padding:0;font-size:22px;box-shadow:0 2px 5px #19325c08}#scale{position:absolute;bottom:16px;left:16px;background:#ffffffdb;border-radius:6px;padding:4px 9px;display:flex;align-items:center;gap:8px;font-size:12px}#size{height:6px;border:solid #374d6a;border-width:0 1px 2px}#detail{padding:16px 18px;min-height:78px}#detail p{margin-top:4px}.badge{flex-shrink:0;background:#e8efff;color:#2657d4;font-weight:800;display:grid;place-items:center;width:39px;height:39px;border-radius:13px}.person{width:100%;text-align:left;border:1px solid transparent;padding:12px 10px;background:none}.person.sel{background:#f1f5ff;border-color:#c4d5ff}.person small{display:block;font-size:12px}.person .push{font-size:12px;font-weight:600}.green{color:#008265}.orange{color:#ad580c}aside{padding:18px}.sub{padding:12px 0;line-height:1.65}#request{background:#f1f5ff;border:1px solid #d8e4ff;margin:14px 0;border-radius:13px;padding:14px}#request p{margin:4px 0 11px}#request button{padding:7px 12px;font-size:14px}#request .row{justify-content:space-between}#people{max-height:54vh;overflow:auto;margin-top:7px}#request input{border:1px solid #a4b7d9;border-radius:10px;padding:9px 11px;max-width:100%;width:100%;margin-bottom:10px}footer{padding:0 2px;gap:6px;flex-wrap:wrap}footer button{font-size:13px;background:transparent}.off{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#17263f;font:15px/1.5 system-ui,sans-serif;letter-spacing:-.035em}button,input{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer;background:white;border:1px solid #dce2ed;border-radius:10px;padding:9px 14px;font-weight:650;transition:background .15s}button:hover{background:#edf2ff}button:focus-visible{outline:3px solid #6a95ff}button:disabled{cursor:default;color:#757e8f}header,.row,nav,footer,button.person,.brand{display:flex;align-items:center;gap:10px}header{background:#fff;border-bottom:1px solid #dee4ef;padding:15px max(4%,(100% - 1350px)/2);justify-content:space-between}.brand{font-weight:850;font-size:21px;letter-spacing:-.06em}.brand svg{width:33px;height:33px}em{font-style:normal;color:#315bb9;background:#ecf1ff;font-weight:700;font-size:12px;padding:4px 8px;border-radius:6px;letter-spacing:0}nav{background:#edf1f6;gap:0;padding:4px;border-radius:12px}nav button{background:none;border:none;padding:7px 16px;color:#64728a;font-size:14px}nav .on{background:white;color:#235ada;box-shadow:0 1px 5px #1e355d20}main{max-width:1400px;width:94%;margin:24px auto}h1,h2,p{margin:0}h1{font-size:25px;letter-spacing:-.065em}h2{font-size:18px}.push{margin-left:auto}small,p,footer{font-size:13px;color:#5c6d85}section,aside{border-radius:18px;border:1px solid #dae1ec;background:#fff;overflow:hidden;min-width:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin:18px 0 12px}.bar{padding:16px 18px}.bar button{padding:7px 11px;font-size:13px}.light{color:#007657;background:#dcf6eb}.blue{background:#2758d9;color:white;border-color:#2758d9}.blue:hover{background:#1143bf}.code{font-variant-numeric:tabular-nums;letter-spacing:2px;color:#2456cb;font-size:20px}#stage{background:#edf2f7;position:relative;overflow:hidden;height:clamp(400px,58vh,740px);touch-action:none;cursor:grab;border-block:1px solid #dbe4ef}#scene{position:absolute;transform-origin:0 0;width:900px;height:620px}#art{display:block;width:100%;height:100%}#points{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;width:17px;height:17px;border:3px solid white;background:var(--color);box-shadow:0 0 0 7px #135bde20,0 2px 5px #0b376150;pointer-events:auto}.pin span{position:absolute;white-space:nowrap;left:50%;bottom:20px;transform:translateX(-50%);padding:4px 9px;background:var(--color);border-radius:7px;box-shadow:0 2px 6px #182a4636;font-size:13px;color:white;line-height:1.4}.pin span:after{content:"";position:absolute;top:100%;left:calc(50% - 5px);border:5px solid transparent;border-top-color:var(--color)}.pin span.below:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--color)}.pin.chosen{z-index:2;outline:2px solid var(--color);outline-offset:6px}.pin:hover{background:var(--color)}#tools{position:absolute;bottom:14px;right:14px;display:grid;gap:4px}#tools button{width:40px;height:40px;padding:0;font-size:22px;box-shadow:0 2px 5px #19325c08}#scale{position:absolute;bottom:16px;left:16px;background:#ffffffdb;border-radius:6px;padding:4px 9px;display:flex;align-items:center;gap:8px;font-size:12px}#size{height:6px;border:solid #374d6a;border-width:0 1px 2px}#detail{padding:16px 18px;min-height:78px}#detail p{margin-top:4px}.badge{flex-shrink:0;background:#e8efff;color:#2657d4;font-weight:800;display:grid;place-items:center;width:39px;height:39px;border-radius:13px}.person{width:100%;text-align:left;border:1px solid transparent;padding:12px 10px;background:none}.person.sel{background:#f1f5ff;border-color:#c4d5ff}.person small{display:block;font-size:12px}.person .push{font-size:12px;font-weight:600}.green{color:#008265}.orange{color:#ad580c}aside{padding:18px}.sub{padding:12px 0;line-height:1.65}#request{background:#f1f5ff;border:1px solid #d8e4ff;margin:14px 0;border-radius:13px;padding:14px}#request p{margin:4px 0 11px}#request button{padding:7px 12px;font-size:14px}#request .row{justify-content:space-between}#people{max-height:54vh;overflow:auto;margin-top:7px}#request input{border:1px solid #a4b7d9;border-radius:10px;padding:9px 11px;max-width:100%;width:100%;margin-bottom:10px}footer{padding:0 2px;gap:6px;flex-wrap:wrap}footer button{font-size:13px;background:transparent}.off{display:none!important}
 @media(max-width:900px){.layout{grid-template-columns:1fr;gap:12px}#stage{height:55vw;min-height:320px}#people{max-height:none}.person{padding:9px 8px}}@media(max-width:540px){header{padding:12px;gap:4px}.brand{font-size:18px;gap:6px}.brand svg{width:27px}nav button{padding:6px 10px;font-size:13px}main{margin:15px auto}.layout{margin:12px 0}h1{font-size:20px}h2{font-size:16px}.bar,#detail,aside{padding:12px}.bar{gap:6px}.code{font-size:16px}.pin span{font-size:11px;bottom:17px;padding:3px 6px}.pin{width:14px;height:14px;border-width:2px}#tools{right:7px;bottom:8px}#tools button{width:32px;height:32px;font-size:18px}#scale{bottom:8px;left:7px;font-size:10px}.bar button{font-size:12px;padding:6px 8px}footer{font-size:12px}.extra{display:none}#detail{min-height:70px}#detail p{font-size:12px}}
+#stage:not(.names) .pin span{display:none}#stage:not(.names) .pin{width:11px;height:11px;border-width:2px;box-shadow:0 0 0 3px #135bde18}#stage:not(.names) .pin:after{content:"";position:absolute;inset:-9px}
+#areas{position:absolute;inset:0;pointer-events:none}#areas span{position:absolute;background:#ffffffee;border-radius:6px;padding:2px 6px;border:1px solid #93acc7;white-space:nowrap;font-weight:750;font-size:14px;transform:translate(-50%,-50%);color:#244462}#stage.zones #art .printNames{visibility:hidden}#stage.zones #buildings{fill:#eff8ff}.level{display:flex;gap:4px;align-items:center;justify-content:center;position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#fff;padding:3px;border-radius:10px;box-shadow:0 2px 9px #213c561a;white-space:nowrap}.level button{padding:4px 10px;font-size:12px;border:0;background:white;color:#465e78}.level .active{background:#244fc6;color:white}
 </style></head>
 <body>
 <header><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2358dc"/><path stroke="#fff" fill="none" stroke-width="2" d="M18 5v7m0 12v7M5 18h7m12 0h7M8 18a10 10 0 1 0 20 0a10 10 0 1 0-20 0"/><circle cx="18" cy="18" r="3" fill="#fff"/></svg>현장위치<em>체험판</em></div><nav><button class="on" id="admin">관리자</button><button id="worker">작업자</button></nav></header>
@@ -27,16 +29,16 @@
 <path d="M457 609V295M100 295H820M456 506H805V295" fill="none" stroke="#cbd6df" stroke-width="65" stroke-linejoin="round"/>
 <path d="M457 609V295M100 295H820M456 506H805V295" fill="none" stroke="white" stroke-width="2" stroke-dasharray="15 11"/>
 <use href="#building" x="103" y="73"/><use href="#building" x="505" y="73"/>
-<g fill="#526981" text-anchor="middle" font-size="20" font-weight="700"><text x="253" y="166">101동</text><text x="655" y="166">102동</text></g>
+<g class="printNames" fill="#526981" text-anchor="middle" font-size="20" font-weight="700"><text x="253" y="166">101동</text><text x="655" y="166">102동</text></g>
 <rect x="101" y="350" width="298" height="173" fill="#fff8ec" stroke="#967f5a" stroke-width="2"/>
 <g fill="url(#hatch)" stroke="#a99573"><rect x="120" y="370" width="100" height="40"/><rect x="120" y="458" width="100" height="45"/><rect x="280" y="370" width="100" height="40"/><rect x="280" y="458" width="100" height="45"/></g>
 <rect x="515" y="350" width="236" height="100" fill="#f9fbff" stroke="#516a87" stroke-width="2"/><path d="M570 350V450M697 350V450M697 400H751M515 400H570" stroke="#91a6b7" fill="none" stroke-width="2"/>
-<g fill="#4d647c" font-size="19" font-weight="700" text-anchor="middle"><text x="250" y="443">자재동</text><text x="631" y="408">현장 사무실</text><text x="455" y="598">정문</text><text x="617" y="302" font-size="15">현장 진입로</text></g>
+<g class="printNames" fill="#4d647c" font-size="19" font-weight="700" text-anchor="middle"><text x="250" y="443">자재동</text><text x="631" y="408">현장 사무실</text><text x="455" y="598">정문</text><text x="617" y="302" font-size="15">현장 진입로</text></g>
 <g id="trees"></g><g stroke="#8b9cb0" fill="none"><path d="M102 56H805M102 49v14M403 49v14M505 49v14M805 49v14M85 73V247M79 73h12M79 247h12M85 350V523M79 350h12M79 523h12"/></g>
 <g fill="#6d7f95" font-size="12" text-anchor="middle"><text x="253" y="52">30,000</text><text x="655" y="52">30,000</text><text x="456" y="52">10,200</text><text x="72" y="170" transform="rotate(-90 72 170)">17,400</text></g>
 <g transform="translate(862 35)"><text y="-14" text-anchor="middle" font-weight="800" fill="#263956">N</text><path d="M0-6L10 21L0 14L-10 21Z" fill="#344d71"/><path d="M0-6V14L-10 21Z" fill="#7296bf"/></g>
 </svg></div>
-<div id="points"></div><div id="tools"><button id="plus" aria-label="확대">+</button><button id="minus" aria-label="축소">−</button></div><div id="scale"><span id="size"></span>10 m</div></div>
+<div id="areas"></div><div id="points"></div><div class="level"><button id="wide">도면</button><button id="zone">구역</button><button id="near">이름</button></div><div id="tools"><button id="plus" aria-label="확대">+</button><button id="minus" aria-label="축소">−</button></div><div id="scale"><span id="size"></span>10 m</div></div>
 <div id="detail" class="row"></div></section>
 <aside><div class="row"><h2 id="heading">현장 인원</h2><em class="push" id="count"></em></div><div id="request"></div><div id="people"></div></aside>
 </div>
@@ -59,15 +61,48 @@ function fit(){base=Math.min(area.clientWidth/900,area.clientHeight/620);k=base;
 function zoom(f,u=area.clientWidth/2,v=area.clientHeight/2){
  let a=Math.min(base*5,Math.max(base,k*f));x=u-(u-x)*a/k;y=v-(v-y)*a/k;k=a;paint()
 }
+const zoneData=[[103,73,300,168,'101동'],[505,73,300,168,'102동'],[101,350,298,173,'자재동'],[515,350,236,100,'현장 사무실'],[428,333,57,225,'진입로'],[428,564,57,50,'정문']]
+$('areas').innerHTML=zoneData.map(z=>'<span>'+z[4]+'</span>').join('')
+let oldGeometry=''
+function level(){
+ const geometry=[k,x,y,area.clientWidth,area.clientHeight].join(',')
+ if(geometry===oldGeometry)return
+ oldGeometry=geometry
+ const ratio=k/base
+ area.classList.toggle('zones',ratio>=1.2);area.classList.toggle('names',ratio>=1.75)
+ ;['wide','zone','near'].forEach((id,i)=>$(id).classList.toggle('active',i===(ratio<1.2?0:ratio<1.75?1:2)))
+ const boxes=[]
+ Array.from($('areas').children).forEach((tag,i)=>{
+  const [u,v,w,h,title]=zoneData[i],l=Math.max(0,x+u*k),r=Math.min(area.clientWidth,x+(u+w)*k),t0=Math.max(43,y+v*k),b=Math.min(area.clientHeight,y+(v+h)*k)
+  const bw=title.length*15+12
+  tag.hidden=ratio<1.2||r-l<bw||b-t0<32
+  if(!tag.hidden){
+   tag.style.left=(l+r)/2+'px';tag.style.top=t0+Math.min(26,(b-t0)/2)+'px'
+   boxes.push({l:(l+r-bw)/2,r:(l+r+bw)/2,t:t0,b:t0+41})
+  }
+ })
+ area._boxes=boxes
+}
 function paint(){
  if(follow&&chosen>=0){let [px,py]=position(chosen);x=area.clientWidth/2-px*k;y=area.clientHeight/2-py*k}
  x=Math.min(Math.max(area.clientWidth-900*k,0),Math.max(Math.min(area.clientWidth-900*k,0),x))
  y=Math.min(Math.max(area.clientHeight-620*k,0),Math.max(Math.min(area.clientHeight-620*k,0),y))
  $('scene').style.transform='translate('+x+'px,'+y+'px) scale('+k+')'
  $('size').style.width=100*k+'px'
+ level()
+ const boxes=[...(area._boxes||[]),{l:area.clientWidth/2-85,r:area.clientWidth/2+85,t:0,b:46}]
+
  for(const i of ids()){
   const p=$('m'+i);if(!p)continue
   const [px,py]=position(i);p.style.left=(x+px*k)+'px';p.style.top=(y+py*k)+'px'
+  if(k/base>=1.75){
+   const ax=x+px*k,ay=y+py*k,tag=p.firstChild
+   tag.hidden=true
+   for(const cy of [ay-32,ay+32]){
+    if(ax<29||ax>area.clientWidth-29||cy<14||cy>area.clientHeight-14||boxes.some(a=>ax+30>a.l&&ax-30<a.r&&cy+14>a.t&&cy-14<a.b))continue
+    tag.classList.toggle('below',cy>ay);tag.style.bottom=cy>ay?'auto':'18px';tag.style.top=cy>ay?'18px':'auto';tag.hidden=false;boxes.push({l:ax-30,r:ax+30,t:cy-14,b:cy+14});break
+   }
+  }
   p.style.setProperty('--color',color(i));p.classList.toggle('chosen',chosen===i)
  }
 }
@@ -90,12 +125,18 @@ function render(){
  }else{
   request.innerHTML=state===1?'<div class="row"><b>승인 요청 · 한유진</b><em>1명</em></div><p>확인번호 7241이 일치하면 승인하세요.</p><div class="row"><button onclick="decide(0)">거절</button><button class="blue" id="approve" onclick="decide(2)">참여 승인</button></div>':state===2?'<b>한유진 님이 참여했습니다.</b><p>작업자 화면에서 내 위치를 확인해 보세요.</p><div class="row"><button onclick="decide(0)">해제</button><button class="blue" onclick="switchView(1)">작업자 보기</button></div>':'<b>승인 대기 없음</b><p>작업자 화면에서 참여 요청을 보낼 수 있습니다.</p><button onclick="switchView(1)">작업자 보기</button>'
  }
- $('detail').innerHTML=chosen<0?'<span class="badge">◎</span><div><strong>'+(role&&state!==2?'승인 후 위치가 표시됩니다':'이름표를 눌러 위치 확인')+'</strong><p>도면을 드래그하거나 두 손가락으로 확대해 보세요.</p></div>':'<span class="badge">'+names[chosen][0]+'</span><div><strong>'+names[chosen]+' · '+zones[chosen]+'</strong><p>모의 위치 · 오차 ±'+(3+chosen%3)+' m</p></div><button class="push" onclick="chosen=-1;render();fit()">선택 해제</button>'
+ $('detail').innerHTML=chosen<0?'<span class="badge">◎</span><div><strong>'+(role&&state!==2?'승인 후 위치가 표시됩니다':'위치 점을 누르면 이름이 보입니다')+'</strong><p>확대하면 구역명과 작업자 이름이 차례로 나타납니다.</p></div>':'<span class="badge">'+names[chosen][0]+'</span><div><strong>'+names[chosen]+' · '+zones[chosen]+'</strong><p>모의 위치 · 오차 ±'+(3+chosen%3)+' m</p></div><button class="push" onclick="chosen=-1;render();fit()">선택 해제</button>'
  $('tag').textContent=paused?'일시정지':'모의 이동';$('pause').textContent=paused?'재생':'일시정지';paint()
 }
 $('admin').onclick=()=>switchView(0);$('worker').onclick=()=>switchView(1)
 $('pause').onclick=()=>{paused=!paused;$('tag').textContent=paused?'일시정지':'모의 이동';$('pause').textContent=paused?'재생':'일시정지'}
 $('reset').onclick=()=>{state=1;t=0;paused=false;switchView(0)}
+$('wide').onclick=()=>$('fit').click()
+function jump(scale){
+ if(chosen<0){const i=ids()[0]??0;const [a,b]=position(i);k=base*scale;x=area.clientWidth/2-a*k;y=area.clientHeight/2-b*k;paint()}
+ else{k=base*scale;follow=true;paint()}
+}
+$('zone').onclick=()=>jump(1.45);$('near').onclick=()=>jump(2.2)
 $('plus').onclick=()=>zoom(1.4);$('minus').onclick=()=>zoom(1/1.4);$('fit').onclick=()=>{chosen=-1;render();fit()}
 let pointers=new Map(),dist=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
 area.onpointerdown=e=>{if(e.target.closest('button'))return;area.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})}

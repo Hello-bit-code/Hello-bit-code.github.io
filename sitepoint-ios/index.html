@@ -30,6 +30,9 @@ body{color:#20212a;background:white}button{transition:transform .14s,background 
 #library p,#library small{color:#696b7c;font-size:13px}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr));gap:24px 18px}
 #cards article{min-width:0}
+#cards .rangeLabel{display:block;color:#4b3bbc;font-size:14px;font-weight:700;margin:3px 0 6px;font-variant-numeric:tabular-nums}
+#cards .here .rangeLabel{color:#007653}
+#cards .edge .rangeLabel{color:#915000}
 #cards .plan{display:block;position:relative;width:100%;padding:0;text-align:left;border:none;border-radius:18px}
 #cards img{display:block;width:100%;height:166px;object-fit:contain;background:#f4f4f8;padding:10px;border-radius:18px}
 #cards b{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:17px;margin:10px 0 3px}
@@ -786,7 +789,7 @@ function advancedDirection(){if(!w)return;dialog('방향 설정','<div class="li
 function changeView(i){if(i&&cal().north==null)return err('먼저 북쪽 방향을 적용하세요');if(i===2&&!manual&&!hasHeading)return err('방향 센서 신호가 없습니다. 북쪽을 위로 선택하거나 고급 설정을 이용하세요.');view=i;sheet.close();turn()}
 function dirApply(m){if(!Number.isFinite(n('northVal'))||!Number.isFinite(n('headVal')))return err('각도를 확인하세요');manual=m;heading=n('headVal')%360;db.cal={...cal(),anchors:n('northVal')%360===cal().north?cal().anchors:undefined,north:n('northVal')%360};save();sheet.close();turn()}
 
-function help(){dialog('현장위치 웹앱 1.4.1','<div class="card"><b>도면은 기기에 저장</b><p>원본 도면은 바꾸지 않습니다. 기준점·축척·구역은 파일 내용과 페이지별로 저장됩니다. 같은 파일을 다시 열면 자동으로 불러옵니다.</p></div><p>① 도면을 열고 위치 설정을 누르세요. 다시 보정할 때는 아래 위치 메뉴를 이용하세요. 도면을 움직여 빨간 십자선을 맞춘 후 중앙에 찍기를 누르세요. 이동해 두 번째 위치를 찍으세요. 다른 곳에서 세 번째 위치를 찍으면 축척과 동서남북이 적용됩니다. 가까운 지점은 경고 후 적용할 수 있습니다. 설정에서 직전 보정으로 되돌릴 수 있습니다.</p><p>② PDF에서 구역이 발견되면 구역 확인을 눌러 이름과 경계를 검토하세요. 스캔 도면 등에서 인식되지 않는 구역은 직접 그릴 수 있습니다. 화면을 한 번 누르면 해당 지점의 구역명을 볼 수 있습니다.</p><p>③ GPS를 켜고 내 위치를 누르면 현재 위치를 따라갑니다. 구역 경계에서는 오차 반경을 확인하세요.</p><p>GPS는 웹앱을 보고 있는 동안에만 사용됩니다. 도면과 설정은 이 기기에만 저장됩니다. 측량·굴착·안전 판단 용도로 사용하지 마세요.</p>'+button('예시 도면 열기','demo()','go')+button('이 페이지 설정 삭제','wipePage()'))}
+function help(){dialog('현장위치 웹앱 1.4.4','<div class="card"><b>도면은 기기에 저장</b><p>원본 도면은 바꾸지 않습니다. 기준점·축척·구역은 파일 내용과 페이지별로 저장됩니다. 같은 파일을 다시 열면 자동으로 불러옵니다.</p></div><p>① 도면을 열고 위치 설정을 누르세요. 다시 보정할 때는 아래 위치 메뉴를 이용하세요. 도면을 움직여 빨간 십자선을 맞춘 후 중앙에 찍기를 누르세요. 이동해 두 번째 위치를 찍으세요. 다른 곳에서 세 번째 위치를 찍으면 축척과 동서남북이 적용됩니다. 가까운 지점은 경고 후 적용할 수 있습니다. 설정에서 직전 보정으로 되돌릴 수 있습니다.</p><p>② PDF에서 구역이 발견되면 구역 확인을 눌러 이름과 경계를 검토하세요. 스캔 도면 등에서 인식되지 않는 구역은 직접 그릴 수 있습니다. 화면을 한 번 누르면 해당 지점의 구역명을 볼 수 있습니다.</p><p>③ GPS를 켜고 내 위치를 누르면 현재 위치를 따라갑니다. 구역 경계에서는 오차 반경을 확인하세요.</p><p>GPS는 웹앱을 보고 있는 동안에만 사용됩니다. 도면과 설정은 이 기기에만 저장됩니다. 측량·굴착·안전 판단 용도로 사용하지 마세요.</p>'+button('예시 도면 열기','demo()','go')+button('이 페이지 설정 삭제','wipePage()'))}
 function wipePage(){if(!editKey)return;dialog('페이지 설정 삭제','<p>이 페이지의 구역, 목적지, 동선과 보정 정보를 모두 삭제합니다.</p>'+button('삭제','localStorage.removeItem(editKey);localStorage.removeItem(\'trail:\'+editKey);resetTravel();db={zones:[]};window.saveBounds?.();sheet.close();clearMode();probe=null;view=0;turn();updateHeader(true)','del'))}
 const navItems=[['위치','M12 2v5m0 10v5M2 12h5m10 0h5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0','calibration()'],['구역 지정','M5 4l14 3-2 13L3 16Z M5 4v1m14 2v1M3 16v1m14 3v1','zoneMenu()'],['측정','M3 16L16 3l5 5L8 21zM8 12l2 2m1-5 3 3m0-6 2 2',"cal().m?setMode('measure','점을 순서대로 찍으세요 · 세 점부터 면적 표시'):say('먼저 축척을 보정하세요')"],['더보기','M4 12h2m5 0h2m5 0h2','moreMenu()'],['길 찾기','M7 18h10a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9m-3-3 3 3-3 3M7 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0','travelMenu()'],['공유','M12 16V2m-5 5 5-5 5 5M4 13v8h16v-8','sharePanel()']];
 $('bar').innerHTML=navItems.map(([t,d,a])=>button('<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'+t,a)).join('');
@@ -882,11 +885,37 @@ function siteState(a){
  }
  return ''
 }
+function rangeLabel(a){
+ const b=a.bounds
+ const target=a.site||(b?.cal&&geo(b.cal,{x:b.w/2,y:b.h/2}))
+ if(!target)return '위치 미지정'
+ if(!active)return 'GPS 꺼짐'
+ if(!fix||Date.now()-fix.time>15000)return 'GPS 수신 대기'
+ if(fix.acc>30)return 'GPS 오차 큼'
+ const q=Math.sin((target.lat-fix.lat)*rad/2)**2+Math.cos(fix.lat*rad)*Math.cos(target.lat*rad)*Math.sin((target.lon-fix.lon)*rad/2)**2
+ const d=Math.round(2*R*Math.asin(Math.min(1,Math.sqrt(q))))
+ if(!Number.isFinite(d))return '위치 미지정'
+ const value=d<=fix.acc?'오차 범위 내':d<1000?'약 '+d+' m':'약 '+(d/1000).toFixed(1)+' km'
+ return (a.site?'등록 지점':'도면 중심')+' · '+value
+}
+function refreshRanges(){
+ if(document.hidden||home.hidden)return
+ const labels=$('cards').querySelectorAll?.('.rangeLabel')
+ if(!labels?.length)return
+ const items=new Map(catalog.map(a=>[a.id,a]))
+ for(const label of labels){
+  const item=items.get(label.dataset.plan)
+  if(!item)continue
+  const text=rangeLabel(item)
+  if(label.textContent!==text)label.textContent=text
+ }
+}
 function refreshPresence(){
  $('myGps').textContent=active?'GPS 끄기':'GPS 켜기';
  const here=catalog.filter(a=>siteState(a)==='here');
  const key=catalog.map(siteState).join(',');
  if(key!==cardState){cardState=key;if(!home.hidden)renderList()}
+ refreshRanges()
  const fresh=active&&fix&&Date.now()-fix.time<=15000;
  const where=here.map(a=>a.siteName||a.name).join(' · ')||(fresh?fix.lat.toFixed(5)+', '+fix.lon.toFixed(5):active?'GPS 수신 대기':'GPS 꺼짐');
  const zone=fresh&&valid()?zonesAt(project(cal(),fix),db.zones):'';
@@ -13851,7 +13880,7 @@ function renderList(){
  $('count').textContent=rows.length+'개';
  $('empty').hidden=!!catalog.length;
  $('all').className=linkedOnly?'':'on';$('linked').className=linkedOnly?'on':'';
- $('cards').innerHTML=rows.map(a=>`<article class="${siteState(a)}"><button class="plan" onclick="selectPlan('${a.id}')"><img alt="" src="${a.thumb}"><em>${siteState(a)==='here'?'현재 현장 · ':siteState(a)==='edge'?'경계 부근 · ':''}${a.pages>1?'PDF · '+a.pages+'쪽':esc(a.type.split('/').pop().toUpperCase())}</em><b>${esc(a.siteName||a.name)}</b>${a.siteName?'<small>'+esc(a.name)+'</small>':''}</button><div class="line"><small>${a.site?'자동 열기 · '+a.site.radius+' m · '+a.site.page+'쪽':'자동 열기 미지정'}</small><button class="options" onclick="optionsFor('${a.id}')">현장 설정</button></div></article>`).join('')||(catalog.length?'<p>해당하는 도면이 없습니다.</p>':'')
+ $('cards').innerHTML=rows.map(a=>`<article class="${siteState(a)}"><button class="plan" onclick="selectPlan('${a.id}')"><img alt="" src="${a.thumb}"><em>${siteState(a)==='here'?'현재 현장 · ':siteState(a)==='edge'?'경계 부근 · ':''}${a.pages>1?'PDF · '+a.pages+'쪽':esc(a.type.split('/').pop().toUpperCase())}</em><b>${esc(a.siteName||a.name)}</b><span class="rangeLabel" data-plan="${esc(a.id)}">${rangeLabel(a)}</span>${a.siteName?'<small>'+esc(a.name)+'</small>':''}</button><div class="line"><small>${a.site?'자동 열기 · '+a.site.radius+' m · '+a.site.page+'쪽':'자동 열기 미지정'}</small><button class="options" onclick="optionsFor('${a.id}')">현장 설정</button></div></article>`).join('')||(catalog.length?'<p>해당하는 도면이 없습니다.</p>':'')
 }
 function showHome(v){
  home.hidden=!v;$('viewer').inert=v;

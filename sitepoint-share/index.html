@@ -1,0 +1,90 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>현장위치 · 공유 테스트</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#202036;font:15px/1.55 system-ui,sans-serif;letter-spacing:-.03em}main{max-width:510px;margin:auto;padding:24px 16px 44px}header,nav,.row{display:flex;align-items:center;gap:9px}header{font-size:20px;font-weight:800;margin-bottom:25px}small{font-size:12px;color:#6251d9;background:#eceaff;border-radius:7px;padding:3px 8px}h1{font-size:26px;letter-spacing:-.06em;margin:0}p{font-size:14px;color:#61637a;margin:7px 0 17px;word-break:keep-all}section,article{background:white;padding:20px;border:1px solid #e6e6ef;border-radius:21px;margin-top:14px;overflow-wrap:anywhere}nav{background:#e8e9f1;border-radius:15px;padding:4px;gap:4px}button,a{border:0;font:inherit;font-weight:700;color:#53556b;background:transparent;flex:1;padding:12px 6px;border-radius:12px;text-align:center;cursor:pointer;display:block;text-decoration:none}nav .sel{background:white;color:#5340dc;box-shadow:0 2px 6px #12123c10}button:active{opacity:.75}b,label{display:block;font-weight:700}label{margin:0 0 9px}.main,.soft{background:#5744df;color:white;width:100%;margin-top:16px;padding:14px}.soft{background:#efecff;color:#503bd4}.file{width:100%;border:1.5px dashed #bab6e2;background:#faf9ff;color:#5643cc;margin:0 0 20px;min-height:60px;overflow-wrap:anywhere}.row{border:1px solid #d8d9e4;border-radius:13px;padding:3px 10px}.row:focus-within{outline:2px solid #5846ea}input{width:100%;min-width:0;font-size:16px;outline:0;border:0;background:none}.row button{flex:none;color:#5744df;font-size:14px}footer{color:#6c6e83;font-size:13px;text-align:center;margin:16px 0}#count{float:right;font-size:13px;color:#716893}#err{color:#b2223d;font-weight:600;margin:12px 3px}code{font:bold 18px/1.8 monospace;display:block;background:#f2efff;border-radius:14px;padding:12px;text-align:center;color:#4734b4;user-select:all;letter-spacing:0}img{width:100%;border-radius:14px}#reset{margin:auto;font-size:13px;text-decoration:underline}h2{font-size:19px;margin:0 0 6px}[hidden]{display:none!important}
+fieldset{border:0;margin:12px 0;padding:0}legend{font-weight:700;margin-bottom:7px}fieldset label{padding:13px 7px;border-radius:12px;border:1px solid #dedee7;font-size:14px}fieldset label:has(:checked){color:#4937cd;background:#f5f3ff;border-color:#6756ee}fieldset input{width:auto;accent-color:#5846ea;vertical-align:middle}</style>
+<main><header><svg viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="12" fill="#272445"/><circle cx="20" cy="20" r="12" fill="none" stroke="white"/><path stroke="white" d="M20 4v10m0 12v10M4 20h10m12 0h10"/><circle cx="20" cy="20" r="3" fill="#ff625d"/></svg>현장위치 <small>개인용 1.1.1</small></header>
+<h1>공유 테스트</h1><p>앱에서 받은 파일을 확인하거나, 앱으로 보낼 예시 도면을 만들어 보세요.</p>
+<nav><button id="receive" class="sel">공유 키 입력</button><button id="make">예시 도면 보내기</button></nav>
+<section id="read"><label for="file">① 공유 파일</label><input id="file" type="file" hidden><button class="file" id="pick">＋ .spt 파일 선택</button>
+<label for="key"><span id="count">0 / 32</span>② 공유 키</label><div class="row"><input type="password" autocapitalize="off" spellcheck="false" autocomplete="off" id="key" placeholder="32자리 키 붙여넣기"><button id="see">보기</button></div>
+<button class="main" id="open">공유 내용 확인</button></section>
+<section hidden id="send"><h2>휴대폰에서 열어보기</h2><p>가상 도면 한 장과 구역 3개, 목적지 1개가 들어 있습니다. GPS나 실제 현장 정보는 사용하지 않습니다.</p><img id="sample" alt="예시 도면">
+<fieldset id="methods"><legend>공유 방식</legend><label><input type="radio" id="only" name="mode" checked> 설정만 암호화하여 공유</label><label><input type="radio" id="both" name="mode"> 이미지와 설정을 암호화하여 공유</label></fieldset><p id="with" hidden>이미지를 따로 등록할 필요가 없습니다. 실제 앱에서 PDF를 포함하면 모든 페이지가 전달됩니다.</p><p id="explain">먼저 예시 도면을 내려받아 앱의 ‘모든 파일’에서 등록하세요. 그다음 공유 파일과 키를 만드세요.</p><a id="plan" download="SitePoint-Plan.png" class="soft">① 예시 도면 다운로드</a><button id="build" class="main">② 테스트 파일과 키 만들기</button>
+<div id="ready" hidden><p>예시용 키를 복사하고 .spt 파일을 내려받으세요. 앱에서 <b>내 도면 → 공유 받기 → 파일 선택 → 키 입력</b></p><code id="code"></code><button class="soft" id="copy">키 복사</button><a class="main" download="SitePoint-Test.spt" id="download">예시 파일 다운로드</a><button id="try" class="soft">이 페이지에서 키 입력해 보기</button><p>새로고침하거나 지우면 키를 다시 볼 수 없습니다.</p></div></section>
+<div id="err" role="alert"></div><article id="out" hidden><small>공유 키 확인 완료</small><h2 id="name"></h2><p id="details"></p><img id="image" hidden alt="공유된 이미지"><b>구역</b><p id="zones"></p><b>저장한 목적지</b><p id="marks"></p></article>
+<footer>파일과 키는 이 브라우저에서만 처리합니다.<br>실제 공유 파일은 회사의 보안 지침에 따라 사용하세요.</footer><button id="reset">입력값과 테스트 자료 지우기</button></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join(''),bytes=n=>crypto.getRandomValues(new Uint8Array(n))
+let file,test,imgURL,downloadURL,seq=0
+function clearResult(){
+ seq++;$('err').textContent='';$('out').hidden=true
+ for(const id of ['name','details','zones','marks'])$(id).textContent=''
+ if(imgURL)URL.revokeObjectURL(imgURL);$('image').hidden=true;$('image').removeAttribute('src')
+}
+function tab(send){
+ clearResult();$('send').hidden=!send;$('read').hidden=send;$('make').classList.toggle('sel',send);$('receive').classList.toggle('sel',!send)
+}
+$('make').onclick=()=>tab(true);$('receive').onclick=()=>tab(false)
+function choose(f){clearResult();file=f;$('pick').textContent=f?.name||'＋ .spt 파일 선택'}
+$('pick').onclick=()=>$('file').click()
+$('file').onchange=e=>choose(e.target.files[0])
+const key=()=>$('key').value.replace(/[\s-]/g,'')
+$('key').oninput=()=>{clearResult();$('count').textContent=key().length+' / 32'}
+$('see').onclick=()=>{const show=$('key').type==='password';$('key').type=show?'text':'password';$('see').textContent=show?'숨김':'보기'}
+const cryptoKey=raw=>crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt','decrypt'])
+$('open').onclick=async()=>{
+ clearResult();const n=seq,k=key()
+ if(!file)return $('err').textContent='키와 함께 받은 .spt 파일을 먼저 선택하세요.'
+ if(!/^[0-9a-f]{32}$/i.test(k))return $('err').textContent='숫자와 영문 A~F로 된 32자리 키를 입력하세요.'
+ if(file.size<37||file.size>34*1024*1024+64)return $('err').textContent='공유 파일 크기를 확인하세요.'
+ try{
+ const b=new Uint8Array(await file.arrayBuffer())
+ if(hex(b.slice(0,4))!=='53505431')throw Error()
+ const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(4,16)},await cryptoKey(Uint8Array.from(k.match(/../g),x=>parseInt(x,16))),b.subarray(16))
+ const size=new DataView(data).getUint32(0)
+ if(size>2097152||size+4>data.byteLength)throw Error()
+ const m=JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,size))),raw=new Uint8Array(data,4+size)
+ if(m.version!==1||!Number.isInteger(m.page)||!Array.isArray(m.zones)||!Array.isArray(m.marks)||!(/^[a-f0-9]{64}$/.test(m.id)))throw Error()
+ if(raw.length&&hex(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)))!==m.id)throw Error()
+ if(n!==seq)return
+ $('name').textContent=m.name+' · '+m.page+'쪽'
+ $('details').textContent=(raw.length?'원본 포함':'설정만 포함 · 앱에서 같은 원본 필요')+' · '+(m.cal?'보정값 포함':'보정값 없음')+' · 구역 '+m.zones.length+'개 · 목적지 '+m.marks.length+'개'
+ for(const id of ['zones','marks'])$(id).textContent=m[id].map(x=>x.name).join(' · ')||'없음'
+ const sig=hex(raw.slice(0,12)),mime=sig.startsWith('89504e470d0a1a0a')?'image/png':sig.startsWith('ffd8ff')?'image/jpeg':sig.startsWith('52494646')&&sig.endsWith('57454250')?'image/webp':''
+ if(mime){imgURL=URL.createObjectURL(new Blob([raw],{type:mime}));$('image').src=imgURL;$('image').hidden=false}
+ $('out').hidden=false;$('out').scrollIntoView({block:'nearest'})
+ }catch{if(n===seq)$('err').textContent='파일과 키가 맞지 않거나 지원하지 않는 파일입니다.'}
+}
+const canvas=document.createElement('canvas');canvas.width=900;canvas.height=540
+const g=canvas.getContext('2d');g.fillStyle='#f3f5f8';g.fillRect(0,0,900,540)
+g.strokeStyle='#dde1ee';for(let i=0;i<=900;i+=30){g.beginPath();g.moveTo(i,0);g.lineTo(i,540);g.moveTo(0,i);g.lineTo(900,i);g.stroke()}
+g.fillStyle='#272445';g.font='bold 30px sans-serif';g.fillText('SITEPOINT   /   가상 현장',48,67)
+const zones=[['A동',48,106,370,350,'#5543dc'],['자재 창고',480,106,363,146,'#008367'],['사무실',480,310,363,146,'#b76517']].map(([name,x,y,w,h,color])=>{
+ g.fillStyle=color+'18';g.strokeStyle=color;g.lineWidth=4;g.fillRect(x,y,w,h);g.strokeRect(x,y,w,h);g.fillStyle=color;g.textAlign='center';g.fillText(name,x+w/2,y+h/2+10)
+ return {name,color,a:[{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h}]}
+})
+g.fillStyle='#dd3150';g.beginPath();g.arc(450,505,10,0,Math.PI*2);g.fill();g.fillText('정문',520,516)
+const url=canvas.toDataURL()
+$('sample').src=url;$('plan').href=url
+function fetchLocal(){return new Blob([Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0))],{type:'image/png'})}
+$('both').onchange=$('only').onchange=()=>{$('with').hidden=$('only').checked;const a=$('only').checked;$('plan').hidden=$('explain').hidden=!a;$('build').textContent=(a?'② ':'')+'테스트 파일과 키 만들기'}
+$('build').onclick=async()=>{
+ clearResult();const n=seq
+ try{
+ const raw=await fetchLocal().arrayBuffer(),only=$('only').checked
+ const info={version:1,id:hex(new Uint8Array(await crypto.subtle.digest('SHA-256',raw))),name:'가상 현장.png',page:1,cal:null,zones,marks:[{x:450,y:505,name:'정문'}]}
+ const meta=new TextEncoder().encode(JSON.stringify(info)),head=new ArrayBuffer(4);new DataView(head).setUint32(0,meta.length)
+ const secret=bytes(16),iv=bytes(12),encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},await cryptoKey(secret),await new Blob([head,meta,only?'':raw]).arrayBuffer())
+ if(n!==seq)return
+ $('methods').disabled=true;test=new File(['SPT1',iv,encrypted],'SitePoint-Test.spt',{type:'application/octet-stream'})
+ downloadURL=URL.createObjectURL(test);$('download').href=downloadURL;$('code').textContent=hex(secret).match(/.{4}/g).join(' ');$('ready').hidden=false;$('build').hidden=true
+ }catch{if(n===seq)$('err').textContent='최신 브라우저에서 HTTPS 주소로 다시 열어 주세요.'}
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent.replace(/ /g,''));$('copy').textContent='키 복사 완료'}catch{$('err').textContent='키를 길게 눌러 복사하세요.'}}
+$('try').onclick=()=>{tab(false);choose(test);$('file').value='';$('key').value='';$('key').oninput();$('key').focus()}
+function reset(){tab(false);choose(null);test=null;$('methods').disabled=false;if(downloadURL)URL.revokeObjectURL(downloadURL);$('download').removeAttribute('href');$('code').textContent='';$('file').value='';$('key').value='';$('key').type='password';$('see').textContent='보기';$('key').oninput();$('ready').hidden=true;$('build').hidden=false;$('copy').textContent='키 복사'}
+$('reset').onclick=reset;window.addEventListener('pagehide',reset)
+</script></html>

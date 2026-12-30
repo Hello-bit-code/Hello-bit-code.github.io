@@ -37,7 +37,7 @@ const official = [
  ['NanumBrushScript','nanumbrushscript','나눔손글씨 붓','굵기가 살아 있는 붓글씨']
 ].map(([family,folder,label,note])=>({family,folder,label,note,ready:false}));
 hands.unshift(...official);
-let selected=0;
+let selected=official.length;
 function drawFont(name,profile,target){
  const pen=target.getContext('2d'), surface=document.createElement('canvas');
  surface.width=name.length*160+200;surface.height=360;

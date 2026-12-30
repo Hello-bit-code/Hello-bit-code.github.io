@@ -113,9 +113,33 @@ body{-webkit-text-size-adjust:100%}button{touch-action:manipulation;-webkit-appe
 #body .chosen button:first-child{background:#5846ea;color:white}
 #sheet.zonesDock .areaRow{scroll-margin-top:50px}
 @media(max-height:500px){#sheet.zonesDock{height:43vh}#sheet.zonesDock>.line:first-child{padding:2px 0}}
+#expandMap{position:absolute;top:12px;left:10px;width:42px;height:42px;background:white;color:#363157;box-shadow:0 1px 6px #19323224;font:24px system-ui;padding:0}
+#pages{left:58px}
+.previewing #expandMap,.walking #expandMap,.mapOnly :is(header,nav,#tools,#filebar,#pages,#found,#trip){display:none!important}
+.mapOnly #expandMap{top:auto;left:auto;right:12px;bottom:max(14px,env(safe-area-inset-bottom));opacity:.86}
+.mapOnly #stage{flex:1}
+#body #zoneSearch{display:block;width:100%;background:#f3f3fa;color:#202233;border:1px solid #d6d6e5;border-radius:12px;padding:12px;font-size:16px}
+#areaInfo{margin:5px 0 8px;font-size:13px}
+#sheet.zonesDock{max-height:72vh}
+#sheet.zonesDock #body>#zoneSearch{display:block}
+#sheet.zonesDock #title{touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
+#sheet.zonesDock #title:before{content:"";display:block;height:4px;border-radius:4px;width:42px;margin:0 auto 5px;background:#b0afc0}
+#body .starRow{gap:5px;margin:6px 0}#body .starRow button:first-child{flex:2;overflow-wrap:anywhere}
+#when{font-size:16px;width:100%;border-radius:12px;background:#f3f3fa;padding:12px}
+.timeSum{font-size:26px;font-weight:800;letter-spacing:-1px;margin:16px 0;color:#5140c6}
+.dwellRow{margin:13px 0}.dwellRow b{flex:1;overflow-wrap:anywhere}.dwellRow span{font-variant-numeric:tabular-nums}
+.dwellRow>div:last-child{height:7px;border-radius:8px;margin-top:6px;background:#edeaf9;overflow:hidden}
+.dwellRow i{display:block;height:100%;background:#5744df;border-radius:8px}
+#status.precise{color:#006d50}#status.fair{color:#915500}#status.poor{color:#be1a35}#status{font-weight:700;white-space:nowrap}
+.sun :is(header,nav,#filebar){color:#fff;background:#111424}
+.sun :is(header,nav,#filebar) :is(small,button,svg,#status){color:#fff!important;background:#111424!important}
+.sun #tools button,.sun #expandMap{color:white;background:#101427;border:2px solid #fff;font-weight:800}
+.sun #tools #position{background:#ffda46;color:#101427}.sun nav button{font-weight:800;font-size:13px}
+.sun #library button:not(.go):not(.on){border-color:#29253a;color:#15132b}
+.sun #library #myGps{color:#fff!important}
 </style><main id="viewer" inert>
 <header><button id="list">목록</button><div><small id="eyebrow">현장위치　/　오프라인</small><h1 id="zone">도면을 열어 주세요</h1></div><button id="gps">GPS 켜기</button><button class="go" id="open" hidden>열기</button></header>
-<div id="stage"><canvas id="map"></canvas><div id="pages" hidden><button id="prev">‹</button><span id="pg"></span><button id="next">›</button></div>
+<div id="stage"><canvas id="map"></canvas><button id="expandMap" title="전체화면" aria-label="전체화면">⛶</button><div id="pages" hidden><button id="prev">‹</button><span id="pg"></span><button id="next">›</button></div>
 <div id="tools"><button id="position" class="tiny">위치 설정<span id="steps">① ② ③</span></button><button id="plus">＋</button><button id="minus">−</button><button id="fit" class="tiny">전체</button><button id="loc" class="tiny">내 위치</button></div>
 <button id="found" class="go" hidden onclick="regionPicker()"></button>
 <div id="review" hidden><button onclick="endReview()">취소</button><button class="go" onclick="regionPicker()">구역 선택으로 돌아가기</button></div>
@@ -629,11 +653,11 @@ function updateHeader(force=false){$('position').hidden=valid()||!!mode;if(page&
  if(force||probe||!p||Date.now()-since>2200){if(previousZone!==name&&name&&db.alert&&!probe&&navigator.vibrate)navigator.vibrate(120);previousZone=name}
  $('zone').textContent=!w?'도면을 열어 주세요':p?previousZone||(p.x<0||p.y<0||p.x>w||p.y>h?('도면 밖'+(valid()&&!probe?' · '+Math.round(outsideMeters(p))+' m':'')):'지정 구역 밖'):valid()?'위치 확인 대기':cal().m?'위치 기준점 설정':'도면 보정 필요';
  $('eyebrow').textContent=probe?'지점 확인 · 실제 위치 아님':boundary?'현재 위치 · 구역 경계 부근':'현장위치　/　'+(active?'현재 위치':'오프라인');
- $('status').textContent=fix?'오차 반경 '+Math.round(fix.acc)+' m':active?'GPS 수신 대기':'위치 꺼짐';if(cal().weak&&valid()&&!probe)$('eyebrow').textContent='보정 주의 · 짧은 기준 거리';walkInfo();draw()
+ $('status').textContent=fix?'오차 반경 '+Math.round(fix.acc)+' m':active?'GPS 수신 대기':'위치 꺼짐';if(cal().weak&&valid()&&!probe)$('eyebrow').textContent='보정 주의 · 짧은 기준 거리';window.headerInfo?.();walkInfo();draw()
 }
 function stop(){window.endLog?.();active=false;if(nativeApp)document.title='SP:STOP';else if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;fix=null;follow=false;window.presenceTick?.();$('gps').textContent='GPS 켜기';$('gps').className='';updateHeader(true)}
 window.noFix=()=>{stop();window.locationFailed?.();say('정확한 위치 권한 및 GPS 설정을 확인하세요')};
-window.gotFix=(lat,lon,acc,time=Date.now())=>{if(!active||(!nativeApp&&document.hidden)||!(Math.abs(lat)<89.9&&Math.abs(lon)<=180&&acc>0&&Number.isFinite(acc)))return;fix={lat,lon,acc,time};window.trailFix?.();window.presenceTick?.();window.checkSite?.();if(document.hidden)return;followFix();updateHeader()};
+window.gotFix=(lat,lon,acc,time=Date.now())=>{if(!active||(!nativeApp&&document.hidden)||!(Math.abs(lat)<89.9&&Math.abs(lon)<=180&&acc>0&&Number.isFinite(acc)))return;fix={lat,lon,acc,time};window.trailFix?.();window.presenceTick?.();window.checkSite?.();window.autoSwitch?.();if(document.hidden)return;followFix();updateHeader()};
 window.resumeFix=()=>{if(active){if(fix&&Date.now()-fix.time>15000)fix=null;window.presenceTick?.();followFix();updateHeader(true)}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeFix();else if(!nativeApp){fix=null;updateHeader(true)}});
 setInterval(()=>{if(mode==='walk'&&fix&&Date.now()-fix.time>5000)walkInfo();if(fix&&Date.now()-fix.time>15000){fix=null;updateHeader(true)}},1000);
@@ -666,7 +690,7 @@ canvas.onpointermove=e=>{if(!touches.has(e.pointerId))return;let a=[...touches.v
  if(a.length===1&&!tap){x+=p.x-old.x;y+=p.y-old.y;follow=false;draw();detail()}
  if(a.length===2){let b=[...touches.values()],mid=([p,q])=>({x:(p.x+q.x)/2,y:(p.y+q.y)/2});zoom(dist(...b)/Math.max(1,dist(...a)),mid(a),mid(b))}
 };
-canvas.onpointerup=e=>{touches.delete(e.pointerId);if(tap&&dist(tap,point(e))<=6){if(!w)$('open').click();else if(mode==='walk')say('도면을 움직여 십자선을 맞추고 중앙에 찍기를 누르세요');else take(world(point(e)))}tap=null};
+canvas.onpointerup=e=>{touches.delete(e.pointerId);if(tap&&dist(tap,point(e))<=6){if(!w)$('open').click();else if(mode==='walk')say('도면을 움직여 십자선을 맞추고 중앙에 찍기를 누르세요');else if(!mode&&!review&&window.plainTap)plainTap(point(e));else take(world(point(e)))}tap=null};
 canvas.onpointercancel=e=>{touches.delete(e.pointerId);tap=null};
 canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?.8:1.25,point(e))};
 $('plus').onclick=()=>zoom(1.5);$('minus').onclick=()=>zoom(1/1.5);$('fit').onclick=frame;
@@ -696,7 +720,7 @@ $('done').onclick=()=>{
  if(mode==='pair')dialog('두 점으로 보정','<p>각 지점에서 GPS 값을 따로 누르거나 좌표를 직접 입력하세요. 두 점이 멀수록 방향 오차를 줄이기 좋습니다. 기준 좌표는 기기에 저장됩니다.</p>'+coordinates(1)+coordinates(2)+button('좌표와 축척 적용','pairCal()','go'));
  if(mode==='zone'){if(kind==='다각형'&&pts.length<3||area(shape(pts,kind))<1e-7)return say('구역 면적을 확인하세요');dialog('구역 이름','<input id="zn" maxlength="40" placeholder="예: A공구 · 북측 출입구"><label>구역 색상<select id="zc"><option value="#008675">초록</option><option value="#1269ce">파랑</option><option value="#d64737">빨강</option><option value="#774bc6">보라</option><option value="#ce760b">주황</option></select></label>'+button('저장','storeZone()','go'))}
 };
-function zoneMenu(){if(!w)return say('먼저 도면을 열어 주세요');dialog('구역 관리',(page?button(available().length?'PDF 구역 '+available().length+'개 확인':'PDF 구역 가져오기','regionPicker()','go'):'')+'<p>이름을 누르면 목록을 열어 둔 채 해당 구역으로 이동합니다.</p><div class="line">'+['다각형','사각형','원형'].map(s=>button(s,"zoneBegin('"+s+"')",'go')).join('')+'</div>'+button(db.hide?'구역 표시':'구역 숨기기','db.hide=!db.hide;save();zoneMenu();draw()')+button('진입 진동 '+(db.alert?'켜짐':'꺼짐'),'db.alert=!db.alert;save();zoneMenu()')+db.zones.map((z,i)=>'<div class="line areaRow">'+button(esc(z.name),'visit('+i+')')+button('이름 수정','renameZone('+i+')')+button('삭제','removeZone('+i+')','del')+'</div>').join(''))}
+function zoneMenu(){if(!w)return say('먼저 도면을 열어 주세요');dialog('구역 관리','<input id="zoneSearch" type="search" placeholder="구역 이름 검색" aria-label="구역 이름 검색" oninput="searchAreas(this.value)" onkeydown="jumpToFirst(event)"><p id="areaInfo">구역 이름을 누르면 도면에서 찾습니다.</p>'+(page?button(available().length?'PDF 구역 '+available().length+'개 확인':'PDF 구역 가져오기','regionPicker()','go'):'')+'<div class="line">'+['다각형','사각형','원형'].map(s=>button(s,"zoneBegin('"+s+"')",'go')).join('')+'</div>'+button(db.hide?'구역 표시':'구역 숨기기','db.hide=!db.hide;save();zoneMenu();draw()')+button('진입 진동 '+(db.alert?'켜짐':'꺼짐'),'db.alert=!db.alert;save();zoneMenu()')+db.zones.map((z,i)=>'<div class="line areaRow">'+button(esc(z.name),'visit('+i+')')+button('이름 수정','renameZone('+i+')')+button('삭제','removeZone('+i+')','del')+'</div>').join(''))}
 function renameZone(i){dialog('구역 이름 수정','<input id="zn" maxlength="40" value="'+esc(db.zones[i].name)+'">'+button('저장','changeName('+i+')','go'))}
 function changeName(i){let v=$('zn').value.trim();if(!v)return err('이름을 입력하세요');db.zones[i].name=v;save();updateHeader(true);zoneMenu()}
 function removeZone(i){dialog('구역 삭제','<p>'+esc(db.zones[i].name)+' 구역을 삭제하시겠습니까?</p>'+button('삭제','db.zones.splice('+i+',1);save();updateHeader(true);zoneMenu()','del'))}
@@ -706,7 +730,7 @@ let zonePreview=null
 function closePreview(){
  if(!zonePreview)return
  const z=zonePreview;zonePreview=null
- sheet.classList.remove('zonesDock')
+ sheet.classList.remove('zonesDock');sheet.style.height=''
  if(z.page===editKey&&w&&!mode&&probe===z.point){pin(z.mid);updateHeader(true);detail()}
 }
 sheet.addEventListener?.('close',()=>{if(!sheet.open)closePreview()})
@@ -722,6 +746,7 @@ function focusZone(){
  pin(z.mid,{x:(W-48)/2,y:avail/2+18});detail()
 }
 function visit(i){
+ $('zoneSearch')?.blur?.();
  const zone=db.zones[i],a=zone.a
  const xs=a.map(p=>p.x),ys=a.map(p=>p.y)
  const mid={x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2}
@@ -760,15 +785,15 @@ function advancedDirection(){if(!w)return;dialog('방향 설정','<div class="li
 function changeView(i){if(i&&cal().north==null)return err('먼저 북쪽 방향을 적용하세요');if(i===2&&!manual&&!hasHeading)return err('방향 센서 신호가 없습니다. 북쪽을 위로 선택하거나 고급 설정을 이용하세요.');view=i;sheet.close();turn()}
 function dirApply(m){if(!Number.isFinite(n('northVal'))||!Number.isFinite(n('headVal')))return err('각도를 확인하세요');manual=m;heading=n('headVal')%360;db.cal={...cal(),anchors:n('northVal')%360===cal().north?cal().anchors:undefined,north:n('northVal')%360};save();sheet.close();turn()}
 
-function help(){dialog('현장위치 웹앱 1.3.0','<div class="card"><b>도면은 기기에 저장</b><p>원본 도면은 바꾸지 않습니다. 기준점·축척·구역은 파일 내용과 페이지별로 저장됩니다. 같은 파일을 다시 열면 자동으로 불러옵니다.</p></div><p>① 도면을 열고 위치 설정을 누르세요. 다시 보정할 때는 아래 위치 메뉴를 이용하세요. 도면을 움직여 빨간 십자선을 맞춘 후 중앙에 찍기를 누르세요. 이동해 두 번째 위치를 찍으세요. 다른 곳에서 세 번째 위치를 찍으면 축척과 동서남북이 적용됩니다. 가까운 지점은 경고 후 적용할 수 있습니다. 설정에서 직전 보정으로 되돌릴 수 있습니다.</p><p>② PDF에서 구역이 발견되면 구역 확인을 눌러 이름과 경계를 검토하세요. 스캔 도면 등에서 인식되지 않는 구역은 직접 그릴 수 있습니다. 화면을 한 번 누르면 해당 지점의 구역명을 볼 수 있습니다.</p><p>③ GPS를 켜고 내 위치를 누르면 현재 위치를 따라갑니다. 구역 경계에서는 오차 반경을 확인하세요.</p><p>GPS는 웹앱을 보고 있는 동안에만 사용됩니다. 도면과 설정은 이 기기에만 저장됩니다. 측량·굴착·안전 판단 용도로 사용하지 마세요.</p>'+button('예시 도면 열기','demo()','go')+button('이 페이지 설정 삭제','wipePage()'))}
+function help(){dialog('현장위치 웹앱 1.4.0','<div class="card"><b>도면은 기기에 저장</b><p>원본 도면은 바꾸지 않습니다. 기준점·축척·구역은 파일 내용과 페이지별로 저장됩니다. 같은 파일을 다시 열면 자동으로 불러옵니다.</p></div><p>① 도면을 열고 위치 설정을 누르세요. 다시 보정할 때는 아래 위치 메뉴를 이용하세요. 도면을 움직여 빨간 십자선을 맞춘 후 중앙에 찍기를 누르세요. 이동해 두 번째 위치를 찍으세요. 다른 곳에서 세 번째 위치를 찍으면 축척과 동서남북이 적용됩니다. 가까운 지점은 경고 후 적용할 수 있습니다. 설정에서 직전 보정으로 되돌릴 수 있습니다.</p><p>② PDF에서 구역이 발견되면 구역 확인을 눌러 이름과 경계를 검토하세요. 스캔 도면 등에서 인식되지 않는 구역은 직접 그릴 수 있습니다. 화면을 한 번 누르면 해당 지점의 구역명을 볼 수 있습니다.</p><p>③ GPS를 켜고 내 위치를 누르면 현재 위치를 따라갑니다. 구역 경계에서는 오차 반경을 확인하세요.</p><p>GPS는 웹앱을 보고 있는 동안에만 사용됩니다. 도면과 설정은 이 기기에만 저장됩니다. 측량·굴착·안전 판단 용도로 사용하지 마세요.</p>'+button('예시 도면 열기','demo()','go')+button('이 페이지 설정 삭제','wipePage()'))}
 function wipePage(){if(!editKey)return;dialog('페이지 설정 삭제','<p>이 페이지의 구역, 목적지, 동선과 보정 정보를 모두 삭제합니다.</p>'+button('삭제','localStorage.removeItem(editKey);localStorage.removeItem(\'trail:\'+editKey);resetTravel();db={zones:[]};window.saveBounds?.();sheet.close();clearMode();probe=null;view=0;turn();updateHeader(true)','del'))}
-const navItems=[['위치','M12 2v5m0 10v5M2 12h5m10 0h5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0','calibration()'],['구역 지정','M5 4l14 3-2 13L3 16Z M5 4v1m14 2v1M3 16v1m14 3v1','zoneMenu()'],['측정','M3 16L16 3l5 5L8 21zM8 12l2 2m1-5 3 3m0-6 2 2',"cal().m?setMode('measure','점을 순서대로 찍으세요 · 세 점부터 면적 표시'):say('먼저 축척을 보정하세요')"],['방향','M12 2l8 19-8-4-8 4Z','direction()'],['길 찾기','M7 18h10a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9m-3-3 3 3-3 3M7 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0','travelMenu()'],['공유','M12 16V2m-5 5 5-5 5 5M4 13v8h16v-8','sharePanel()']];
+const navItems=[['위치','M12 2v5m0 10v5M2 12h5m10 0h5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0','calibration()'],['구역 지정','M5 4l14 3-2 13L3 16Z M5 4v1m14 2v1M3 16v1m14 3v1','zoneMenu()'],['측정','M3 16L16 3l5 5L8 21zM8 12l2 2m1-5 3 3m0-6 2 2',"cal().m?setMode('measure','점을 순서대로 찍으세요 · 세 점부터 면적 표시'):say('먼저 축척을 보정하세요')"],['더보기','M4 12h2m5 0h2m5 0h2','moreMenu()'],['길 찾기','M7 18h10a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9m-3-3 3 3-3 3M7 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0','travelMenu()'],['공유','M12 16V2m-5 5 5-5 5 5M4 13v8h16v-8','sharePanel()']];
 $('bar').innerHTML=navItems.map(([t,d,a])=>button('<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'+t,a)).join('');
 function loadPage(){follow=false;
  editKey='sp1:'+docKey+':'+num;try{db=JSON.parse(localStorage.getItem(editKey))||{zones:[]}}catch{db={zones:[]};say('브라우저 저장소를 사용할 수 없습니다')}
  window.resetTravel?.();probe=null;view=0;angle=0;clearMode();$('name').textContent=fileName;window.planCaption?.();$('pages').hidden=!pdf||pdf.numPages<2;$('pg').textContent=num+' / '+(pdf?.numPages||1);$('prev').disabled=num===1;$('next').disabled=num===pdf?.numPages;frame();window.saveBounds?.();updateHeader(true)
 }
-function release(){window.endLog?.();closePreview();resetScan();token++;clearTimeout(timer);task?.cancel();task=null;tile=null;img?.close?.();img=null;page=null;pdf?.destroy();pdf=null;w=h=0;editKey='';window.resetTravel?.();num=1;db={zones:[]};probe=null;clearMode();$('pages').hidden=true}
+function release(){$('viewer').classList?.remove('mapOnly');window.endLog?.();closePreview();resetScan();token++;clearTimeout(timer);task?.cancel();task=null;tile=null;img?.close?.();img=null;page=null;pdf?.destroy();pdf=null;w=h=0;editKey='';window.resetTravel?.();num=1;db={zones:[]};probe=null;clearMode();$('pages').hidden=true}
 async function showPage(i){window.endLog?.();resetScan();
  let seq=++token;clearMode();task?.cancel();clearTimeout(timer);tile=null;page=null;img=null;w=h=0;draw();
  const pg=await pdf.getPage(i);if(seq!==token)return;
@@ -885,7 +910,7 @@ $('myGps').onclick=()=>{cancelCheck();$('gps').click();refreshPresence()}
 </script><script>
 'use strict'
 let logging=false,trail=[],part=null,dest=null,stay=null,tip=null,seen=new Set(),showTracks=false,route=null
-function resetTravel(){
+function resetTravel(){dayFilter="";switchCandidate=null;lastMapTap=null;
  logging=false;part=dest=stay=tip=route=null;seen.clear();showTracks=false;trail=[]
  try{if(editKey)trail=JSON.parse(localStorage.getItem('trail:'+editKey)||'[]')}catch{}
  $('trip').hidden=true
@@ -930,7 +955,7 @@ function trailFix(){
 function toggleLog(){
  if(!logging&&!valid())return err('위치 설정에서 도면을 먼저 보정하세요.')
  if(!logging&&!active)return err('먼저 GPS를 켜 주세요.')
- if(logging)storeTrail();logging=!logging;part=null;showTracks=true;sheet.close();draw()
+ if(logging)storeTrail();logging=!logging;dayFilter="";part=null;showTracks=true;sheet.close();draw()
  say(logging?'현재 페이지 동선 기록 시작':'동선 기록 중지')
 }
 function findRoute(p,q){
@@ -957,7 +982,7 @@ function chooseDest(p){
 }
 function travelMenu(){
  const marks=db.marks||[]
- dialog('길 찾기',button('도면에서 목적지 찍기',"setMode('dest','목적지를 누르거나 중앙에 찍으세요')",'go')+
+ dialog('길 찾기','<div class="line">'+button('★ 즐겨찾기','favoritesMenu()')+button('체류 통계','statsMenu()')+'</div>'+button('도면에서 목적지 찍기',"setMode('dest','목적지를 누르거나 중앙에 찍으세요')",'go')+
  (probe?button('확인 지점으로 안내','chooseDest(probe)'):'')+
  (dest?'<div class="line">'+button('목적지 저장','nameMark()')+button('안내 종료','dest=route=null;sheet.close();draw()')+'</div>':'')+
  marks.map((m,i)=>'<div class="line">'+button(esc(m.name),'chooseDest(db.marks['+i+'])')+button('삭제','db.marks.splice('+i+',1);save();travelMenu()','del')+'</div>').join('')+
@@ -995,8 +1020,8 @@ function dwellStyle(sec){
 function paintTrails(){
  if(!valid())return
  ctx.save();ctx.lineCap='round'
- for(const leg of trail){
-  if(!leg.length)continue
+ for(const original of trail){
+  const leg=forDay(original,dayFilter);if(!leg.length)continue
   const pts=leg.map(v=>toScreen(project(cal(),v)))
   ctx.beginPath()
   for(const p of pts)ctx.lineTo(p.x,p.y)
@@ -1039,6 +1064,158 @@ function drawTrip(){
 }
 function isLogging(){return logging}
 function endLog(){if(logging)storeTrail();logging=false;part=route=stay=tip=null}
+
+let dayFilter='',switchCandidate=null,lastMapTap=null,autoChange=false
+const keyText=t=>t.normalize('NFC').toLowerCase().replace(/\s/g,'')
+function searchAreas(value){
+ const q=keyText(value)
+ let hits=0
+ sheet.querySelectorAll('.areaRow').forEach((row,i)=>{
+  row.hidden=!keyText(db.zones[i].name).includes(q)
+  if(!row.hidden)hits++
+ })
+ $('areaInfo').textContent=hits?hits+'개 · 이름을 눌러 이동하세요':db.zones.length?'일치하는 구역이 없습니다.':'먼저 구역을 지정하세요.'
+}
+function jumpToFirst(e){
+ if(e.key!=='Enter')return
+ e.preventDefault();e.target.blur()
+ sheet.querySelector('.areaRow:not([hidden]) button')?.click()
+}
+function fullMap(){
+ if(!w||mode||review)return
+ const on=$('viewer').classList.toggle('mapOnly')
+ $('expandMap').setAttribute('aria-label',on?'메뉴 보이기':'전체화면')
+ $('expandMap').title=on?'메뉴 보이기':'전체화면'
+ $('expandMap').textContent=on?'↙':'⛶'
+ lastMapTap=null;resize()
+}
+function plainTap(q){
+ const t=performance.now()
+ if(lastMapTap&&t-lastMapTap.t<340&&dist(q,lastMapTap.q)<25&&lastMapTap.page===editKey){
+  probe=lastMapTap.probe;follow=lastMapTap.follow;fullMap();updateHeader(true);return
+ }
+ lastMapTap={t,q,probe,follow,page:editKey}
+ if(!$('viewer').classList.contains('mapOnly'))take(world(q))
+}
+function saveFavorite(kind){
+ let p=kind===0?probe:kind===1?(valid()&&fix&&fix.acc<=15&&Date.now()-fix.time<=15000?project(cal(),fix):null):world(center())
+ if(!p||p.x<0||p.y<0||p.x>w||p.y>h)return err('도면 안의 위치를 선택하세요. GPS 오차는 15 m 이내여야 합니다.')
+ const point={x:p.x,y:p.y}
+ dialog('즐겨찾기 추가','<input id="starName" maxlength="40" placeholder="예) 자재 창고" value="'+esc(zonesAt(point,db.zones).slice(0,40))+'"><p>이 기기의 현재 도면 페이지에만 저장됩니다.</p><button id="keepStar" class="go">저장</button>')
+ $('keepStar').onclick=()=>{
+  const name=$('starName').value.trim()
+  if(!name)return err('이름을 입력하세요.')
+  const next={...db,favorites:[...(db.favorites||[]),{name,...point}]}
+  try{localStorage.setItem(editKey,JSON.stringify(next))}catch{return err('저장 공간을 확인하세요.')}
+  db=next;favoritesMenu()
+ }
+}
+function visitFavorite(i){
+ const p=db.favorites[i];sheet.close();follow=false;probe=p;k=Math.max(k,fitK*2);pin(p);updateHeader(true);detail();say('★ '+p.name)
+}
+function favoritesMenu(){
+ const list=db.favorites||[]
+ dialog('내 즐겨찾기','<p>도면을 한 번 눌러 지점을 고른 뒤 저장할 수 있습니다. 공유 파일에는 포함되지 않습니다.</p>'+
+ (probe?button('★ 확인 지점 저장','saveFavorite(0)','go'):'')+
+ '<div class="line">'+button('내 GPS 위치 저장','saveFavorite(1)')+button('화면 중앙 저장','saveFavorite(2)')+'</div>'+
+ list.map((m,i)=>'<div class="line starRow">'+button('★ '+esc(m.name),'visitFavorite('+i+')')+button('안내','chooseDest(db.favorites['+i+'])')+button('삭제','removeStar('+i+')','del')+'</div>').join(''))
+}
+function removeStar(i){
+ dialog('즐겨찾기 삭제','<p>'+esc(db.favorites[i].name)+' 항목을 삭제할까요?</p>'+button('삭제','db.favorites.splice('+i+',1);save();favoritesMenu()','del'))
+}
+function dateKey(t){
+ const d=new Date(t)
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+function dateRange(day){
+ if(!day)return [-Infinity,Infinity]
+ const d=new Date(day+'T00:00:00'),start=d.getTime()
+ d.setDate(d.getDate()+1)
+ return [start,d.getTime()]
+}
+function overlapTime(v,low,high){
+ if(!(v.dwell>=30))return 0
+ return Math.max(0,Math.round((Math.min(high,v.time+1000*v.dwell)-Math.max(low,v.time))/1000))
+}
+function forDay(leg,day){
+ if(!day)return leg
+ const [low,high]=dateRange(day)
+ return leg.flatMap(v=>{
+  const span=overlapTime(v,low,high)
+  return span||v.time>=low&&v.time<high?[{...v,dwell:span}]:[]
+ })
+}
+function dwellTotals(day){
+ const [low,high]=dateRange(day),sums=new Map()
+ const bySize=db.zones.map((z,i)=>({z,i,size:area(z.a)})).sort((a,b)=>a.size-b.size)
+ for(const leg of trail)for(const v of leg){
+  const seconds=overlapTime(v,low,high)
+  if(!seconds)continue
+  const p=project(cal(),v),id=bySize.find(o=>inside(p,o.z.a))?.i??-1
+  sums.set(id,(sums.get(id)||0)+seconds)
+ }
+ return [...sums].sort((a,b)=>b[1]-a[1])
+}
+function durationLabel(seconds){
+ return (seconds>=3600?Math.floor(seconds/3600)+'시간 ':'')+(seconds>=60?Math.floor(seconds%3600/60)+'분 ':'')+(seconds%60||seconds===0?seconds%60+'초':'')
+}
+function statsMenu(day=dateKey(Date.now())){
+ if(!valid())return err('위치 보정을 완료한 뒤 확인하세요.')
+ const entries=dwellTotals(day),total=entries.reduce((a,b)=>a+b[1],0)
+ const days=[...new Set([dateKey(Date.now()),...trail.flatMap(a=>a.flatMap(v=>[dateKey(v.time),dateKey(v.time+(v.dwell||0)*1000)]))])].sort().reverse()
+ dialog('구역별 체류 통계','<select id="when" aria-label="동선 날짜" onchange="statsMenu(this.value)"><option value="">모든 날짜</option>'+days.map(d=>'<option '+(day===d?'selected':'')+' value="'+d+'">'+(d===dateKey(Date.now())?'오늘 · ':'')+d+'</option>').join('')+'</select>'+
+ '<div class="timeSum">총 '+durationLabel(total)+'</div>'+
+ (entries.length?entries.map(([id,v])=>'<div class="dwellRow"><div class="line"><b>'+esc(id<0?'지정 구역 밖':db.zones[id].name)+'</b><span>'+durationLabel(v)+'</span></div><div><i style="width:'+100*v/total+'%"></i></div></div>').join(''):'<p>이 기간에 30초 이상 머문 기록이 없습니다.</p>')+
+ '<p>기록을 켠 시간 중 30초 이상 머문 곳만 집계합니다. 현재 보정과 구역 경계를 기준으로 하며 겹치면 가장 작은 구역에 한 번만 더합니다.</p>'+
+ button('도면에서 동선 보기','filterTracks()','go')+button('길 찾기로 돌아가기','travelMenu()'))
+}
+function filterTracks(){
+ dayFilter=$('when').value;showTracks=true;sheet.close();probe=null;frame();updateHeader(true);say((dayFilter||'전체')+' 동선 표시')
+}
+function moreMenu(){
+ dialog('더보기',button('★ 내 즐겨찾기','favoritesMenu()','go')+button('구역별 체류 통계','statsMenu()')+button('화면 방향','direction()')+button('내 표시','showMarker()')+
+ button('야외 고대비 · '+(document.body.classList.contains('sun')?'켜짐':'꺼짐'),'toggleOption(0)')+
+ button('도면 자동 전환 · '+(autoChange?'켜짐':'꺼짐'),'toggleOption(1)')+
+ '<p>자동 열기 위치를 등록한 다른 현장 한 곳에 15초 이상 들어가면 전환합니다. 동선 기록, 안내, 편집 중에는 전환하지 않습니다.</p><p>도면을 두 번 누르면 전체화면을 켜거나 끌 수 있습니다.</p>'+button('도움말','help()'))
+}
+function toggleOption(i){
+ if(i){autoChange=!autoChange;switchCandidate=null}
+ else document.body.classList.toggle('sun')
+ try{localStorage.setItem('sp.display.v1',JSON.stringify([document.body.classList.contains('sun'),autoChange]))}catch{say('이 기기에 설정을 저장하지 못했습니다.')}
+ moreMenu()
+}
+function autoSwitch(){
+ if(!autoChange||!w||docKey==='sample'||loading||!home.hidden||sheet.open||mode||logging||review||probe||dest||document.hidden||!fix||fix.acc>15||Date.now()-fix.time>5000||touches.size){switchCandidate=null;return}
+ const hits=siteMatches(fix,catalog)
+ if(hits.length!==1||hits[0].id===docKey||siteState(hits[0])!=='here'){switchCandidate=null;return}
+ const id=hits[0].id
+ if(switchCandidate?.id!==id||fix.time-switchCandidate.last>15000)switchCandidate={id,time:fix.time}
+ switchCandidate.last=fix.time
+ if(fix.time-switchCandidate.time>=15000){switchCandidate=null;selectPlan(id,null,true)}
+}
+function headerInfo(){
+ const name=catalog.find(a=>a.id===docKey)?.siteName
+ if(name&&!probe&&!mode)$('eyebrow').textContent=name+' · '+$('eyebrow').textContent
+ $('status').className=!fix?'':fix.acc<=5?'precise':fix.acc<=15?'fair':'poor'
+ $('expandMap').hidden=!!mode||review||!w
+}
+try{
+ const [sun,move]=JSON.parse(localStorage.getItem('sp.display.v1')||'[]')
+ document.body.classList.toggle('sun',!!sun);autoChange=!!move
+}catch{}
+$('expandMap').onclick=fullMap
+let dockStart=null
+$('title').onpointerdown=e=>{
+ if(!zonePreview)return
+ $('title').setPointerCapture(e.pointerId);dockStart={y:e.clientY,h:sheet.offsetHeight}
+}
+$('title').onpointermove=e=>{
+ if(!dockStart||!zonePreview)return
+ sheet.style.height=Math.min(innerHeight*.72,Math.max(150,dockStart.h+dockStart.y-e.clientY))+'px'
+ focusZone();draw()
+}
+$('title').onpointerup=$('title').onpointercancel=()=>{dockStart=null}
+
 
 </script><script>
 /* QR Code Generator for JavaScript

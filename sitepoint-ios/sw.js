@@ -1,4 +1,4 @@
-const version='sitepoint-ios-1.4.0-r1'
+const version='sitepoint-ios-1.4.1-r1'
 const files=['index.html','icon.png','manifest.webmanifest','pdfdata.js'].map(f=>new URL(f,self.registration.scope).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
